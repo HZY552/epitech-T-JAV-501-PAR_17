@@ -10,6 +10,8 @@ import javax.swing.JPanel;
 public class GameScreen extends JPanel{
     protected BufferedImage Img;
     protected ArrayList<BufferedImage> sprites = new ArrayList<>();
+    private long time;
+    private int frame;
 
     GameScreen(BufferedImage img){
         this.Img = img;
@@ -30,11 +32,21 @@ public class GameScreen extends JPanel{
 
         for (int y = 0 ; y<20; y++){
             for (int x = 0; x<20; x++){
-                        G.drawImage(sprites.get(9), x*32, y*32, null);
+                G.drawImage(sprites.get(9), x*32, y*32, null);
             }
         }
-
         
+        FPS();
 
+        //repaint(); // call paintComponenet all the time
+    }
+
+    private void FPS(){
+        frame++;
+        if(System.currentTimeMillis() - time >=1000){
+            System.out.println("FPS: "+frame);
+            frame = 0;
+            time = System.currentTimeMillis();
+        }
     }
 }
