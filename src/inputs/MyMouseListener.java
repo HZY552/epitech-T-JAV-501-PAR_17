@@ -11,7 +11,7 @@ public class MyMouseListener implements MouseListener,MouseMotionListener{
     @Override
     public void mouseClicked(java.awt.event.MouseEvent e) {
         if(e.getButton() == MouseEvent.BUTTON1){
-            System.out.println("left button click");
+            System.out.println("Posx= "+ e.getX()+"Posy= "+e.getY());
         }
     }
 

@@ -21,7 +21,7 @@ public class Menu extends GameInter implements ISequence{
 
     
     private void importImg(){
-        InputStream is = getClass().getResourceAsStream("/Image/spriteatlas.png");
+        InputStream is = getClass().getClassLoader().getResourceAsStream("Image/spriteminions.png");
         try{
             this.img = ImageIO.read(is);
         }catch(IOException e){
