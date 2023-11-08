@@ -1,15 +1,13 @@
 package main;
 
-import java.awt.Image;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.io.InputStream;
-
-import javax.imageio.ImageIO;
 import javax.swing.JFrame;
 
 import inputs.KeyboardListener;
 import inputs.MyMouseListener;
+import sequence.Menu;
+import sequence.Playing;
+import sequence.Settings;
 
 public class Game extends JFrame{
     private GameScreen gs;
@@ -17,22 +15,28 @@ public class Game extends JFrame{
 
     private MyMouseListener myMouseListener;
     private KeyboardListener keyboardListener;
+    private Render render;
+    private Menu menu;
+    private Playing playing;
+    private Settings settings;
     
-
     public Game(){
 
-        importImg();
-        setSize(640,640);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        gs = new GameScreen(img);
+        render = new Render(this);
+        gs = new GameScreen(this);
+        menu = new Menu(this);
+        playing = new Playing(this);
+        settings = new Settings(this);
+    
         add(gs);
+        pack(); //to have the right dimension because there was some sprint hiding
 
         inputs();
 
 
-        pack(); //to have the right dimension because there was some sprint hiding
         setVisible(true);//be visible
 
     }
@@ -48,14 +52,7 @@ public class Game extends JFrame{
         requestFocus();
     }
     
-    private void importImg(){
-        InputStream is = getClass().getResourceAsStream("/res/spriteatlas.png");
-        try{
-            this.img = ImageIO.read(is);
-        }catch(IOException e){
-            e.printStackTrace();
-        }
-    }
+
 
 
     
@@ -84,7 +81,7 @@ public class Game extends JFrame{
             }
             if(NOW - lastFrame >= timePerFrame){
                 lastFrame = NOW;
-                repaint();
+                repaint();        //repaint() call paintComponenet all the time
                 frame++;
             }
              //FPS
@@ -94,15 +91,27 @@ public class Game extends JFrame{
                 updates = 0;
                 lastTimeFrame = System.currentTimeMillis();
             }
-        }
-        
-
-
-        
+        }        
 
     }
 
-        
+    //Getter and setter
+    public Render getRender() {
+        return render;
+    }
+
+    public Menu getMenu() {
+        return menu;
+    }
+
+    public Playing getPlaying() {
+        return playing;
+    }
+    public Settings getSettings() {
+        return settings;
+    }
+
+
 
     public static void main(String[] args) {
         Game game = new Game(); 
