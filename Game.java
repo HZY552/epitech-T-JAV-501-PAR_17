@@ -1,5 +1,13 @@
-public class Game {
+import java.awt.Image;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
 
+import javax.imageio.ImageIO;
+import javax.swing.JFrame;
+
+
+public class Game {
     private Player player;  
     private Grid grid;   
     
@@ -34,5 +42,23 @@ public class Game {
             }
         }
         return true;
+    }
+
+    private void loopGame(){
+        while (true) {
+            if(System.nanoTime() - lastUpdate >= timePerUpdate){
+                updateGame();
+                UPS();
+            }
+            if(System.nanoTime() - lastFrame >= timePerFrame){
+                lastFrame = System.nanoTime();
+                repaint();
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Game game = new Game(); 
+        game.loopGame();
     }
 }
