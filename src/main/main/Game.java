@@ -23,7 +23,8 @@ public class Game extends JFrame{
     public Game(){
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
+        //setLocationRelativeTo(null);
+        setResizable(false);
 
         render = new Render(this);
         gs = new GameScreen(this);
