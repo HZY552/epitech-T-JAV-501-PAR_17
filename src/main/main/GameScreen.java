@@ -1,6 +1,7 @@
 package main;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -10,10 +11,11 @@ import javax.swing.JPanel;
 public class GameScreen extends JPanel{
     protected BufferedImage Img;
     protected ArrayList<BufferedImage> sprites = new ArrayList<>();
-    private long time;
-    private int frame;
+
+    private Dimension size;
 
     GameScreen(BufferedImage img){
+        setSize();
         this.Img = img;
         loadSprites();
 
@@ -26,6 +28,13 @@ public class GameScreen extends JPanel{
             }
         }
     }
+
+    private void setSize(){
+        size = new Dimension(640,640);
+        setMinimumSize(size);
+        setPreferredSize(size);
+        setMaximumSize(size);
+    }
     
     public void paintComponent(Graphics G){
         super.paintComponent(G);
@@ -35,18 +44,8 @@ public class GameScreen extends JPanel{
                 G.drawImage(sprites.get(9), x*32, y*32, null);
             }
         }
-        
-        FPS();
-
         //repaint(); // call paintComponenet all the time
     }
 
-    private void FPS(){
-        frame++;
-        if(System.currentTimeMillis() - time >=1000){
-            System.out.println("FPS: "+frame);
-            frame = 0;
-            time = System.currentTimeMillis();
-        }
-    }
+    
 }
