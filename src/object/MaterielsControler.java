@@ -17,9 +17,11 @@ public class MaterielsControler {
     }
 
     private void createMaterials(){
-        materials.add(GRASS = new Material(getSprite(9, 0)));
-        materials.add(WATER = new Material(getSprite(3, 0)));
-        materials.add(ROAD = new Material(getSprite(8, 0)));
+        
+        int id = 0;
+        materials.add(GRASS = new Material(getSprite(9, 0),id++,"Grass"));
+        materials.add(WATER = new Material(getSprite(3, 0),id++,"Water"));
+        materials.add(ROAD = new Material(getSprite(8, 0),id++,"Road"));
 
     }
 
@@ -33,5 +35,9 @@ public class MaterielsControler {
 
     private BufferedImage getSprite(int xCoord, int yCoord){
         return minions.getSubimage(xCoord*32, yCoord*32, 32, 32);
+    }
+
+    public Material getMaterial(int id) {
+        return materials.get(id);
     }
 }

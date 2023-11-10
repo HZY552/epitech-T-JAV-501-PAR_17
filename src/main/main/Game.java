@@ -13,8 +13,6 @@ public class Game extends JFrame{
     private GameScreen gs;
     private BufferedImage img;
 
-    private MyMouseListener myMouseListener;
-    private KeyboardListener keyboardListener;
     private Render render;
     private Menu menu;
     private Playing playing;
@@ -22,35 +20,25 @@ public class Game extends JFrame{
     
     public Game(){
 
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-        //setLocationRelativeTo(null);
-        setResizable(false);
 
         render = new Render(this);
         gs = new GameScreen(this);
         menu = new Menu(this);
         playing = new Playing(this);
         settings = new Settings(this);
+
+
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        //setLocationRelativeTo(null);
+        setResizable(false);
+
+        
     
         add(gs);
         pack(); //to have the right dimension because there was some sprint hiding
 
-        inputs();
-
-
         setVisible(true);//be visible
 
-    }
-
-    private void inputs(){
-        myMouseListener = new MyMouseListener();
-        keyboardListener = new KeyboardListener();
-
-        addMouseListener(myMouseListener);
-        addMouseMotionListener(myMouseListener);
-        addKeyListener(keyboardListener);
-
-        requestFocus();
     }
     
 
@@ -116,6 +104,7 @@ public class Game extends JFrame{
 
     public static void main(String[] args) {
         Game game = new Game(); 
+        game.gs.inputs();
         game.runGame();
     }
 }
