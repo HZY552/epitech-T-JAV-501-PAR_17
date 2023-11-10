@@ -6,6 +6,8 @@ import java.awt.event.MouseMotionListener;
 
 import main.Game;
 import main.GameState;
+import static main.GameState.*;
+
 
 
 public class MyMouseListener implements MouseListener,MouseMotionListener{
