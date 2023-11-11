@@ -16,6 +16,7 @@ public class BottomBar {
     private int x, y, width, height;
     private Playing playing;
     private Button buttonM;
+    private Button buttonSave;
 
     private ArrayList<Button> ButtonMaterials = new ArrayList<>();
 
@@ -41,6 +42,10 @@ public class BottomBar {
 
     }
 
+    private void saveLevel(){
+        playing.saveLevel();
+    }
+
     private void initButton(){
 
         int w = 50;
@@ -49,6 +54,8 @@ public class BottomBar {
         int yStart = 650;
         int xOffset = (int)(w*1.1f);
         int i = 0;
+
+        buttonSave = new Button("Save", 2, 672, 100, 30);
         buttonM = new Button("Menu", 2, 642, 100, 30);
         for (Material material : playing.getMaterielsControler().materials){
             ButtonMaterials.add(new Button(material.getName(), xStart+xOffset*i, yStart, w, h,i++));
@@ -57,6 +64,7 @@ public class BottomBar {
 
     private void drawButton(Graphics g){
         buttonM.draw(g);
+        buttonSave.draw(g);
         drawButtonMaterials(g);
         drawSelectedMat(g);
     
@@ -104,6 +112,8 @@ public class BottomBar {
     public void mouseClicked(int x, int y) {
         if(buttonM.getRectangle().contains(x,y)){
             SetGameState(MENU);
+        }else if(buttonSave.getRectangle().contains(x, y)){
+            saveLevel();
         }else{
             for(Button b : ButtonMaterials){
                 if(b.getRectangle().contains(x, y)){
@@ -118,11 +128,14 @@ public class BottomBar {
 
     public void mouseMoved(int x, int y) {
         buttonM.setMouseOver(false);
+        buttonSave.setMouseOver(false);
         for(Button b : ButtonMaterials){
             b.setMouseOver(false);
         }
         if(buttonM.getRectangle().contains(x,y)){
             buttonM.setMouseOver(true);
+        }else if(buttonSave.getRectangle().contains(x, y)){
+            ;buttonSave.setMouseOver(true);
         }else{
             for (Button b : ButtonMaterials){
                 if(b.getRectangle().contains(x, y)){
@@ -137,6 +150,8 @@ public class BottomBar {
     public void mousePressed(int x, int y) {
         if(buttonM.getRectangle().contains(x,y)){
             buttonM.setMousePressed(true);
+        }else if(buttonSave.getRectangle().contains(x, y)){
+            buttonSave.setMousePressed(true);
         }else{
             for (Button b : ButtonMaterials){
                 if(b.getRectangle().contains(x,y)){
@@ -151,6 +166,7 @@ public class BottomBar {
 
     public void mouseReleased(int x, int y) {
         buttonM.resetBooleans();
+        buttonSave.resetBooleans();
         for(Button b : ButtonMaterials){
             b.resetBooleans();
         }

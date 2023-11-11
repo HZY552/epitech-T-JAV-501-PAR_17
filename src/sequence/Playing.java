@@ -2,8 +2,10 @@ package sequence;
 
 import java.awt.Color;
 import java.awt.Graphics;
+import java.io.IOException;
 
 import Save.LevelBuilding;
+import Save.LoadSave;
 import main.Game;
 import object.Material;
 import object.MaterielsControler;
@@ -26,7 +28,31 @@ public class Playing extends GameInter implements ISequence{
         lvl = LevelBuilding.getLevelData();
         materielsControler = new MaterielsControler();
         bottomBar = new BottomBar(0, 640, 640, 100,this);
+        
+        //LoadSave.CreateFile();
+        //LoadSave.WriteFile();
+        //LoadSave.ReadFile();
 
+        createDefaultLvl();
+        loadDefaultlvl();
+        
+
+    }
+
+    public void saveLevel(){
+        LoadSave.saveLevel("new_lvl", lvl);
+    }
+
+    private void loadDefaultlvl() {
+        lvl = LoadSave.GetLvlData("new_lvl");
+    }
+
+    private void createDefaultLvl() {
+        int[] arr = new int[400];
+        for (int i = 0; i <arr.length;i++){
+            arr[i] = 0;
+        }
+        LoadSave.newLevel("new_lvl", arr);
     }
 
     public MaterielsControler getMaterielsControler(){

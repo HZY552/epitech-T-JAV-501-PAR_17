@@ -19,9 +19,9 @@ public class MaterielsControler {
     private void createMaterials(){
         
         int id = 0;
-        materials.add(GRASS = new Material(getSprite(9, 0),id++,"Grass"));
-        materials.add(WATER = new Material(getSprite(3, 0),id++,"Water"));
-        materials.add(ROAD = new Material(getSprite(8, 0),id++,"Road"));
+        materials.add(GRASS = new Material(getSprite(9, 0),id++,"Grass")); //[0] = grass
+        materials.add(WATER = new Material(getSprite(3, 0),id++,"Water"));//[1] = water
+        materials.add(ROAD = new Material(getSprite(8, 0),id++,"Road"));//[2] = road 
 
     }
 
