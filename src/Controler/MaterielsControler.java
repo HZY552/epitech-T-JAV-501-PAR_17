@@ -1,9 +1,10 @@
-package object;
+package Controler;
 
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 import Save.LoadSave;
+import object.Material;
 
 public class MaterielsControler {
     public Material GRASS,WATER,ROAD;

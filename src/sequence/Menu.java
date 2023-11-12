@@ -14,17 +14,14 @@ import ui.Button;
 import static main.GameState.*;
 
 public class Menu extends GameInter implements ISequence{
-    protected BufferedImage img;
-    protected ArrayList<BufferedImage> sprites = new ArrayList<>();
-    protected Button buttonP, buttonS, buttonQuit;
+    
+    protected Button buttonP, buttonS, buttonQuit, buttonE;
     
 
 
     public Menu(Game game){
 
         super(game);
-        importImg();
-        loadSprites();
         initButtons();
 
     }
@@ -39,27 +36,12 @@ public class Menu extends GameInter implements ISequence{
         int y = 150;
         int yOffset = 100;
         buttonP = new Button("Play", x, y, w, h);
-        buttonS = new Button("Settings", x, y + yOffset, w, h);
-        buttonQuit = new Button("Exit", x, y+ yOffset*2 , w, h);
+        buttonE = new Button("Map Edit", x, y + yOffset, w, h);
+        buttonS = new Button("Settings", x, y + yOffset*2, w, h);
+        buttonQuit = new Button("Exit", x, y+ yOffset*3 , w, h);
 
     }
-    private void importImg(){
-        InputStream is = getClass().getClassLoader().getResourceAsStream("Image/spriteminions.png");
-        try{
-            this.img = ImageIO.read(is);
-        }catch(IOException e){
-            e.printStackTrace();
-        }
-    }
-
-    private void loadSprites(){
-        for(int y = 0; y<3;y++){
-            for (int x = 0; x<10; x++ ){
-                sprites.add(img.getSubimage(x*32, y*32, 32, 32));
-            }
-        }
-    }
-
+    
     @Override
     public void render(Graphics g){
         drawButtons(g);
@@ -69,12 +51,15 @@ public class Menu extends GameInter implements ISequence{
         buttonP.draw(g);
         buttonS.draw(g);
         buttonQuit.draw(g);
+        buttonE.draw(g);
     }
 
     @Override
     public void mouseClicked(int x, int y) {
         if(buttonP.getRectangle().contains(x, y)){
             SetGameState(PLAYING);
+        }else if(buttonE.getRectangle().contains(x,y)){
+            SetGameState(EDIT);
         }else if(buttonS.getRectangle().contains(x, y)){
             SetGameState(SETTINGS);
         }else if (buttonQuit.getRectangle().contains(x, y)){
@@ -90,10 +75,13 @@ public class Menu extends GameInter implements ISequence{
         buttonP.setMouseOver(false);
         buttonS.setMouseOver(false);
         buttonQuit.setMouseOver(false);
+        buttonE.setMouseOver(false);
         if(buttonP.getRectangle().contains(x, y)){
             buttonP.setMouseOver(true);
         }else if(buttonS.getRectangle().contains(x, y)){
             buttonS.setMouseOver(true);
+        }else if (buttonE.getRectangle().contains(x, y)){
+            buttonE.setMouseOver(true);
         }else if(buttonQuit.getRectangle().contains(x, y)){
             buttonQuit.setMouseOver(true);
         }
@@ -108,6 +96,8 @@ public class Menu extends GameInter implements ISequence{
             buttonP.setMousePressed(true);
         }else if (buttonS.getRectangle().contains(x, y)){
             buttonS.setMousePressed(true);
+        }else if (buttonE.getRectangle().contains(x, y)){
+            buttonE.setMousePressed(true);
         }else if (buttonQuit.getRectangle().contains(x, y)){
             buttonQuit.setMousePressed(true);
         }
@@ -126,6 +116,8 @@ public class Menu extends GameInter implements ISequence{
 
     private void resetButtons() {
         buttonP.resetBooleans();
+        buttonE.resetBooleans();
+        
     }
 
 

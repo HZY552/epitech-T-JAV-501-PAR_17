@@ -1,41 +1,23 @@
 package sequence;
 
-import java.awt.Color;
 import java.awt.Graphics;
-import java.io.IOException;
+import java.awt.image.BufferedImage;
 
-import Save.LevelBuilding;
 import Save.LoadSave;
 import main.Game;
-import object.Material;
-import object.MaterielsControler;
-import ui.BottomBar;
-import ui.Button;
+import ui.ActionBar;
 
 public class Playing extends GameInter implements ISequence{
 
     private int[][] lvl;
-    private MaterielsControler materielsControler;
-    private Material selectedMat;
-    private int mouseX, mouseY, lastMatX, lastMatY,lastMatID;
-    private boolean drawSelect;
 
-    private BottomBar bottomBar;
+    private int mouseX, mouseY;
+    private ActionBar bottomBar;
     
     public Playing(Game game){
         super(game);
-
-        lvl = LevelBuilding.getLevelData();
-        materielsControler = new MaterielsControler();
-        bottomBar = new BottomBar(0, 640, 640, 100,this);
-        
-        //LoadSave.CreateFile();
-        //LoadSave.WriteFile();
-        //LoadSave.ReadFile();
-
-        createDefaultLvl();
         loadDefaultlvl();
-        
+        bottomBar = new ActionBar(0, 640, 640, 100, this);
 
     }
 
@@ -47,74 +29,36 @@ public class Playing extends GameInter implements ISequence{
         lvl = LoadSave.GetLvlData("new_lvl");
     }
 
-    private void createDefaultLvl() {
-        int[] arr = new int[400];
-        for (int i = 0; i <arr.length;i++){
-            arr[i] = 0;
-        }
-        LoadSave.newLevel("new_lvl", arr);
-    }
-
-    public MaterielsControler getMaterielsControler(){
-        return materielsControler;
-    }
-
-
-
     @Override
     public void render(Graphics g){
+        drawlevel(g);
+        bottomBar.draw(g);
+        
+    }    
+
+    private void drawlevel(Graphics g){
         for (int y = 0; y<lvl.length; y++){
             for (int x = 0; x<lvl[y].length; x++){
                 int id = lvl[y][x];
-                g.drawImage(materielsControler.getSprite(id), x*32, y*32, null);
+                g.drawImage(getSprite(id), x*32, y*32, null);
             }
         }
-        bottomBar.draw(g);
-        drawSelectedMat(g);
-
-        
     }
 
-    
-
-
-    private void drawSelectedMat(Graphics g) {
-        if(selectedMat != null && drawSelect){
-            g.drawImage(selectedMat.getSprite(), mouseX, mouseY, 32,32,null);
-        }
+    private BufferedImage getSprite(int spriteID){
+        return game.getMaterielsControler().getSprite(spriteID);
     }
 
-    public void setSelectedMat(Material material){
-        this.selectedMat = material;
-        drawSelect = true;
+    public void setLvl(int[][] lvl){
+        this.lvl = lvl;
     }
 
-    private void changeMat(int x, int y) {
-        if(selectedMat != null){
-
-            int tileX = x / 32;
-            int tileY = y / 32;
-            
-            if(lastMatX == tileX && lastMatY == tileY && lastMatID == selectedMat.getId()){
-                return;
-            }
-
-            lastMatX = tileX;
-            lastMatY = tileY;
-            lastMatID = selectedMat.getId();
-
-
-            lvl[tileY][tileX] = selectedMat.getId();
-        }
-    }
 
     public void mouseClicked(int x, int y) {
         if(y>=640){
             bottomBar.mouseClicked(x, y);
         }else{
-            changeMat(mouseX, mouseY);
         }
-
     }
 
 
@@ -123,9 +67,7 @@ public class Playing extends GameInter implements ISequence{
     public void mouseMoved(int x, int y) {
         if(y>=640){
             bottomBar.mouseMoved(x, y);
-            drawSelect = false;
         }else{
-            drawSelect = true;
             mouseX = (x / 32) * 32;
             mouseY = (y / 32) * 32;
         }
@@ -146,10 +88,8 @@ public class Playing extends GameInter implements ISequence{
 
     @Override
     public void mouseDragged(int x, int y) {
-        if(y >= 640){
 
-        }else{
-            changeMat(x, y);
-        }
     }
+
+    //getter
 }

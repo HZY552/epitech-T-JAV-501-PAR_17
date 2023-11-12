@@ -4,7 +4,7 @@ import main.Game;
 
 public class GameInter { // different sequence in the game
 
-    private Game game;
+    protected Game game;
 
     public GameInter(Game game){
         this.game = game;

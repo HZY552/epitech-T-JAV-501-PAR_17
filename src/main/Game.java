@@ -3,8 +3,11 @@ package main;
 import java.awt.image.BufferedImage;
 import javax.swing.JFrame;
 
+import Controler.MaterielsControler;
+import Save.LoadSave;
 import inputs.KeyboardListener;
 import inputs.MyMouseListener;
+import sequence.MapEditing;
 import sequence.Menu;
 import sequence.Playing;
 import sequence.Settings;
@@ -17,16 +20,18 @@ public class Game extends JFrame{
     private Menu menu;
     private Playing playing;
     private Settings settings;
+    private MapEditing editing;
+    private MaterielsControler materielsControler;
     
     public Game(){
 
-
+        materielsControler = new MaterielsControler();
         render = new Render(this);
         gs = new GameScreen(this);
         menu = new Menu(this);
         playing = new Playing(this);
         settings = new Settings(this);
-
+        editing = new MapEditing(this);
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         //setLocationRelativeTo(null);
@@ -42,7 +47,13 @@ public class Game extends JFrame{
     }
     
 
-
+private void createDefaultLvl() {
+        int[] arr = new int[400];
+        for (int i = 0; i <arr.length;i++){
+            arr[i] = 0;
+        }
+        LoadSave.newLevel("new_lvl", arr);
+    }
 
     
     private void updateGame(){
@@ -96,8 +107,17 @@ public class Game extends JFrame{
     public Playing getPlaying() {
         return playing;
     }
+
     public Settings getSettings() {
         return settings;
+    }
+
+    public MapEditing getEditing() {
+        return editing;
+    }
+
+    public MaterielsControler getMaterielsControler() {
+        return materielsControler;
     }
 
 
@@ -107,4 +127,5 @@ public class Game extends JFrame{
         game.gs.inputs();
         game.runGame();
     }
+
 }
