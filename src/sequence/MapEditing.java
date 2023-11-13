@@ -1,7 +1,10 @@
 package sequence;
 
 import java.awt.Graphics;
+import java.awt.event.KeyEvent;
+import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
+
 
 import Save.LoadSave;
 import main.Game;
@@ -16,6 +19,8 @@ public class MapEditing extends GameInter implements ISequence{
     private int mouseX, mouseY, lastMatX, lastMatY,lastMatID;
     private boolean drawSelect;
     private ToolBar toolBar;
+    private int animation, temps;
+    private int ANIMATION_SPEED = 100;
 
 
     public MapEditing(Game game) {
@@ -23,6 +28,17 @@ public class MapEditing extends GameInter implements ISequence{
         loadDefaultlvl();
         toolBar = new ToolBar(0, 640, 640, 100, this);
     }
+
+
+    @Override
+    public void render(Graphics g) {
+        updateTime();
+        drawlevel(g);
+        toolBar.draw(g);
+        drawSelectedMat(g);
+
+    }
+
 
     private void loadDefaultlvl() {
         lvl = LoadSave.GetLvlData("new_lvl");
@@ -51,13 +67,25 @@ public class MapEditing extends GameInter implements ISequence{
         for (int y = 0; y<lvl.length; y++){
             for (int x = 0; x<lvl[y].length; x++){
                 int id = lvl[y][x];
-                g.drawImage(getSprite(id), x*32, y*32, null);
+                if(isAnimation(id)){
+                     g.drawImage(getSprite(id,animation), x*32, y*32, null);
+                }else{
+                    g.drawImage(getSprite(id), x*32, y*32, null);
+                }
             }
         }
     }
 
+    private boolean isAnimation(int id){
+        return game.getMaterielsControler().isSpriteAnimation(id);
+    }
+
     private BufferedImage getSprite(int spriteID){
         return game.getMaterielsControler().getSprite(spriteID);
+    }
+
+    private BufferedImage getSprite(int spriteID,int animation){
+        return game.getMaterielsControler().getAniSprite(spriteID,animation);
     }
 
     private void drawSelectedMat(Graphics g) {
@@ -76,12 +104,16 @@ public class MapEditing extends GameInter implements ISequence{
         drawSelect = true;
     }
 
-    @Override
-    public void render(Graphics g) {
-        drawlevel(g);
-        toolBar.draw(g);
-        drawSelectedMat(g);
-
+    
+    private void updateTime() {
+        temps++;
+        if(temps >= ANIMATION_SPEED){
+            temps = 0;
+            animation++;
+            if(animation >=4){
+                animation = 0;
+            }
+        }
     }
 
     @Override
@@ -107,12 +139,15 @@ public class MapEditing extends GameInter implements ISequence{
 
     @Override
     public void mousePressed(int x, int y) {
-        
+        if(y>=640){
+            toolBar.mousePressed(x, y); 
+        }
+
     }
 
     @Override
     public void mouseReleased(int x, int y) {
-
+        toolBar.mouseReleased(x, y);
     }
 
     @Override
@@ -123,5 +158,19 @@ public class MapEditing extends GameInter implements ISequence{
             changeMat(x, y);
         }
     }
+
+    public void keyPressed(KeyEvent e){
+        if(e.getKeyCode() == KeyEvent.VK_R){
+            toolBar.rotateSprite();
+        }
+    }
+
+    public void leftClick(MouseEvent e){
+        if(e.getButton() == MouseEvent.BUTTON3){
+            toolBar.rotateSprite();
+        }
+    }
+
+    
     
 }

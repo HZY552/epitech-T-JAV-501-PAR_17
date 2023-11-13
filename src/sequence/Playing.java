@@ -13,6 +13,8 @@ public class Playing extends GameInter implements ISequence{
 
     private int mouseX, mouseY;
     private ActionBar bottomBar;
+    private int animation, temps;
+
     
     public Playing(Game game){
         super(game);
@@ -31,6 +33,7 @@ public class Playing extends GameInter implements ISequence{
 
     @Override
     public void render(Graphics g){
+        updateTime();
         drawlevel(g);
         bottomBar.draw(g);
         
@@ -40,19 +43,41 @@ public class Playing extends GameInter implements ISequence{
         for (int y = 0; y<lvl.length; y++){
             for (int x = 0; x<lvl[y].length; x++){
                 int id = lvl[y][x];
-                g.drawImage(getSprite(id), x*32, y*32, null);
+                if(isAnimation(id)){
+                    g.drawImage(getSprite(id,animation), x*32, y*32, null);
+                }else{
+                   g.drawImage(getSprite(id), x*32, y*32, null);
+                }
             }
         }
+    }
+
+    private boolean isAnimation(int id){
+        return game.getMaterielsControler().isSpriteAnimation(id);
     }
 
     private BufferedImage getSprite(int spriteID){
         return game.getMaterielsControler().getSprite(spriteID);
     }
 
+    private BufferedImage getSprite(int spriteID,int animation){
+        return game.getMaterielsControler().getAniSprite(spriteID,animation);
+    }
+
     public void setLvl(int[][] lvl){
         this.lvl = lvl;
     }
 
+    private void updateTime() {
+        temps++;
+        if(temps >= 20){
+            temps = 0;
+            animation++;
+            if(animation >=4){
+                animation = 0;
+            }
+        }
+    }
 
     public void mouseClicked(int x, int y) {
         if(y>=640){

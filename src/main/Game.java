@@ -1,12 +1,8 @@
 package main;
 
-import java.awt.image.BufferedImage;
 import javax.swing.JFrame;
 
 import Controler.MaterielsControler;
-import Save.LoadSave;
-import inputs.KeyboardListener;
-import inputs.MyMouseListener;
 import sequence.MapEditing;
 import sequence.Menu;
 import sequence.Playing;
@@ -14,7 +10,6 @@ import sequence.Settings;
 
 public class Game extends JFrame{
     private GameScreen gs;
-    private BufferedImage img;
 
     private Render render;
     private Menu menu;
@@ -47,18 +42,7 @@ public class Game extends JFrame{
     }
     
 
-private void createDefaultLvl() {
-        int[] arr = new int[400];
-        for (int i = 0; i <arr.length;i++){
-            arr[i] = 0;
-        }
-        LoadSave.newLevel("new_lvl", arr);
-    }
-
     
-    private void updateGame(){
-    }
-
     //make a gameloop to run the game consistently and with the same speed
     public void runGame(){
         int frame = 0;

@@ -1,12 +1,12 @@
 package inputs;
 
+
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 
 import main.Game;
 import main.GameState;
-import static main.GameState.*;
 
 
 
@@ -38,7 +38,16 @@ public class MyMouseListener implements MouseListener,MouseMotionListener{
                 default:
                     break;
             }
+        }else if(e.getButton() == MouseEvent.BUTTON3){
+                switch (GameState.gameState) {
+                case EDIT:
+                    game.getEditing().leftClick(e);
+                    break;
+                default:
+                    break;
+            }
         }
+        
     }
 
     @Override
@@ -71,6 +80,7 @@ public class MyMouseListener implements MouseListener,MouseMotionListener{
             default:
                 break;
         }
+        
         
         
     }
