@@ -19,8 +19,6 @@ public class MapEditing extends GameInter implements ISequence{
     private int mouseX, mouseY, lastMatX, lastMatY,lastMatID;
     private boolean drawSelect;
     private ToolBar toolBar;
-    private int animation, temps;
-    private int ANIMATION_SPEED = 100;
 
 
     public MapEditing(Game game) {
@@ -30,9 +28,13 @@ public class MapEditing extends GameInter implements ISequence{
     }
 
 
+
+    public void update(){
+        updateTime();
+    }
+    
     @Override
     public void render(Graphics g) {
-        updateTime();
         drawlevel(g);
         toolBar.draw(g);
         drawSelectedMat(g);
@@ -76,18 +78,6 @@ public class MapEditing extends GameInter implements ISequence{
         }
     }
 
-    private boolean isAnimation(int id){
-        return game.getMaterielsControler().isSpriteAnimation(id);
-    }
-
-    private BufferedImage getSprite(int spriteID){
-        return game.getMaterielsControler().getSprite(spriteID);
-    }
-
-    private BufferedImage getSprite(int spriteID,int animation){
-        return game.getMaterielsControler().getAniSprite(spriteID,animation);
-    }
-
     private void drawSelectedMat(Graphics g) {
         if(selectedMat != null && drawSelect){
             g.drawImage(selectedMat.getSprite(), mouseX, mouseY, 32,32,null);
@@ -105,16 +95,6 @@ public class MapEditing extends GameInter implements ISequence{
     }
 
     
-    private void updateTime() {
-        temps++;
-        if(temps >= ANIMATION_SPEED){
-            temps = 0;
-            animation++;
-            if(animation >=4){
-                animation = 0;
-            }
-        }
-    }
 
     @Override
     public void mouseClicked(int x, int y) {

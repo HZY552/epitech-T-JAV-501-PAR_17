@@ -1,8 +1,8 @@
 package sequence;
 
 import java.awt.Graphics;
-import java.awt.image.BufferedImage;
 
+import Controler.MonsterControler;
 import Save.LoadSave;
 import main.Game;
 import ui.ActionBar;
@@ -13,15 +13,32 @@ public class Playing extends GameInter implements ISequence{
 
     private int mouseX, mouseY;
     private ActionBar bottomBar;
-    private int animation, temps;
+    private MonsterControler monsterControler;
 
     
     public Playing(Game game){
         super(game);
         loadDefaultlvl();
         bottomBar = new ActionBar(0, 640, 640, 100, this);
+        monsterControler = new MonsterControler(this);
 
     }
+
+
+    public void update(){
+        updateTime();
+        monsterControler.update();
+    }
+
+
+    @Override
+    public void render(Graphics g){
+        drawlevel(g);
+        bottomBar.draw(g);
+        monsterControler.draw(g);
+        
+    }
+
 
     public void saveLevel(){
         LoadSave.saveLevel("new_lvl", lvl);
@@ -31,13 +48,7 @@ public class Playing extends GameInter implements ISequence{
         lvl = LoadSave.GetLvlData("new_lvl");
     }
 
-    @Override
-    public void render(Graphics g){
-        updateTime();
-        drawlevel(g);
-        bottomBar.draw(g);
         
-    }    
 
     private void drawlevel(Graphics g){
         for (int y = 0; y<lvl.length; y++){
@@ -52,32 +63,13 @@ public class Playing extends GameInter implements ISequence{
         }
     }
 
-    private boolean isAnimation(int id){
-        return game.getMaterielsControler().isSpriteAnimation(id);
-    }
-
-    private BufferedImage getSprite(int spriteID){
-        return game.getMaterielsControler().getSprite(spriteID);
-    }
-
-    private BufferedImage getSprite(int spriteID,int animation){
-        return game.getMaterielsControler().getAniSprite(spriteID,animation);
-    }
 
     public void setLvl(int[][] lvl){
         this.lvl = lvl;
     }
 
-    private void updateTime() {
-        temps++;
-        if(temps >= 20){
-            temps = 0;
-            animation++;
-            if(animation >=4){
-                animation = 0;
-            }
-        }
-    }
+    
+
 
     public void mouseClicked(int x, int y) {
         if(y>=640){
@@ -85,8 +77,6 @@ public class Playing extends GameInter implements ISequence{
         }else{
         }
     }
-
-
 
     @Override
     public void mouseMoved(int x, int y) {
@@ -97,7 +87,6 @@ public class Playing extends GameInter implements ISequence{
             mouseY = (y / 32) * 32;
         }
     }
-
 
     @Override
     public void mousePressed(int x, int y) {
@@ -116,5 +105,4 @@ public class Playing extends GameInter implements ISequence{
 
     }
 
-    //getter
 }

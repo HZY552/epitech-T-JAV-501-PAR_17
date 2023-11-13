@@ -1,5 +1,7 @@
 package main;
 
+import static main.GameState.gameState;
+
 import javax.swing.JFrame;
 
 import Controler.MaterielsControler;
@@ -40,6 +42,24 @@ public class Game extends JFrame{
         setVisible(true);//be visible
 
     }
+
+    private void GameUpdate(){
+        switch (GameState.gameState) {
+            case EDIT:
+                editing.update();
+                break;
+            case MENU:
+                break;
+            case PLAYING:
+                playing.update();
+                break;
+            case SETTINGS:
+                break;
+            default:
+                break;
+           
+        }
+    }
     
 
     
@@ -60,6 +80,7 @@ public class Game extends JFrame{
             NOW = System.nanoTime();
             //Update
             if(NOW - lastUPS >= timePerUpdate){
+                GameUpdate();
                 updates++ ;
                 lastUPS = NOW;
             }
