@@ -41,9 +41,11 @@ public class MonsterControler {
         for(Enemy e : enemies){
 
             isNextTileRoad(e);
+            /*
             System.out.println("X : " + e.getX() / 32);
             System.out.println("Y : " + e.getY() / 32);
             System.out.println("----");
+            */
         }
     }
 

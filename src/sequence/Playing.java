@@ -1,10 +1,13 @@
 package sequence;
 
+import static Save.Constants.Tiles.GRASS_TILE;
+
 import java.awt.Graphics;
 
 import Controler.MonsterControler;
 import Controler.TowerControler;
 import Save.LoadSave;
+import Tower.ATower;
 import main.Game;
 import ui.ActionBar;
 
@@ -16,6 +19,7 @@ public class Playing extends GameInter implements ISequence{
     private ActionBar bottomBar;
     private MonsterControler monsterControler;
     private TowerControler towerControler;
+    private ATower selectTower;
 
     
     public Playing(Game game){
@@ -41,7 +45,13 @@ public class Playing extends GameInter implements ISequence{
         bottomBar.draw(g);
         towerControler.draw(g);
         monsterControler.draw(g);
+        drawSelectedTower(g);
         
+    }
+
+
+    public void setSelectedTower(ATower selectedTower) {
+        this.selectTower = selectedTower;
     }
 
 
@@ -53,6 +63,12 @@ public class Playing extends GameInter implements ISequence{
         lvl = LoadSave.GetLvlData("new_lvl");
     }
 
+    private void drawSelectedTower(Graphics g) {
+        if (selectTower != null){
+            g.drawImage(towerControler.getPokemonsImgs()[selectTower.getTowerType()], mouseX, mouseY, null);
+        }
+    
+    }
         
 
     private void drawlevel(Graphics g){
@@ -68,6 +84,12 @@ public class Playing extends GameInter implements ISequence{
         }
     }
 
+    private boolean isTileGrass(int x, int y) {
+        int id = lvl[y/32][x/32];
+        int tileType = game.getMaterielsControler().getMaterial(id).getTileType();
+        return tileType == GRASS_TILE;
+    }
+
     public int getTileType(int x,int y){
         int id = lvl[y / 32][x / 32];
         return game.getMaterielsControler().getTile(id).getTileType();
@@ -78,9 +100,16 @@ public class Playing extends GameInter implements ISequence{
     }
 
     public void mouseClicked(int x, int y) {
-        if(y>=640){
+        if (y>=640){
             bottomBar.mouseClicked(x, y);
         }else{
+            if (selectTower != null){
+                if(isTileGrass(mouseX,mouseY)){
+                    towerControler.addTower(selectTower,mouseX,mouseY);
+                    selectTower = null;
+                }
+                
+            }
         }
     }
 
@@ -123,5 +152,8 @@ public class Playing extends GameInter implements ISequence{
     public int getMouseY() {
         return mouseY;
     }
+
+
+
 
 }

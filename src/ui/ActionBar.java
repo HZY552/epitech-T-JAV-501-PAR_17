@@ -6,13 +6,14 @@ import static main.GameState.SetGameState;
 import java.awt.Color;
 import java.awt.Graphics;
 
+import Tower.ATower;
 import sequence.Playing;
 
 public class ActionBar extends Bar{
     
     private Playing playing;
     private Button buttonM;
-
+    private ATower selectedTower;
     private Button[] pokButtons;
 
     public ActionBar(int x, int y, int width, int height, Playing playing){
@@ -63,6 +64,14 @@ public class ActionBar extends Bar{
     public void mouseClicked(int x, int y) {
         if(buttonM.getRectangle().contains(x,y)){
             SetGameState(MENU);
+        }else{
+            for (Button b : pokButtons){
+                if(b.getRectangle().contains(x, y)){
+                    selectedTower = new ATower(0, 0, -1, b.getId());
+                    playing.setSelectedTower(selectedTower);
+                    return;
+                }
+            }
         }
     }
 
