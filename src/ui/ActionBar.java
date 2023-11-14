@@ -4,8 +4,10 @@ import static main.GameState.MENU;
 import static main.GameState.SetGameState;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.Graphics;
 
+import Save.Constants.Towers;
 import Tower.ATower;
 import sequence.Playing;
 
@@ -13,7 +15,7 @@ public class ActionBar extends Bar{
     
     private Playing playing;
     private Button buttonM;
-    private ATower selectedTower;
+    private ATower selectedTower, displayedTower;
     private Button[] pokButtons;
 
     public ActionBar(int x, int y, int width, int height, Playing playing){
@@ -28,7 +30,11 @@ public class ActionBar extends Bar{
 
 
         drawButton(g);
+
+        drawDisplayedTower(g);
     }
+
+
 
 
     private void initButton(){
@@ -58,6 +64,25 @@ public class ActionBar extends Bar{
             g.drawImage(playing.getTowerControler().getPokemonsImgs()[b.getId()], b.x, b.y, b.width, b.height,null);
             drawFeedbackButton(g, b);
         }
+    }
+
+    public void displayTower(ATower t) {
+        displayedTower = t;
+    }
+
+    private void drawDisplayedTower(Graphics g) {
+        if (displayedTower != null){
+            g.setColor(Color.gray);
+            g.fillRect(410, 645, 220, 85);
+            g.setColor(Color.black);
+            g.drawRect(410, 645, 220, 85);
+            g.drawRect(420, 650, 50, 50);            
+            g.drawImage(playing.getTowerControler().getPokemonsImgs()[displayedTower.getTowerType()], 420, 650, 50, 50, null);
+            g.setFont(new Font("LucidaSans",Font.BOLD,15));
+            g.drawString(""+Towers.GetName(displayedTower.getTowerType()), 490, 660);
+            g.drawString("ID: "+displayedTower.getId(), 490, 675);
+        }
+
     }
 
 
@@ -117,5 +142,7 @@ public class ActionBar extends Bar{
     public Playing getPlaying() {
         return playing;
     }
+
+    
 
 }

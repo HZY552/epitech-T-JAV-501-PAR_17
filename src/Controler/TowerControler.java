@@ -45,6 +45,17 @@ public class TowerControler {
         }
     }
 
+    public ATower getTowerPosition(int x, int y) {
+        for(ATower t : pokemons){
+            if(t.getX() == x){
+                if(t.getY() == y){
+                    return t;
+                }
+            }
+        }
+        return null;
+    }
+
     public BufferedImage[] getPokemonsImgs(){
         return pokemonImgs;
     }
@@ -53,13 +64,12 @@ public class TowerControler {
         pokemons.add(new ATower(Posx, Posy, Amount++, selectTower.getTowerType()));
     }
 
-
-
-
     
     public Playing getPlaying() {
         return playing;
     }
 
+
+    
     
 }
