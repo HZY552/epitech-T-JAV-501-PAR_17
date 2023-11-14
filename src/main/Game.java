@@ -1,7 +1,5 @@
 package main;
 
-import static main.GameState.gameState;
-
 import javax.swing.JFrame;
 
 import Controler.MaterielsControler;
@@ -96,7 +94,7 @@ public class Game extends JFrame{
                 updates = 0;
                 lastTimeFrame = System.currentTimeMillis();
             }
-        }        
+        }
 
     }
 
