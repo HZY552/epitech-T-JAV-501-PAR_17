@@ -110,4 +110,11 @@ public class Playing extends GameInter implements ISequence{
 
     }
 
+    public int getMouseX() {
+        return mouseX;
+    }
+    public int getMouseY() {
+        return mouseY;
+    }
+
 }

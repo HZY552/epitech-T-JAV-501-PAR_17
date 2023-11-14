@@ -39,5 +39,7 @@ public class TowerControler {
         g.drawImage(pokemons[0], tower.getX(), tower.getY(), null);
     }
     
-
+    public Playing getPlaying() {
+        return playing;
+    }
 }

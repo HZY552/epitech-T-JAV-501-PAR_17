@@ -1,7 +1,5 @@
 package main;
 
-import static main.GameState.gameState;
-
 import javax.swing.JFrame;
 
 import Controler.MaterielsControler;
@@ -91,7 +89,7 @@ public class Game extends JFrame{
             }
              //FPS
             if(System.currentTimeMillis() - lastTimeFrame >=1000){
-                //System.out.println("FPS: "+frame +" | UPS: "+ updates);
+                System.out.println("FPS: "+frame +" | UPS: "+ updates);
                 frame = 0;
                 updates = 0;
                 lastTimeFrame = System.currentTimeMillis();

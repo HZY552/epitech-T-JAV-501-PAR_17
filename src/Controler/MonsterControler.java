@@ -51,4 +51,7 @@ public class MonsterControler {
         g.drawImage(monsterArr[0], (int)e.getX(), (int)e.getY(), null);
     }
 
+    public Playing getPlaying() {
+        return playing;
+    }
 }

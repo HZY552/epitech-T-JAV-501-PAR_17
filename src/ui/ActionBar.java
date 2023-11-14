@@ -13,9 +13,6 @@ public class ActionBar extends Bar{
     private Playing playing;
     private Button buttonM;
 
-    
-
-
     public ActionBar(int x, int y, int width, int height, Playing playing){
         super(x, y, width, height);
         this.playing = playing;
@@ -65,6 +62,10 @@ public class ActionBar extends Bar{
 
     public void mouseReleased(int x, int y) {
         buttonM.resetBooleans();
+    }
+
+    public Playing getPlaying() {
+        return playing;
     }
 
 }
