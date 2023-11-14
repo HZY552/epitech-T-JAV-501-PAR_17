@@ -1,3 +1,4 @@
+package Monsters;
 public class MeleeMonster extends Enemy {
     private static final int MAX_HEALTH = 100;
     private static final int ATTACK_DAMAGE = 10;

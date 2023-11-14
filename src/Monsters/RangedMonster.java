@@ -1,3 +1,4 @@
+package Monsters;
 public class RangedMonster extends Enemy {
     private static final int MAX_HEALTH = 80;
     private static final int ATTACK_DAMAGE = 8;

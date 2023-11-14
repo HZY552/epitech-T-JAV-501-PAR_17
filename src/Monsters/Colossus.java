@@ -1,3 +1,4 @@
+package Monsters;
 public class Colossus extends Enemy {
     private static final int MAX_HEALTH = 400;
     private static final int ATTACK_DAMAGE = 20;
