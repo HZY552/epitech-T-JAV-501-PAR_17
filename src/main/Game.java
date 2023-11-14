@@ -32,8 +32,6 @@ public class Game extends JFrame{
         //setLocationRelativeTo(null);
         setResizable(false);
 
-        
-    
         add(gs);
         pack(); //to have the right dimension because there was some sprint hiding
 
@@ -126,7 +124,7 @@ public class Game extends JFrame{
 
 
     public static void main(String[] args) {
-        Game game = new Game(); 
+        Game game = new Game();
         game.gs.inputs();
         game.runGame();
     }

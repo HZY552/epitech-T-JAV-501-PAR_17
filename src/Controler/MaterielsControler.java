@@ -1,5 +1,7 @@
 package Controler;
 
+import static Save.Constants.Tiles.*;
+
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
@@ -34,32 +36,32 @@ public class MaterielsControler {
         
         int id = 0;
 
-        materials.add(GRASS = new Material(getSprite(9, 0),id++)); //[0] = grass
-        materials.add(WATER = new Material(getAnySprites(0, 0),id++));//[1] = water
+        materials.add(GRASS = new Material(getSprite(9, 0),id++,GRASS_TILE)); //[0] = grass
+        materials.add(WATER = new Material(getAnySprites(0, 0),id++,WATER_TILE));//[1] = water
         
-        roads.add(ROADH = new Material(getSprite(8, 0),id++));//[1] = roadH
-        roads.add(ROADV = new Material(RotateImg.getRotationImg(getSprite(8,0),90), id++));//[2] = roadV
+        roads.add(ROADH = new Material(getSprite(8, 0),id++,ROAD_TILE));//[1] = roadH
+        roads.add(ROADV = new Material(RotateImg.getRotationImg(getSprite(8,0),90), id++,ROAD_TILE));//[2] = roadV
         
-        turn.add(VTURNR_ROAD = new Material(getSprite(7, 0), id++));
-        turn.add(HTURNR_ROAD = new Material(RotateImg.getRotationImg(getSprite(7,0), 180), id++));
-        turn.add(HTURNL_ROAD = new Material(RotateImg.getRotationImg(getSprite(7,0),-90), id++));
-        turn.add(VTURNL_ROAD = new Material(RotateImg.getRotationImg(getSprite(7,0),90), id++));
+        turn.add(VTURNR_ROAD = new Material(getSprite(7, 0), id++,ROAD_TILE));
+        turn.add(HTURNR_ROAD = new Material(RotateImg.getRotationImg(getSprite(7,0), 180), id++,ROAD_TILE));
+        turn.add(HTURNL_ROAD = new Material(RotateImg.getRotationImg(getSprite(7,0),-90), id++,ROAD_TILE));
+        turn.add(VTURNL_ROAD = new Material(RotateImg.getRotationImg(getSprite(7,0),90), id++,ROAD_TILE));
         
-        corner.add(BOTLEFT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),0), id++));//[3] = BotLeft_Water
-        corner.add(BOTRIGHT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),-90), id++));//[4] = BotRight_Water
-        corner.add(TOPLEFT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),90), id++));//[5] = TopLeft_Water
-        corner.add(TOPRIGHT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),180), id++));//[6] = TopRight_Water
+        corner.add(BOTLEFT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),0), id++,WATER_TILE));//[3] = BotLeft_Water
+        corner.add(BOTRIGHT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),-90), id++,WATER_TILE));//[4] = BotRight_Water
+        corner.add(TOPLEFT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),90), id++,WATER_TILE));//[5] = TopLeft_Water
+        corner.add(TOPRIGHT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),180), id++,WATER_TILE));//[6] = TopRight_Water
         
-        border.add(BORDERTOP_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(6,0),0),id++));
-        border.add(BORDERRIGHT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(6,0),90),id++));
-        border.add(BORDERBOT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(6,0),180),id++));
-        border.add(BORDERLEFT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(6,0),-90),id++));
+        border.add(BORDERTOP_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(6,0),0),id++,WATER_TILE));
+        border.add(BORDERRIGHT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(6,0),90),id++,WATER_TILE));
+        border.add(BORDERBOT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(6,0),180),id++,WATER_TILE));
+        border.add(BORDERLEFT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(6,0),-90),id++,WATER_TILE));
         
 
-        island.add(ISLANDTL = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(4,0),0), id++));
-        island.add(ISLANDTR = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(4,0),90), id++));
-        island.add(ISLANDBR = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(4,0),180), id++));
-        island.add(ISLANDBL = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(4,0),-90), id++));
+        island.add(ISLANDTL = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(4,0),0), id++,WATER_TILE));
+        island.add(ISLANDTR = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(4,0),90), id++,WATER_TILE));
+        island.add(ISLANDBR = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(4,0),180), id++,WATER_TILE));
+        island.add(ISLANDBL = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(4,0),-90), id++,WATER_TILE));
         
         materials.addAll(roads);
         materials.addAll(turn);
@@ -82,6 +84,11 @@ public class MaterielsControler {
 
 
     //getter
+
+    public Material getTile(int id){
+        return materials.get(id);
+    }
+
     public BufferedImage getSprite(int i){
         return materials.get(i).getSprite();
     }

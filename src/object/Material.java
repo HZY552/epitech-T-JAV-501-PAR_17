@@ -5,16 +5,23 @@ import java.awt.image.BufferedImage;
 public class Material {
     private BufferedImage[] sprite;
     private int id;
+    private int tileType;
 
-    public Material(BufferedImage s,int id){
+    public Material(BufferedImage s,int id,int tileType){
         this.sprite = new BufferedImage[1];
         this.sprite[0] = s;
         this.id = id;
+        this.tileType = tileType;
     }
 
-    public Material(BufferedImage[] s, int id){
+    public Material(BufferedImage[] s, int id,int tileType){
         this.sprite = s;
         this.id = id;
+        this.tileType = tileType;
+    }
+
+    public int getTileType() {
+        return tileType;
     }
 
     public BufferedImage getSprite(int animation){

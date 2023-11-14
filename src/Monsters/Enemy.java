@@ -1,5 +1,7 @@
 package Monsters;
 
+import static Save.Constants.Direction.*;
+
 import java.awt.Rectangle;
 
 public class Enemy {
@@ -7,18 +9,39 @@ public class Enemy {
     private int id,health,attackDamage;
     private float x,y; //SPEED float because we have 60 updates per sec so if its int for 1sec it will move 60 times
     private Rectangle rectangle;
+    private int enemyType;
+    private int lastDir;
 
-
-    public Enemy(int x,int y,int id) {
+    public Enemy(int x,int y,int id,int enemyType) {
         this.x = x;
         this.y = y;
         this.id = id;
-        rectangle = new Rectangle((int)x,(int)y,32,32); 
+        this.enemyType = enemyType;
+        rectangle = new Rectangle((int)x,(int)y,32,32);
+        lastDir = UP;
     }
 
-    public void move(float mx, float my){
-        x += mx;
-        y += my;
+    public void move(float speed, int dir){
+        lastDir = dir;
+        switch (dir) {
+            case LEFT:
+                this.x -= speed;
+                break;
+            case UP:
+                this.y -= speed;
+                break;
+            case RIGHT:
+                this.x += speed;
+                break;
+            case DOWN:
+                this.y += speed;
+                break;
+        }
+    }
+
+    public void setPos(int x,int y){
+        this.x = x;
+        this.y = y;
     }
 
     public void attack() {
@@ -26,6 +49,9 @@ public class Enemy {
 
 
     //getter
+    public int getEnemyType() {
+        return enemyType;
+    }
     public int getHealth() {
         return health;
     }
@@ -44,5 +70,10 @@ public class Enemy {
     public int getAttackDamage() {
         return attackDamage;
     }
-    
+    public int getLastDir() {
+        return lastDir;
+    }
+    public void setLastDir(int NewlastDir) {
+        this.lastDir = NewlastDir;
+    }
 }
