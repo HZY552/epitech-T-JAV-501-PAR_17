@@ -94,7 +94,7 @@ public class Game extends JFrame{
                 updates = 0;
                 lastTimeFrame = System.currentTimeMillis();
             }
-        }        
+        }
 
     }
 
