@@ -36,8 +36,18 @@ public class TowerControler {
     }
 
     public void draw(Graphics g){
-        g.drawImage(pokemons[0], tower.getX(), tower.getY(), null);
+        g.drawImage(pokemons[1], tower.getX(), tower.getY(), null);
     }
+
+    public BufferedImage[] getPokemonsImgs(){
+        return pokemons;
+    }
+
+
+
+
+
+
     
     public Playing getPlaying() {
         return playing;

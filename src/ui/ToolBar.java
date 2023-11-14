@@ -64,10 +64,11 @@ public class ToolBar extends Bar {
         buttonM.draw(g);
         buttonSave.draw(g);
         //drawButtonMaterials(g);
-        drawDefaultButton(g,bGrass);
-        drawDefaultButton(g,bWater);
+        drawDefaultImage(g,bGrass);
+        drawDefaultImage(g,bWater);
         drawSelectedMat(g);
         drawMapButton(g);
+
 
     
     }
@@ -81,24 +82,15 @@ public class ToolBar extends Bar {
         editing.setSelectedMat(selectedMat);
     }
 
-    private void drawDefaultButton(Graphics g, Button b) {
+    private void drawDefaultImage(Graphics g, Button b){
         g.drawImage(getButtonImg(b.getId()), b.x, b.y,b.width,b.height, null);
-        //mouseOver
-        if(b.isMouseOver()){
-            g.setColor(Color.white);
-        }else{
-            g.setColor(Color.BLACK);
-        }
-        //border 
-        g.drawRect(b.x, b.y, b.width, b.height);
-
-        //mousePressed
-        if(b.isMousePressed()){
-            g.drawRect(b.x+1, b.y+1, b.width-2, b.height-2);
-            g.drawRect(b.x+2, b.y+2, b.width-4, b.height-4);
-        }
-
+        drawFeedbackButton(g, b);
     }
+
+    private BufferedImage getButtonImg(int id) {
+        return editing.getGame().getMaterielsControler().getSprite(id);
+    }
+
 
     private void drawMapButton(Graphics g) {
         for(Map.Entry<Button,ArrayList<Material>> e : map.entrySet()){
@@ -144,11 +136,6 @@ public class ToolBar extends Bar {
         drawButton(g);
 
     }
-
-    private BufferedImage getButtonImg(int id) {
-        return editing.getGame().getMaterielsControler().getSprite(id);
-    }
-
 
 
     public void mouseClicked(int x, int y) {

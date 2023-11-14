@@ -110,6 +110,12 @@ public class Playing extends GameInter implements ISequence{
 
     }
 
+    public TowerControler getTowerControler() {
+        return towerControler;
+    }
+    public MonsterControler getMonsterControler() {
+        return monsterControler;
+    }
     public int getMouseX() {
         return mouseX;
     }
