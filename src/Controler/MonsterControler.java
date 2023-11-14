@@ -16,7 +16,7 @@ public class MonsterControler {
     public MonsterControler(Playing playing) {
         this.playing = playing;
         monsterArr = new BufferedImage[4];
-        addEnemy(9, 4);
+        addEnemy(1, 19);
         loadMonsters();
         
     }
@@ -37,7 +37,7 @@ public class MonsterControler {
 
     public void update(){
         for(Enemy e : enemies){
-            e.move(0, -1.5f);
+            e.move(0, -0.5f);
         }
     }
 

@@ -13,6 +13,7 @@ public class MaterielsControler {
         VTURNR_ROAD,VTURNL_ROAD, HTURNR_ROAD, HTURNL_ROAD,
         BORDERTOP_WATER, BORDERRIGHT_WATER,BORDERBOT_WATER,BORDERLEFT_WATER,
         ISLANDTL,ISLANDTR,ISLANDBR,ISLANDBL;
+        
     public BufferedImage minions;
     public ArrayList<Material> materials = new ArrayList<>();
     
@@ -69,11 +70,7 @@ public class MaterielsControler {
 
     }
 
-    private BufferedImage[] getImgs(int x, int y, int xx, int yy){
-        return new BufferedImage[]{getSprite(x,y),getSprite(xx, yy)};
-    }
-
-
+    
     private void loadSprites() {
         minions = LoadSave.getSpritesMinions();
     }
@@ -85,6 +82,9 @@ public class MaterielsControler {
 
 
     //getter
+    private BufferedImage[] getImgs(int x, int y, int xx, int yy){
+        return new BufferedImage[]{getSprite(x,y),getSprite(xx, yy)};
+    }
     public BufferedImage getSprite(int i){
         return materials.get(i).getSprite();
     }

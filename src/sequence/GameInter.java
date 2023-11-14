@@ -4,7 +4,7 @@ import java.awt.image.BufferedImage;
 
 import main.Game;
 
-public class GameInter { // different sequence in the game
+public class GameInter { // Game interaction different sequence in the game
 
     protected Game game;
     protected int ANIMATION_SPEED = 10;

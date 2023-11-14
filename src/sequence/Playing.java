@@ -3,6 +3,7 @@ package sequence;
 import java.awt.Graphics;
 
 import Controler.MonsterControler;
+import Controler.TowerControler;
 import Save.LoadSave;
 import main.Game;
 import ui.ActionBar;
@@ -14,6 +15,7 @@ public class Playing extends GameInter implements ISequence{
     private int mouseX, mouseY;
     private ActionBar bottomBar;
     private MonsterControler monsterControler;
+    private TowerControler towerControler;
 
     
     public Playing(Game game){
@@ -21,6 +23,7 @@ public class Playing extends GameInter implements ISequence{
         loadDefaultlvl();
         bottomBar = new ActionBar(0, 640, 640, 100, this);
         monsterControler = new MonsterControler(this);
+        towerControler = new TowerControler(this);
 
     }
 
@@ -28,6 +31,7 @@ public class Playing extends GameInter implements ISequence{
     public void update(){
         updateTime();
         monsterControler.update();
+        towerControler.update();
     }
 
 
@@ -35,6 +39,7 @@ public class Playing extends GameInter implements ISequence{
     public void render(Graphics g){
         drawlevel(g);
         bottomBar.draw(g);
+        towerControler.draw(g);
         monsterControler.draw(g);
         
     }
