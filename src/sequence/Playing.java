@@ -57,19 +57,20 @@ public class Playing extends GameInter implements ISequence{
                 if(isAnimation(id)){
                     g.drawImage(getSprite(id,animation), x*32, y*32, null);
                 }else{
-                   g.drawImage(getSprite(id), x*32, y*32, null);
+                    g.drawImage(getSprite(id), x*32, y*32, null);
                 }
             }
         }
     }
 
+    public int getTileType(int x,int y){
+        int id = lvl[y / 32][x / 32];
+        return game.getMaterielsControler().getTile(id).getTileType();
+    }
 
     public void setLvl(int[][] lvl){
         this.lvl = lvl;
     }
-
-    
-
 
     public void mouseClicked(int x, int y) {
         if(y>=640){
