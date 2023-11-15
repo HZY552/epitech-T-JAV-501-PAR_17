@@ -1,6 +1,7 @@
 package Controler;
 
 import static Save.Constants.Direction.*;
+import static Save.Constants.Enemies.*;
 import static Save.Constants.Tiles.*;
 
 import java.awt.Color;
@@ -9,6 +10,10 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 import Monsters.Enemy;
+import Monsters.Giovanni;
+import Monsters.James;
+import Monsters.Jessie;
+import Monsters.Trocket_velo;
 import Save.LoadSave;
 import sequence.Playing;
 
@@ -23,31 +28,50 @@ public class MonsterControler {
     public MonsterControler(Playing playing) {
         this.playing = playing;
         monsterArr = new BufferedImage[4];
+        addEnemy(1*32, 19*32,JAMES);
+        addEnemy(1*32, 18*32,JESSIE);
+        addEnemy(1*32, 17*32,TROCKET_VELO);
+        addEnemy(1*32, 16*32,GIOVANNI);
         loadMonsters();
-        addEnemy(1, 19);
     }
 
     public void loadMonsters(){
         BufferedImage minions = LoadSave.getSpritesMinions();
-        monsterArr[0] =minions.getSubimage(0, 32, 32, 32);
-        monsterArr[1] =minions.getSubimage(32, 32, 32, 32);
-        monsterArr[2] =minions.getSubimage(32*2, 32, 32, 32);
-        monsterArr[3] =minions.getSubimage(32*3, 32, 32, 32);
+
+        for(int i = 0;i < 4;i++){
+            monsterArr[i] = minions.getSubimage(i * 32, 32, 32, 32);
+        }
     }
 
-    
 
-    public void addEnemy(int x, int y){
-        enemies.add(new Enemy(32*x, 32*y, 0,3));
+    public void addEnemy(int x, int y,int enemyType){
+        switch (enemyType) {
+            case JAMES:
+                enemies.add(new James(x, y, 0));
+                break;
+            case JESSIE:
+                enemies.add(new Jessie(x, y, 0));
+                break;
+            case GIOVANNI:
+                enemies.add(new Giovanni(x, y, 0));
+                break;
+            case TROCKET_VELO:
+                enemies.add(new Trocket_velo(x, y, 0));
+                break;
+        }
     }
 
     public void update(){
         for(Enemy e : enemies){
-            isNextTileRoad(e);
+
+            updateEnemyMove(e);
         }
     }
 
-    public boolean isNextTileRoad(Enemy e){
+    public void updateEnemyMove(Enemy e){
+        if (e.getLastDir() == -1){
+            setNewDirectionAndMove(e);
+        }
 
         int newX = (int)(e.getX() + getSpeedAndWidth(e.getLastDir()));
         int newY = (int)(e.getY() + getSpeedAndHeight(e.getLastDir()));
@@ -61,8 +85,6 @@ public class MonsterControler {
             // find new direction
             setNewDirectionAndMove(e);
         }
-
-        return false;
     }
 
     private boolean isAtEnd(Enemy e){
@@ -154,7 +176,8 @@ public class MonsterControler {
     }
 
     private void drawEnemy(Enemy e, Graphics g) {
-        g.drawImage(monsterArr[3], (int)e.getX(), (int)e.getY(), null);
+
+        g.drawImage(monsterArr[e.getEnemyType()], (int)e.getX(), (int)e.getY(), null);
     }
 
     public Playing getPlaying() {

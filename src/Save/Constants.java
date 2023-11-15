@@ -20,6 +20,13 @@ public class Constants {
             }
         }
     }
+
+    public static class Enemies {
+        public static final int JAMES = 0;
+        public static final int JESSIE = 1;
+        public static final int TROCKET_VELO = 2;
+        public static final int GIOVANNI = 3;
+    }
     
     public static class Direction {
         public static final int LEFT = 0;
