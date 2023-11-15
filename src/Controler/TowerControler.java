@@ -2,6 +2,7 @@ package Controler;
 
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 
 import Save.LoadSave;
 import Tower.ATower;
@@ -9,19 +10,22 @@ import sequence.Playing;
 
 public class TowerControler {
     private Playing playing;
-    private BufferedImage[] pokemons;
-    private ATower tower;
+    private BufferedImage[] pokemonImgs;
+    private ArrayList<ATower> pokemons = new ArrayList<>();
+    private int Amount = 0;
 
     public TowerControler(Playing playing){
         this.playing = playing;
 
         loadTower();
-        initTower();
     }
 
+
+    /*
     private void initTower() {
-        tower = new ATower(3*32, 6*32, 0, 0);
+        //tower = new ATower(3*32, 6*32, 0, ARCHER);
     }
+    */
 
     public void update(){
         
@@ -29,27 +33,43 @@ public class TowerControler {
 
     private void loadTower() {
         BufferedImage minions = LoadSave.getSpritesMinions();
-        pokemons = new BufferedImage[3];
+        pokemonImgs = new BufferedImage[3];
         for (int i = 0; i < 3; i++){
-            pokemons[i] = minions.getSubimage((4+i)*32, 32, 32, 32);
+            pokemonImgs[i] = minions.getSubimage((4 + i) * 32, 32, 32, 32);
         }
     }
 
     public void draw(Graphics g){
-        g.drawImage(pokemons[1], tower.getX(), tower.getY(), null);
+        for (ATower t : pokemons){
+            g.drawImage(pokemonImgs[t.getTowerType()], t.getX(), t.getY(), null);
+        }
+    }
+
+    public ATower getTowerPosition(int x, int y) {
+        for(ATower t : pokemons){
+            if(t.getX() == x){
+                if(t.getY() == y){
+                    return t;
+                }
+            }
+        }
+        return null;
     }
 
     public BufferedImage[] getPokemonsImgs(){
-        return pokemons;
+        return pokemonImgs;
     }
 
-
-
-
-
+    public void addTower(ATower selectTower, int Posx, int Posy) {
+        pokemons.add(new ATower(Posx, Posy, Amount++, selectTower.getTowerType()));
+    }
 
     
     public Playing getPlaying() {
         return playing;
     }
+
+
+    
+    
 }

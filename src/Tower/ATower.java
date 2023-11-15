@@ -8,7 +8,7 @@ public class ATower {
         this.x = x;
         this.y = y;
         this.id = id; 
-        this.towerType = id;
+        this.towerType = towerType;
     }
 
     public int getX() {

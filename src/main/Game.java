@@ -29,12 +29,12 @@ public class Game extends JFrame{
         editing = new MapEditing(this);
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        //setLocationRelativeTo(null);
         setResizable(false);
 
         add(gs);
         pack(); //to have the right dimension because there was some sprint hiding
-
+        
+        setLocationRelativeTo(null);
         setVisible(true);//be visible
 
     }
