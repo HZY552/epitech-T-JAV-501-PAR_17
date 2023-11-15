@@ -14,7 +14,7 @@ import javax.imageio.ImageIO;
 public class LoadSave {
     public static BufferedImage getSpritesMinions(){
         BufferedImage img = null;
-        InputStream is = LoadSave.class.getClassLoader().getResourceAsStream("Image/spriteminions.png");
+        InputStream is = LoadSave.class.getClassLoader().getResourceAsStream("Image/spritepokemons.png");
         try{
             img = ImageIO.read(is);
         }catch(IOException e){

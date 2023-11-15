@@ -28,6 +28,8 @@ public class KeyboardListener implements KeyListener{
             GameState.gameState = SETTINGS;
         }else if (GameState.gameState == EDIT){
             game.getEditing().keyPressed(e);
+        }else if (e.getKeyCode() == KeyEvent.VK_S){
+            game.getPlaying().keyPressed(e);
         }
 
     }

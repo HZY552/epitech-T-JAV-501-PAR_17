@@ -3,6 +3,7 @@ package sequence;
 import static Save.Constants.Tiles.GRASS_TILE;
 
 import java.awt.Graphics;
+import java.awt.event.KeyEvent;
 
 import Controler.MonsterControler;
 import Controler.TowerControler;
@@ -146,8 +147,14 @@ public class Playing extends GameInter implements ISequence{
 
     @Override
     public void mouseDragged(int x, int y) {
-
     }
+
+    public void keyPressed(KeyEvent e) {
+        if(e.getKeyCode() == KeyEvent.VK_S){
+            selectTower = null;
+        }
+    }
+
 
     public TowerControler getTowerControler() {
         return towerControler;
@@ -161,6 +168,7 @@ public class Playing extends GameInter implements ISequence{
     public int getMouseY() {
         return mouseY;
     }
+
 
 
 
