@@ -22,17 +22,25 @@ public class MonsterControler {
     private Playing playing;
     private BufferedImage[] monsterArr;
     private ArrayList<Enemy> enemies = new ArrayList<>();
-    private float speed = 0.5f;
     private int HPbar = 20;
+    private float speed = 0.5f;
+    private BufferedImage slowEffect;
 
     public MonsterControler(Playing playing) {
         this.playing = playing;
         monsterArr = new BufferedImage[4];
+
+        loadEffectImg();
+
         addEnemy(1*32, 19*32,JAMES);
         addEnemy(1*32, 18*32,JESSIE);
         addEnemy(1*32, 17*32,TROCKET_VELO);
         addEnemy(1*32, 16*32,GIOVANNI);
         loadMonsters();
+    }
+
+    private void loadEffectImg() {
+        slowEffect = LoadSave.getSpritesMinions().getSubimage(32*9,32*2,32,32);
     }
 
     public void loadMonsters(){
@@ -158,7 +166,11 @@ public class MonsterControler {
         for(Enemy e : enemies){
             drawEnemy(e, g);
             drawHealthBar(e, g);
+            drawEffects(e,g);
         }
+    }
+
+    private void drawEffects(Enemy e,Graphics g) {
     }
 
     private void drawHealthBar(Enemy e, Graphics g){

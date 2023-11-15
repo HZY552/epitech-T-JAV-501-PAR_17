@@ -12,6 +12,8 @@ public class Enemy {
     private Rectangle rectangle;
     private int enemyType;
     private int lastDir;
+    protected int slowTickLimit = 120;
+    protected int slowTick = 120;
 
     public Enemy(int x,int y,int id,int enemyType) {
         this.x = x;
@@ -28,6 +30,12 @@ public class Enemy {
 
     public void move(float speed, int dir){
         lastDir = dir;
+
+        if (slowTick < slowTickLimit) {
+            slowTick++;
+            speed*=0.5f;
+        }
+
         switch (dir) {
             case LEFT:
                 this.x -= speed;
@@ -52,6 +60,9 @@ public class Enemy {
     public void attack() {
     }
 
+    public void slow() {
+        slowTick=0;
+    }
 
     //getter
     public float getHealthBar(){
