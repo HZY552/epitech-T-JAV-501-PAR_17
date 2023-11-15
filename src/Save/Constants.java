@@ -3,18 +3,18 @@ package Save;
 public class Constants {
 
     public static class Towers{
-        public static final int CANNON = 0;
-        public static final int ARCHER = 1;
-        public static final int WIZARD = 2;
+        public static final int BULBASAUR = 0;
+        public static final int CHARIZARD = 1;
+        public static final int SQUIRTLE = 2;
 
         public static String GetName(int towerType){
             switch (towerType) {
-                case CANNON:
-                    return "Cannon";
-                case ARCHER:
-                    return "Archer";
-                case WIZARD:
-                    return "Wizard";
+                case BULBASAUR:
+                    return "Bulbasaur";
+                case SQUIRTLE:
+                    return "Squirtle";
+                case CHARIZARD:
+                    return "Charizard";
                 default:
                     return "";
             }
