@@ -53,7 +53,6 @@ public class Game extends JFrame{
                 break;
             default:
                 break;
-           
         }
     }
     
