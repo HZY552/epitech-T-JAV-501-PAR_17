@@ -1,8 +1,11 @@
 package Tower;
 
-public class ATower {
-    private int x, y, id, towerType;
+//Merci TELEMET pour les sprites
 
+public class ATower implements ITower{
+    private int x, y, id, towerType;
+    protected float damage,range,cooldown;
+    protected int level;
 
     public ATower(int x, int y, int id, int towerType){
         this.x = x;
@@ -11,16 +14,69 @@ public class ATower {
         this.towerType = towerType;
     }
 
+    
+
+
+
+
+
+
+
+
+
+    @Override
+    public void upgradeDamage() {
+    }
+
+    @Override
+    public void upgradeRange() {
+    }
+
+    //getter & setter
+
+    @Override
     public int getX() {
         return x;
     }
+    @Override
     public int getY() {
         return y;
     }
+    @Override
     public int getTowerType() {
         return towerType;
     }
+    @Override
     public int getId() {
         return id;
+    }
+    @Override
+    public int getLevel() {
+        return level;
+    }
+
+    @Override
+    public int getTargetNumber() {
+        return 1;
+    }
+
+    @Override
+    public void setDamage(float damage) {
+        this.damage = damage;
+    }
+
+    @Override
+    public float getDamage() {
+        return damage;
+    }
+
+    @Override
+    public void setRange(float range) {
+        this.range = range;
+    }
+
+    @Override
+    public float getRange() {
+        return range;
     }
 }

@@ -15,7 +15,7 @@ public class ActionBar extends Bar{
     
     private Playing playing;
     private Button buttonM;
-    private ATower selectedTower, displayedTower;
+    private ATower selectedPokemon, displayedPokemon;
     private Button[] pokButtons;
 
     public ActionBar(int x, int y, int width, int height, Playing playing){
@@ -31,7 +31,7 @@ public class ActionBar extends Bar{
 
         drawButton(g);
 
-        drawDisplayedTower(g);
+        drawDisplayedPokemon(g);
     }
 
 
@@ -66,25 +66,32 @@ public class ActionBar extends Bar{
         }
     }
 
-    public void displayTower(ATower t) {
-        displayedTower = t;
+    public void displayPokmon(ATower t) {
+        displayedPokemon = t;
     }
 
-    private void drawDisplayedTower(Graphics g) {
-        if (displayedTower != null){
+    private void drawDisplayedPokemon(Graphics g) {
+        if (displayedPokemon != null){
             g.setColor(Color.gray);
             g.fillRect(410, 645, 220, 85);
             g.setColor(Color.black);
             g.drawRect(410, 645, 220, 85);
             g.drawRect(420, 650, 50, 50);            
-            g.drawImage(playing.getTowerControler().getPokemonsImgs()[displayedTower.getTowerType()], 420, 650, 50, 50, null);
+            g.drawImage(playing.getTowerControler().getPokemonsImgs()[displayedPokemon.getTowerType()], 420, 650, 50, 50, null);
             g.setFont(new Font("LucidaSans",Font.BOLD,15));
-            g.drawString(""+Towers.GetName(displayedTower.getTowerType()), 490, 660);
-            g.drawString("ID: "+displayedTower.getId(), 490, 675);
+            g.drawString(""+Towers.GetName(displayedPokemon.getTowerType()), 490, 660);
+            g.drawString("ID: "+displayedPokemon.getId(), 490, 675);
+
+            drawSelectedPokemonBorder(g);
         }
 
     }
 
+
+    private void drawSelectedPokemonBorder(Graphics g) {
+        g.setColor(Color.RED);
+        g.drawRect(displayedPokemon.getX(), displayedPokemon.getY(), 32,32);
+    }
 
     public void mouseClicked(int x, int y) {
         if(buttonM.getRectangle().contains(x,y)){
@@ -92,8 +99,8 @@ public class ActionBar extends Bar{
         }else{
             for (Button b : pokButtons){
                 if(b.getRectangle().contains(x, y)){
-                    selectedTower = new ATower(0, 0, -1, b.getId());
-                    playing.setSelectedTower(selectedTower);
+                    selectedPokemon = new ATower(0, 0, -1, b.getId());
+                    playing.setSelectedPokemon(selectedPokemon);
                     return;
                 }
             }

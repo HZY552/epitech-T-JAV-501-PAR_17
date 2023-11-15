@@ -3,6 +3,7 @@ package Controler;
 import static Save.Constants.Direction.*;
 import static Save.Constants.Tiles.*;
 
+import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -17,12 +18,13 @@ public class MonsterControler {
     private BufferedImage[] monsterArr;
     private ArrayList<Enemy> enemies = new ArrayList<>();
     private float speed = 0.5f;
+    private int HPbar = 20;
 
     public MonsterControler(Playing playing) {
         this.playing = playing;
         monsterArr = new BufferedImage[4];
-        addEnemy(1, 19);
         loadMonsters();
+        addEnemy(1, 19);
     }
 
     public void loadMonsters(){
@@ -33,13 +35,14 @@ public class MonsterControler {
         monsterArr[3] =minions.getSubimage(32*3, 32, 32, 32);
     }
 
+    
+
     public void addEnemy(int x, int y){
-        enemies.add(new Enemy(32*x, 32*y, 0,0));
+        enemies.add(new Enemy(32*x, 32*y, 0,3));
     }
 
     public void update(){
         for(Enemy e : enemies){
-
             isNextTileRoad(e);
         }
     }
@@ -131,12 +134,27 @@ public class MonsterControler {
 
     public void draw(Graphics g){
         for(Enemy e : enemies){
-            drawEnemy(e, g);;
+            drawEnemy(e, g);
+            drawHealthBar(e, g);
         }
     }
 
+    private void drawHealthBar(Enemy e, Graphics g){
+        if(HPbar > 10){
+            g.setColor(Color.GREEN);
+            g.fillRect((int)e.getX() + 16  - (getNewHealthBar(e) / 2) ,(int) e.getY()-10, HPbar, 3);
+        }else{
+            g.setColor(Color.RED);
+            g.fillRect((int)e.getX() + 16  - (getNewHealthBar(e)/2) ,(int) e.getY()-10, HPbar, 3);
+        }
+    }
+
+    private int getNewHealthBar(Enemy e){
+        return (int) (HPbar *e.getHealthBar());
+    }
+
     private void drawEnemy(Enemy e, Graphics g) {
-        g.drawImage(monsterArr[0], (int)e.getX(), (int)e.getY(), null);
+        g.drawImage(monsterArr[3], (int)e.getX(), (int)e.getY(), null);
     }
 
     public Playing getPlaying() {
