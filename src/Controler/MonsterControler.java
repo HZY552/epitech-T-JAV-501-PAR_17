@@ -14,6 +14,7 @@ import Monsters.James;
 import Monsters.Jessie;
 import Monsters.Trocket_velo;
 import Save.LoadSave;
+import object.PathPoint;
 import sequence.Playing;
 
 
@@ -21,15 +22,18 @@ public class MonsterControler {
     private Playing playing;
     private BufferedImage[] monsterArr;
     private ArrayList<Enemy> enemies = new ArrayList<>();
-    private float speed = 0.5f;
+    private float speed = 1.5f;
+    private PathPoint start,end;
 
-    public MonsterControler(Playing playing) {
+    public MonsterControler(Playing playing,PathPoint start,PathPoint end) {
         this.playing = playing;
         monsterArr = new BufferedImage[4];
-        addEnemy(1*32, 19*32,JAMES);
-        addEnemy(1*32, 18*32,JESSIE);
-        addEnemy(1*32, 17*32,TROCKET_VELO);
-        addEnemy(1*32, 16*32,GIOVANNI);
+        this.start = start;
+        this.end = end;
+        addEnemy(JAMES);
+        addEnemy(JESSIE);
+        addEnemy(TROCKET_VELO);
+        addEnemy(GIOVANNI);
         loadMonsters();
     }
 
@@ -41,7 +45,10 @@ public class MonsterControler {
         }
     }
 
-    public void addEnemy(int x, int y,int enemyType){
+    public void addEnemy(int enemyType){
+        int x = start.getxCord() * 32;
+        int y = start.getyCord() * 32;
+
         switch (enemyType) {
             case JAMES:
                 enemies.add(new James(x, y, 0));
@@ -77,6 +84,7 @@ public class MonsterControler {
             e.move(speed, e.getLastDir());
         }else if (isAtEnd(e)) {
             // reached the end
+            System.out.println("Lives Lost!");
         }else{
             // find new direction
             setNewDirectionAndMove(e);
@@ -84,6 +92,12 @@ public class MonsterControler {
     }
 
     private boolean isAtEnd(Enemy e){
+        if (e.getX() == end.getxCord() * 32){
+            if (e.getY() == end.getyCord() * 32){
+                return true;
+            }
+        }
+
         return false;
     }
 
@@ -93,6 +107,10 @@ public class MonsterControler {
         int xCord = (int)(e.getX() / 32);
         int yCord = (int)(e.getY() / 32);
         fixEnemyOffsetTile(e,dir,xCord,yCord);
+
+        if (isAtEnd(e)){
+            return;
+        }
 
         if (dir == LEFT || dir == RIGHT){
             int newY = (int)(e.getY() + getSpeedAndHeight(UP));

@@ -36,10 +36,10 @@ public class MaterielsControler {
         
         int id = 0;
 
-        materials.add(GRASS = new Material(getSprite(9, 0),id++,GRASS_TILE)); //[0] = grass
-        materials.add(WATER = new Material(getAnySprites(0, 0),id++,WATER_TILE));//[1] = water
+        materials.add(GRASS = new Material(getSprite(9, 0),id++,GRASS_TILE)); //1 = grass
+        materials.add(WATER = new Material(getAnySprites(0, 0),id++,WATER_TILE));//0 = water
         
-        roads.add(ROADH = new Material(getSprite(8, 0),id++,ROAD_TILE));//[1] = roadH
+        roads.add(ROADH = new Material(getSprite(8, 0),id++,ROAD_TILE));//[2] = roadH
         roads.add(ROADV = new Material(RotateImg.getRotationImg(getSprite(8,0),90), id++,ROAD_TILE));//[2] = roadV
         
         turn.add(VTURNR_ROAD = new Material(getSprite(7, 0), id++,ROAD_TILE));
