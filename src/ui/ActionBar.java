@@ -8,14 +8,14 @@ import java.awt.Font;
 import java.awt.Graphics;
 
 import Save.Constants.Towers;
-import Tower.ATower;
+import Tower.APokemon;
 import sequence.Playing;
 
 public class ActionBar extends Bar{
     
     private Playing playing;
     private Button buttonM;
-    private ATower selectedPokemon, displayedPokemon;
+    private APokemon selectedPokemon, displayedPokemon;
     private Button[] pokButtons;
 
     public ActionBar(int x, int y, int width, int height, Playing playing){
@@ -24,18 +24,7 @@ public class ActionBar extends Bar{
         initButton();
     }
 
-    public void draw(Graphics g){
-        g.setColor(new Color(220,123,15));
-        g.fillRect(x, y, width, height);
-
-
-        drawButton(g);
-
-        drawDisplayedPokemon(g);
-    }
-
-
-
+    
 
     private void initButton(){
         buttonM = new Button("Menu", 2, 642, 100, 30);
@@ -53,6 +42,16 @@ public class ActionBar extends Bar{
 
     }
 
+    public void draw(Graphics g){
+        g.setColor(new Color(220,123,15));
+        g.fillRect(x, y, width, height);
+
+
+        drawButton(g);
+
+        drawDisplayedPokemon(g);
+    }
+
     private void drawButton(Graphics g){
         buttonM.draw(g);
         
@@ -66,7 +65,7 @@ public class ActionBar extends Bar{
         }
     }
 
-    public void displayPokmon(ATower t) {
+    public void displayPokmon(APokemon t) {
         displayedPokemon = t;
     }
 
@@ -83,31 +82,38 @@ public class ActionBar extends Bar{
             g.drawString("ID: "+displayedPokemon.getId(), 490, 675);
 
             drawSelectedPokemonBorder(g);
+            drawPokemonRange(g);
+
         }
 
     }
 
+    private void drawPokemonRange(Graphics g){
+        g.setColor(Color.white);
+        g.drawOval(displayedPokemon.getX()+ 16-(int)displayedPokemon.getRange()/2 ,
+                     displayedPokemon.getY()+16-(int)displayedPokemon.getRange()/2, (int)displayedPokemon.getRange(), (int)displayedPokemon.getRange());
+    }
 
     private void drawSelectedPokemonBorder(Graphics g) {
         g.setColor(Color.RED);
         g.drawRect(displayedPokemon.getX(), displayedPokemon.getY(), 32,32);
     }
 
+
+    //MouseEvent
     public void mouseClicked(int x, int y) {
         if(buttonM.getRectangle().contains(x,y)){
             SetGameState(MENU);
         }else{
             for (Button b : pokButtons){
                 if(b.getRectangle().contains(x, y)){
-                    selectedPokemon = new ATower(0, 0, -1, b.getId());
+                    selectedPokemon = new APokemon(0, 0, -1, b.getId());
                     playing.setSelectedPokemon(selectedPokemon);
                     return;
                 }
             }
         }
     }
-
-
     public void mouseMoved(int x, int y) {
         buttonM.setMouseOver(false);
         for (Button b : pokButtons){
@@ -124,8 +130,6 @@ public class ActionBar extends Bar{
             }
         }
     }
-
-
     public void mousePressed(int x, int y) {
         if(buttonM.getRectangle().contains(x,y)){
             buttonM.setMousePressed(true);
@@ -137,8 +141,6 @@ public class ActionBar extends Bar{
 
         }
     }
-
-
     public void mouseReleased(int x, int y) {
         buttonM.resetBooleans();
         for (Button b : pokButtons){
@@ -146,6 +148,8 @@ public class ActionBar extends Bar{
             }
     }
 
+
+    //getter
     public Playing getPlaying() {
         return playing;
     }

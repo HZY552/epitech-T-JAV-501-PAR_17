@@ -2,16 +2,17 @@ package Tower;
 
 //Merci TELEMET pour les sprites
 
-public class ATower implements ITower{
+public class APokemon implements ITower{
     private int x, y, id, towerType;
     protected float damage,range,cooldown;
     protected int level;
 
-    public ATower(int x, int y, int id, int towerType){
+    public APokemon(int x, int y, int id, int towerType){
         this.x = x;
         this.y = y;
         this.id = id; 
         this.towerType = towerType;
+        this.range = 500f;
     }
 
     

@@ -9,7 +9,7 @@ import java.awt.event.KeyEvent;
 import Controler.MonsterControler;
 import Controler.TowerControler;
 import Save.LoadSave;
-import Tower.ATower;
+import Tower.APokemon;
 import main.Game;
 import ui.ActionBar;
 
@@ -21,7 +21,7 @@ public class Playing extends GameInter implements ISequence{
     private ActionBar bottomBar;
     private MonsterControler monsterControler;
     private TowerControler towerControler;
-    private ATower selectedPokemon;
+    private APokemon selectedPokemon;
 
     
     public Playing(Game game){
@@ -59,7 +59,7 @@ public class Playing extends GameInter implements ISequence{
     }
 
 
-    public void setSelectedPokemon(ATower selectedPokemon) {
+    public void setSelectedPokemon(APokemon selectedPokemon) {
         this.selectedPokemon = selectedPokemon;
     }
 
@@ -130,13 +130,13 @@ public class Playing extends GameInter implements ISequence{
                     }
                 }
             }else{//
-                ATower t = getTowerPosition(mouseX,mouseY);
+                APokemon t = getTowerPosition(mouseX,mouseY);
                 bottomBar.displayPokmon(t);
             }
         }
     }
 
-    private ATower getTowerPosition(int x, int y) {
+    private APokemon getTowerPosition(int x, int y) {
         return towerControler.getTowerPosition(x,y);
     }
 

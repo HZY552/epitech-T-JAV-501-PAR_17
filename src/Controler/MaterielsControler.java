@@ -36,10 +36,10 @@ public class MaterielsControler {
         
         int id = 0;
 
-        materials.add(GRASS = new Material(getSprite(9, 0),id++,GRASS_TILE)); //[0] = grass
-        materials.add(WATER = new Material(getAnySprites(0, 0),id++,WATER_TILE));//[1] = water
+        materials.add(GRASS = new Material(getSprite(9, 0),id++,GRASS_TILE)); //1 = grass
+        materials.add(WATER = new Material(getAnySprites(0, 0),id++,WATER_TILE));//0 = water
         
-        roads.add(ROADH = new Material(getSprite(8, 0),id++,ROAD_TILE));//[1] = roadH
+        roads.add(ROADH = new Material(getSprite(8, 0),id++,ROAD_TILE));//[2] = roadH
         roads.add(ROADV = new Material(RotateImg.getRotationImg(getSprite(8,0),90), id++,ROAD_TILE));//[2] = roadV
         
         turn.add(VTURNR_ROAD = new Material(getSprite(7, 0), id++,ROAD_TILE));
@@ -47,10 +47,10 @@ public class MaterielsControler {
         turn.add(HTURNL_ROAD = new Material(RotateImg.getRotationImg(getSprite(7,0),-90), id++,ROAD_TILE));
         turn.add(VTURNL_ROAD = new Material(RotateImg.getRotationImg(getSprite(7,0),90), id++,ROAD_TILE));
         
-        corner.add(BOTLEFT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),0), id++,WATER_TILE));//[3] = BotLeft_Water
-        corner.add(BOTRIGHT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),-90), id++,WATER_TILE));//[4] = BotRight_Water
-        corner.add(TOPLEFT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),90), id++,WATER_TILE));//[5] = TopLeft_Water
-        corner.add(TOPRIGHT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),180), id++,WATER_TILE));//[6] = TopRight_Water
+        corner.add(BOTLEFT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),0), id++,WATER_TILE));
+        corner.add(BOTRIGHT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),-90), id++,WATER_TILE));
+        corner.add(TOPLEFT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),90), id++,WATER_TILE));
+        corner.add(TOPRIGHT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(5,0),180), id++,WATER_TILE));
         
         border.add(BORDERTOP_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(6,0),0),id++,WATER_TILE));
         border.add(BORDERRIGHT_WATER = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(6,0),90),id++,WATER_TILE));
