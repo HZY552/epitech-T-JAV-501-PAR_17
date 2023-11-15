@@ -22,6 +22,7 @@ public class Playing extends GameInter implements ISequence{
     private MonsterControler monsterControler;
     private TowerControler towerControler;
     private ATower selectedPokemon;
+    private Boolean gamePaused;
 
     
     public Playing(Game game){
@@ -35,6 +36,8 @@ public class Playing extends GameInter implements ISequence{
 
 
     public void update(){
+        if(!gamePaused) {
+        }
         updateTime();
         monsterControler.update();
         towerControler.update();

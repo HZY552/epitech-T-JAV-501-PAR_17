@@ -15,6 +15,7 @@ public class ActionBar extends Bar{
     
     private Playing playing;
     private Button buttonM;
+    private Button buttonP;
     private ATower selectedPokemon, displayedPokemon;
     private Button[] pokButtons;
 
@@ -39,6 +40,7 @@ public class ActionBar extends Bar{
 
     private void initButton(){
         buttonM = new Button("Menu", 2, 642, 100, 30);
+        buttonP = new Button("Pause", 2, 682, 100, 30);
         pokButtons = new Button[3];
 
         int w = 50;
@@ -55,6 +57,7 @@ public class ActionBar extends Bar{
 
     private void drawButton(Graphics g){
         buttonM.draw(g);
+        buttonP.draw(g);
         
         for(Button b : pokButtons){
             g.setColor(Color.white);
@@ -96,7 +99,11 @@ public class ActionBar extends Bar{
     public void mouseClicked(int x, int y) {
         if(buttonM.getRectangle().contains(x,y)){
             SetGameState(MENU);
-        }else{
+        }
+        else if(buttonP.getRectangle().contains(x,y)){
+            pauseGame();
+        }
+        else{
             for (Button b : pokButtons){
                 if(b.getRectangle().contains(x, y)){
                     selectedPokemon = new ATower(0, 0, -1, b.getId());
@@ -110,12 +117,17 @@ public class ActionBar extends Bar{
 
     public void mouseMoved(int x, int y) {
         buttonM.setMouseOver(false);
+        buttonP.setMouseOver(false);
         for (Button b : pokButtons){
             b.setMouseOver(false);
         }
         if(buttonM.getRectangle().contains(x,y)){
             buttonM.setMouseOver(true);
-        }else{
+        }
+        else if(buttonP.getRectangle().contains(x,y)){
+            buttonP.setMouseOver(true);
+        }
+        else{
             for (Button b : pokButtons){
                 if(b.getRectangle().contains(x, y)){
                     b.setMouseOver(true);
@@ -129,8 +141,11 @@ public class ActionBar extends Bar{
     public void mousePressed(int x, int y) {
         if(buttonM.getRectangle().contains(x,y)){
             buttonM.setMousePressed(true);
-        
-        }for (Button b : pokButtons){
+        }
+        else if(buttonP.getRectangle().contains(x,y)){
+            buttonP.setMousePressed(true);
+        }
+        for (Button b : pokButtons){
             if(b.getRectangle().contains(x,y)){
                 b.setMousePressed(true);
             }
@@ -141,6 +156,7 @@ public class ActionBar extends Bar{
 
     public void mouseReleased(int x, int y) {
         buttonM.resetBooleans();
+        buttonP.resetBooleans();
         for (Button b : pokButtons){
                 b.resetBooleans();
             }
