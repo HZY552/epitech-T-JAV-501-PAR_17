@@ -11,6 +11,8 @@ import java.util.Scanner;
 
 import javax.imageio.ImageIO;
 
+import object.PathPoint;
+
 public class LoadSave {
     public static BufferedImage getSpritesMinions(){
         BufferedImage img = null;
@@ -35,13 +37,17 @@ public class LoadSave {
         }
     }
 
-    public static void WriteFile(File f, int[] arr){
+    public static void WriteFile(File f, int[] arr,PathPoint start,PathPoint end){
 
         try{
             PrintWriter pw = new PrintWriter(f);
             for(Integer i : arr){
                 pw.println(i);
             }
+            pw.println(start.getxCord());
+            pw.println(start.getyCord());
+            pw.println(end.getxCord());
+            pw.println(end.getyCord());
             pw.close();
         }catch(FileNotFoundException e){
             e.printStackTrace();
@@ -72,17 +78,34 @@ public class LoadSave {
             }catch (IOException e){
                 e.printStackTrace();
             }
-            WriteFile(newLevel, arr);
+            WriteFile(newLevel, arr,new PathPoint(0, 0),new PathPoint(0, 0));
         }
     }
 
-    public static void saveLevel(String name, int[][] idArr){
+    public static void saveLevel(String name, int[][] idArr,PathPoint start,PathPoint end){
         File levelFile = new File("src/Image/"+name+".txt");
         if(levelFile.exists()){
-            WriteFile(levelFile,Utility.To1Dint(idArr));
+            WriteFile(levelFile,Utility.To1Dint(idArr),start,end);
         }else{
             System.out.println("File "+name+" doesn't exist.");
             return;
+        }
+    }
+
+    public static ArrayList<PathPoint> GetLevelPathPoints(String name){
+        File lvlFile = new File("src/Image/"+name+".txt");
+
+        if(lvlFile.exists()){
+            ArrayList<Integer> list = ReadFile(lvlFile);
+            ArrayList<PathPoint> points = new ArrayList<>();
+
+            points.add(new PathPoint(list.get(400), list.get(401)));
+            points.add(new PathPoint(list.get(402), list.get(403)));
+
+            return points;
+        }else{
+            System.out.println("File "+name+"doesn't exist");
+            return null;
         }
     }
 
@@ -90,7 +113,7 @@ public class LoadSave {
         File lvlFile = new File("src/Image/"+name+".txt");
         if(lvlFile.exists()){
             ArrayList<Integer> list = ReadFile(lvlFile);
-             return Utility.To2Dint(list, 20, 20);
+            return Utility.To2Dint(list, 20, 20);
         }else{
             System.out.println("File "+name+"doesn't exist");
             return null;

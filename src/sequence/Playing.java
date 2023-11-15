@@ -1,16 +1,18 @@
 package sequence;
 
-import static Save.Constants.Tiles.GRASS_TILE;
+import static Save.Constants.Tiles.*;
 
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.event.KeyEvent;
+import java.util.ArrayList;
 
 import Controler.MonsterControler;
 import Controler.TowerControler;
 import Save.LoadSave;
 import Tower.APokemon;
 import main.Game;
+import object.PathPoint;
 import ui.ActionBar;
 
 public class Playing extends GameInter implements ISequence{
@@ -21,14 +23,17 @@ public class Playing extends GameInter implements ISequence{
     private ActionBar bottomBar;
     private MonsterControler monsterControler;
     private TowerControler towerControler;
+
+    private PathPoint start,end;
     private APokemon selectedPokemon;
+
 
     
     public Playing(Game game){
         super(game);
         loadDefaultlvl();
-        bottomBar = new ActionBar(0, 640, 640, 100, this);
-        monsterControler = new MonsterControler(this);
+        bottomBar = new ActionBar(0, 640, 640, 160, this);
+        monsterControler = new MonsterControler(this,start,end);
         towerControler = new TowerControler(this);
 
     }
@@ -63,13 +68,15 @@ public class Playing extends GameInter implements ISequence{
         this.selectedPokemon = selectedPokemon;
     }
 
-
     public void saveLevel(){
-        LoadSave.saveLevel("new_lvl", lvl);
+        LoadSave.saveLevel("new_lvl", lvl,null,null); // change null to start and end
     }
 
     private void loadDefaultlvl() {
         lvl = LoadSave.GetLvlData("new_lvl");
+        ArrayList<PathPoint> points = LoadSave.GetLevelPathPoints("new_lvl");
+        start = points.get(0);
+        end = points.get(1);
     }
 
     private void drawselectedPokemon(Graphics g) {
