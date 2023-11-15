@@ -4,9 +4,10 @@ import static Save.Constants.Direction.*;
 
 import java.awt.Rectangle;
 
-public class Enemy {
+public class Enemy {    
 
     private int id,health,attackDamage;
+    private int maxHealth;
     private float x,y; //SPEED float because we have 60 updates per sec so if its int for 1sec it will move 60 times
     private Rectangle rectangle;
     private int enemyType;
@@ -18,8 +19,12 @@ public class Enemy {
         this.id = id;
         this.enemyType = enemyType;
         rectangle = new Rectangle((int)x,(int)y,32,32);
+        this.health = 1000;
+        this.maxHealth = 1000;
         lastDir = UP;
     }
+
+
 
     public void move(float speed, int dir){
         lastDir = dir;
@@ -49,6 +54,9 @@ public class Enemy {
 
 
     //getter
+    public float getHealthBar(){
+        return health/(float)maxHealth;
+    }
     public int getEnemyType() {
         return enemyType;
     }

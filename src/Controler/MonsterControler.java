@@ -4,6 +4,7 @@ import static Save.Constants.Direction.*;
 import static Save.Constants.Enemies.*;
 import static Save.Constants.Tiles.*;
 
+import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -24,6 +25,8 @@ public class MonsterControler {
     private ArrayList<Enemy> enemies = new ArrayList<>();
     private float speed = 1.5f;
     private PathPoint start,end;
+    private int HPbar = 20;
+
 
     public MonsterControler(Playing playing,PathPoint start,PathPoint end) {
         this.playing = playing;
@@ -45,10 +48,10 @@ public class MonsterControler {
         }
     }
 
+
     public void addEnemy(int enemyType){
         int x = start.getxCord() * 32;
         int y = start.getyCord() * 32;
-
         switch (enemyType) {
             case JAMES:
                 enemies.add(new James(x, y, 0));
@@ -67,6 +70,7 @@ public class MonsterControler {
 
     public void update(){
         for(Enemy e : enemies){
+
             updateEnemyMove(e);
         }
     }
@@ -170,11 +174,27 @@ public class MonsterControler {
 
     public void draw(Graphics g){
         for(Enemy e : enemies){
-            drawEnemy(e, g);;
+            drawEnemy(e, g);
+            drawHealthBar(e, g);
         }
     }
 
+    private void drawHealthBar(Enemy e, Graphics g){
+        if(HPbar > 10){
+            g.setColor(Color.GREEN);
+            g.fillRect((int)e.getX() + 16  - (getNewHealthBar(e) / 2) ,(int) e.getY()-10, HPbar, 3);
+        }else{
+            g.setColor(Color.RED);
+            g.fillRect((int)e.getX() + 16  - (getNewHealthBar(e)/2) ,(int) e.getY()-10, HPbar, 3);
+        }
+    }
+
+    private int getNewHealthBar(Enemy e){
+        return (int) (HPbar *e.getHealthBar());
+    }
+
     private void drawEnemy(Enemy e, Graphics g) {
+
         g.drawImage(monsterArr[e.getEnemyType()], (int)e.getX(), (int)e.getY(), null);
     }
 

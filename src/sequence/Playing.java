@@ -2,6 +2,7 @@ package sequence;
 
 import static Save.Constants.Tiles.*;
 
+import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
@@ -22,8 +23,10 @@ public class Playing extends GameInter implements ISequence{
     private ActionBar bottomBar;
     private MonsterControler monsterControler;
     private TowerControler towerControler;
-    private ATower selectTower;
     private PathPoint start,end;
+
+    private ATower selectedPokemon;
+
 
     
     public Playing(Game game){
@@ -49,13 +52,20 @@ public class Playing extends GameInter implements ISequence{
         bottomBar.draw(g);
         towerControler.draw(g);
         monsterControler.draw(g);
-        drawSelectedTower(g);
+        drawselectedPokemon(g);
+        drawHighlighted(g);
         
     }
 
 
-    public void setSelectedTower(ATower selectedTower) {
-        this.selectTower = selectedTower;
+    private void drawHighlighted(Graphics g) {
+        g.setColor(Color.white);
+        g.drawRect(mouseX, mouseY, 32,32);
+    }
+
+
+    public void setSelectedPokemon(ATower selectedPokemon) {
+        this.selectedPokemon = selectedPokemon;
     }
 
     public void saveLevel(){
@@ -69,9 +79,9 @@ public class Playing extends GameInter implements ISequence{
         end = points.get(1);
     }
 
-    private void drawSelectedTower(Graphics g) {
-        if (selectTower != null){
-            g.drawImage(towerControler.getPokemonsImgs()[selectTower.getTowerType()], mouseX, mouseY, null);
+    private void drawselectedPokemon(Graphics g) {
+        if (selectedPokemon != null){
+            g.drawImage(towerControler.getPokemonsImgs()[selectedPokemon.getTowerType()], mouseX, mouseY, null);
         }
     
     }
@@ -119,16 +129,16 @@ public class Playing extends GameInter implements ISequence{
         if (y>=640){
             bottomBar.mouseClicked(x, y);
         }else{
-            if (selectTower != null){
+            if (selectedPokemon != null){
                 if(isTileGrass(mouseX,mouseY)){
                     if(getTowerPosition(mouseX,mouseY) == null){
-                        towerControler.addTower(selectTower,mouseX,mouseY);
-                        selectTower = null;
+                        towerControler.addTower(selectedPokemon,mouseX,mouseY);
+                        selectedPokemon = null;
                     }
                 }
             }else{//
                 ATower t = getTowerPosition(mouseX,mouseY);
-                bottomBar.displayTower(t);
+                bottomBar.displayPokmon(t);
             }
         }
     }
@@ -166,7 +176,7 @@ public class Playing extends GameInter implements ISequence{
 
     public void keyPressed(KeyEvent e) {
         if(e.getKeyCode() == KeyEvent.VK_S){
-            selectTower = null;
+            selectedPokemon = null;
         }
     }
 
