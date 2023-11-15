@@ -12,7 +12,8 @@ public class APokemon implements ITower{
         this.y = y;
         this.id = id; 
         this.towerType = towerType;
-        this.range = 500f;
+        this.range = 200f;
+        this.damage = 100f;
     }
 
     
@@ -25,14 +26,10 @@ public class APokemon implements ITower{
 
 
 
-    @Override
-    public void upgradeDamage() {
-    }
+    /*
+    public abstract void upgradeDamage();
 
-    @Override
-    public void upgradeRange() {
-    }
-
+    public abstract void upgradeRange();*/
     //getter & setter
 
     @Override

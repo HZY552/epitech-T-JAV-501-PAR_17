@@ -4,6 +4,7 @@ import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
+import Monsters.Enemy;
 import Save.LoadSave;
 import Tower.APokemon;
 import sequence.Playing;
@@ -21,9 +22,27 @@ public class TowerControler {
     }
 
     public void update(){
-        
+        attack();
     }
 
+    private void attack() {
+        for (APokemon p : pokemons){
+            for(Enemy e : playing.getMonsterControler().getEnemies()){
+                if(e.isAlive())
+                    if(isEnemyInRange(p,e)){
+                        e.hurt(p.getDamage());
+                    }else{
+                        //nothing
+                    }
+            }
+        }
+    }
+
+    private boolean isEnemyInRange(APokemon p , Enemy e){
+        int range = Save.Utility.GetHypotenus(p.getX(), p.getY(), e.getX(), e.getY());
+
+        return range < p.getRange();
+    }
     private void loadTower() {
         BufferedImage minions = LoadSave.getSpritesMinions();
         pokemonImgs = new BufferedImage[3];

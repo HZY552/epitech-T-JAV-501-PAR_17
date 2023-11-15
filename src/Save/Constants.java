@@ -2,6 +2,25 @@ package Save;
 
 public class Constants {
 
+    public static class CT {
+        public static final int FEUILLE = 0;
+        public static final int FEU = 1;
+        public static final int EAU = 2;
+
+        public static float GetSpeed(int CT){
+            switch (CT) {
+                case FEUILLE:
+                    return 3f;
+                case FEU:
+                    return 1f;
+                case EAU:
+                    return 2f;
+                default:
+                    return 0;
+            }
+        }
+    }
+
     public static class Towers{
         public static final int BULBASAUR = 0;
         public static final int CHARIZARD = 1;

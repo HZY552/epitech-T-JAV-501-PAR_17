@@ -70,8 +70,9 @@ public class MonsterControler {
 
     public void update(){
         for(Enemy e : enemies){
-
-            updateEnemyMove(e);
+            if(e.isAlive()){
+                updateEnemyMove(e);
+            }
         }
     }
 
@@ -200,5 +201,9 @@ public class MonsterControler {
 
     public Playing getPlaying() {
         return playing;
+    }
+
+    public ArrayList<Enemy> getEnemies() {
+        return enemies;
     }
 }

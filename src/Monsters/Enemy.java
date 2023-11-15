@@ -6,12 +6,13 @@ import java.awt.Rectangle;
 
 public class Enemy {    
 
-    private int id,health,attackDamage;
-    private int maxHealth;
-    private float x,y; //SPEED float because we have 60 updates per sec so if its int for 1sec it will move 60 times
-    private Rectangle rectangle;
-    private int enemyType;
-    private int lastDir;
+    protected int id,health,attackDamage;
+    protected int maxHealth;
+    protected float x,y; //SPEED float because we have 60 updates per sec so if its int for 1sec it will move 60 times
+    protected Rectangle rectangle;
+    protected int enemyType;
+    protected int lastDir;
+    protected boolean alive = true;
 
     public Enemy(int x,int y,int id,int enemyType) {
         this.x = x;
@@ -49,6 +50,13 @@ public class Enemy {
         this.y = y;
     }
 
+    public void hurt(float dmg){
+        this.health -= dmg;
+        if(health <= 0){
+            alive = false;
+        }
+    }
+
     public void attack() {
     }
 
@@ -83,5 +91,8 @@ public class Enemy {
     }
     public void setLastDir(int NewlastDir) {
         this.lastDir = NewlastDir;
+    }
+    public boolean isAlive(){
+        return alive;
     }
 }

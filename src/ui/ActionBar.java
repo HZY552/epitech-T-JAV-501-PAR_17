@@ -90,8 +90,8 @@ public class ActionBar extends Bar{
 
     private void drawPokemonRange(Graphics g){
         g.setColor(Color.white);
-        g.drawOval(displayedPokemon.getX()+ 16-(int)displayedPokemon.getRange()/2 ,
-                     displayedPokemon.getY()+16-(int)displayedPokemon.getRange()/2, (int)displayedPokemon.getRange(), (int)displayedPokemon.getRange());
+        g.drawOval(displayedPokemon.getX()+ 16-(int)displayedPokemon.getRange() ,
+                     displayedPokemon.getY()+16-(int)displayedPokemon.getRange(), (int)displayedPokemon.getRange()*2, (int)displayedPokemon.getRange()*2);
     }
 
     private void drawSelectedPokemonBorder(Graphics g) {
