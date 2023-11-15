@@ -13,15 +13,10 @@ public class APokemon implements ITower{
         this.id = id; 
         this.towerType = towerType;
         this.range = 200f;
-        this.damage = 100f;
+        this.damage = 10f;
     }
 
     
-
-
-
-
-
 
 
 

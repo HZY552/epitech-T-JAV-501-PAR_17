@@ -43,8 +43,23 @@ public class Constants {
     public static class Enemies {
         public static final int JAMES = 0;
         public static final int JESSIE = 1;
-        public static final int TROCKET_VELO = 2;
+        public static final int TROCKETVELO = 2;
         public static final int GIOVANNI = 3;
+
+        public static float GetSpeed(int ennemyType){
+            switch (ennemyType) {
+                case JAMES:
+                    return 0.5f;
+                case JESSIE:
+                    return 1f;
+                case TROCKETVELO:
+                    return 2f;
+                case GIOVANNI:
+                    return 0.4f;
+                default:
+                    return 0;
+            }
+        }
     }
     
     public static class Direction {

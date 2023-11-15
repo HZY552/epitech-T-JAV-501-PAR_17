@@ -13,7 +13,7 @@ import Monsters.Enemy;
 import Monsters.Giovanni;
 import Monsters.James;
 import Monsters.Jessie;
-import Monsters.Trocket_velo;
+import Monsters.TRocketVelo;
 import Save.LoadSave;
 import object.PathPoint;
 import sequence.Playing;
@@ -33,9 +33,10 @@ public class MonsterControler {
         monsterArr = new BufferedImage[4];
         this.start = start;
         this.end = end;
+        
         addEnemy(JAMES);
         addEnemy(JESSIE);
-        addEnemy(TROCKET_VELO);
+        addEnemy(TROCKETVELO);
         addEnemy(GIOVANNI);
         loadMonsters();
     }
@@ -62,8 +63,8 @@ public class MonsterControler {
             case GIOVANNI:
                 enemies.add(new Giovanni(x, y, 0));
                 break;
-            case TROCKET_VELO:
-                enemies.add(new Trocket_velo(x, y, 0));
+            case TROCKETVELO:
+                enemies.add(new TRocketVelo(x, y, 0));
                 break;
         }
     }
@@ -81,12 +82,12 @@ public class MonsterControler {
             setNewDirectionAndMove(e);
         }
 
-        int newX = (int)(e.getX() + getSpeedAndWidth(e.getLastDir()));
-        int newY = (int)(e.getY() + getSpeedAndHeight(e.getLastDir()));
+        int newX = (int)(e.getX() + getSpeedAndWidth(e.getLastDir(),e.getEnemyType()));
+        int newY = (int)(e.getY() + getSpeedAndHeight(e.getLastDir(),e.getEnemyType()));
         
         if (getTileType(newX,newY) == ROAD_TILE){
             // keep moving in same dir
-            e.move(speed, e.getLastDir());
+            e.move(GetSpeed(e.getEnemyType()), e.getLastDir());
         }else if (isAtEnd(e)) {
             // reached the end
             System.out.println("Lives Lost!");
@@ -118,14 +119,14 @@ public class MonsterControler {
         }
 
         if (dir == LEFT || dir == RIGHT){
-            int newY = (int)(e.getY() + getSpeedAndHeight(UP));
+            int newY = (int)(e.getY() + getSpeedAndHeight(UP,e.getEnemyType()));
             if (getTileType((int) e.getX(), newY) == ROAD_TILE){
                 e.move(speed, UP);
             }else{
                 e.move(speed, DOWN);
             }
         }else{
-            int newX = (int)(e.getX() + getSpeedAndWidth(RIGHT));
+            int newX = (int)(e.getX() + getSpeedAndWidth(RIGHT,e.getEnemyType()));
             if (getTileType(newX, (int) e.getY()) == ROAD_TILE){
                 e.move(speed, RIGHT);
             }else{
@@ -154,20 +155,20 @@ public class MonsterControler {
         return playing.getTileType(x,y);
     }
 
-    private float getSpeedAndWidth(int dir){
+    private float getSpeedAndWidth(int dir, int enemyType){
         if (dir == LEFT){
-            return -speed;
+            return -GetSpeed(enemyType);
         }else if (dir == RIGHT) {
-            return speed + 32;
+            return GetSpeed(enemyType) + 32;
         }
         return 0;
     }
 
-    private float getSpeedAndHeight(int dir){
+    private float getSpeedAndHeight(int dir, int enemyType){
         if (dir == UP){
-            return -speed;
+            return -GetSpeed(enemyType);
         }else if (dir == DOWN){
-            return speed + 32;
+            return GetSpeed(enemyType) + 32;
         }
 
         return 0;
