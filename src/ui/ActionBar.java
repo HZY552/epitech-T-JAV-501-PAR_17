@@ -33,6 +33,15 @@ public class ActionBar extends Bar{
         drawButton(g);
 
         drawDisplayedPokemon(g);
+
+        //GamePaused Text
+        //ICI IL FAUDRA RAJJOUTER LA PHRASE DU STYLE "The game is paused" :
+        //if(playing.isGamePaused()) {
+        //    g.setColor(Color.black)
+        //    g.drawString("Game is paused",750,50);
+        //}
+
+
     }
 
 
@@ -96,12 +105,23 @@ public class ActionBar extends Bar{
         g.drawRect(displayedPokemon.getX(), displayedPokemon.getY(), 32,32);
     }
 
+    private void togglePause() {
+        playing.setGamePaused(!playing.isGamePaused());
+
+        if(playing.isGamePaused()) {
+            buttonP.setText("Unpause");
+        }
+        else {
+            buttonP.setText("Pause");
+        }
+    }
+
     public void mouseClicked(int x, int y) {
         if(buttonM.getRectangle().contains(x,y)){
             SetGameState(MENU);
         }
         else if(buttonP.getRectangle().contains(x,y)){
-            pauseGame();
+            togglePause();
         }
         else{
             for (Button b : pokButtons){

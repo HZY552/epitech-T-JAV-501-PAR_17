@@ -36,8 +36,37 @@ public class Playing extends GameInter implements ISequence{
 
 
     public void update(){
-        if(!gamePaused) {
-        }
+//		if (!gamePaused) {
+//			updateTick();
+//			waveManager.update();
+//
+			// Gold tick
+//			goldTick++;
+//			if (goldTick % (60 * 3) == 0)
+//				actionBar.addGold(1);
+
+//			if (isAllEnemiesDead()) {
+//				if (isThereMoreWaves()) {
+//					waveManager.startWaveTimer();
+//					if (isWaveTimerOver()) {
+//						waveManager.increaseWaveIndex();
+//						enemyManager.getEnemies().clear();
+//						waveManager.resetEnemyIndex();
+//
+//					}
+//				}
+//			}
+
+//			if (isTimeForNewEnemy()) {
+//				if (!waveManager.isWaveTimerOver())
+//					spawnEnemy();
+//			}
+
+//			enemyManager.update();
+//			towerManager.update();
+//			projManager.update();
+//		}
+
         updateTime();
         monsterControler.update();
         towerControler.update();
@@ -176,6 +205,9 @@ public class Playing extends GameInter implements ISequence{
         }
     }
 
+    public void setGamePaused(boolean gamePaused) {
+        this.gamePaused=gamePaused;
+    }
 
     public TowerControler getTowerControler() {
         return towerControler;
@@ -188,6 +220,10 @@ public class Playing extends GameInter implements ISequence{
     }
     public int getMouseY() {
         return mouseY;
+    }
+
+    public boolean isGamePaused() {
+        return gamePaused;
     }
 
 
