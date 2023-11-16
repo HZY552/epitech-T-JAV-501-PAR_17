@@ -21,16 +21,8 @@ public class TowerControler {
         loadTower();
     }
 
-
-    /*
-    private void initTower() {
-        //tower = new ATower(3*32, 6*32, 0, ARCHER);
-    }
-    */
-
     public void update(){
     //    attackEnemyIfClose();
-    }
 
     //private void attackEnemyIfClose(Pokemon t) {
 	//   for (Enemy e : playing.getEnemyManger().getEnemies()) {
@@ -46,6 +38,27 @@ public class TowerControler {
 	//	}
     //}
 
+        attack();
+    }
+
+    private void attack() {
+        for (APokemon p : pokemons){
+            for(Enemy e : playing.getMonsterControler().getEnemies()){
+                if(e.isAlive())
+                    if(isEnemyInRange(p,e)){
+                        e.hurt(p.getDamage());
+                    }else{
+                        //nothing
+                    }
+            }
+        }
+    }
+
+    private boolean isEnemyInRange(APokemon p , Enemy e){
+        int range = Save.Utility.GetHypotenus(p.getX(), p.getY(), e.getX(), e.getY());
+
+        return range < p.getRange();
+    }
     private void loadTower() {
         BufferedImage minions = LoadSave.getSpritesMinions();
         pokemonImgs = new BufferedImage[3];

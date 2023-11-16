@@ -58,6 +58,13 @@ public class Enemy {
         this.y = y;
     }
 
+    public void hurt(float dmg){
+        this.health -= dmg;
+        if(health <= 0){
+            alive = false;
+        }
+    }
+
     public void attack() {
     }
 

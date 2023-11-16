@@ -64,6 +64,7 @@ public class ActionBar extends Bar{
 
     }
 
+
     private void drawButton(Graphics g){
         buttonM.draw(g);
         buttonP.draw(g);
@@ -139,8 +140,6 @@ public class ActionBar extends Bar{
             }
         }
     }
-
-
     public void mouseMoved(int x, int y) {
         buttonM.setMouseOver(false);
         buttonP.setMouseOver(false);
@@ -162,8 +161,6 @@ public class ActionBar extends Bar{
             }
         }
     }
-
-
     public void mousePressed(int x, int y) {
         if(buttonM.getRectangle().contains(x,y)){
             buttonM.setMousePressed(true);
@@ -178,8 +175,6 @@ public class ActionBar extends Bar{
 
         }
     }
-
-
     public void mouseReleased(int x, int y) {
         buttonM.resetBooleans();
         buttonP.resetBooleans();

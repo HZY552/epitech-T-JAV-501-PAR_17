@@ -97,7 +97,6 @@ public class Playing extends GameInter implements ISequence{
         this.selectedPokemon = selectedPokemon;
     }
 
-
     public void saveLevel(){
         LoadSave.saveLevel("new_lvl", lvl,null,null); // change null to start and end
     }

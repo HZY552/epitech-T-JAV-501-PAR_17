@@ -33,7 +33,7 @@ public class GameScreen extends JPanel{
     }
 
     private void setSize(){
-        size = new Dimension(640,740);
+        size = new Dimension(640,800);
         setMinimumSize(size);
         setPreferredSize(size);
         setMaximumSize(size);
