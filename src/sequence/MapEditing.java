@@ -1,13 +1,16 @@
 package sequence;
 
+import static Save.Constants.Tiles.*;
+
 import java.awt.Graphics;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
-
+import java.util.ArrayList;
 
 import Save.LoadSave;
 import main.Game;
 import object.Material;
+import object.PathPoint;
 import ui.ToolBar;
 
 public class MapEditing extends GameInter implements ISequence{
@@ -18,12 +21,13 @@ public class MapEditing extends GameInter implements ISequence{
     private int mouseX, mouseY, lastMatX, lastMatY,lastMatID;
     private boolean drawSelect;
     private ToolBar toolBar;
+    private PathPoint start,end;
 
 
     public MapEditing(Game game) {
         super(game);
         loadDefaultlvl();
-        toolBar = new ToolBar(0, 640, 640, 100, this);
+        toolBar = new ToolBar(0, 640, 640, 160, this);
     }
 
 
@@ -37,30 +41,54 @@ public class MapEditing extends GameInter implements ISequence{
         drawlevel(g);
         toolBar.draw(g);
         drawSelectedMat(g);
+        drawPathPoints(g);
+    }
 
+    public void drawPathPoints(Graphics g){
+        if (start != null){
+            g.drawImage(toolBar.getStartPathImg(), start.getxCord() * 32, start.getyCord() * 32, 32,32,null);
+        }
+
+        if (end != null){
+            g.drawImage(toolBar.getEndPathImg(), end.getxCord() * 32, end.getyCord() * 32, 32,32,null);
+        }
     }
 
 
     private void loadDefaultlvl() {
         lvl = LoadSave.GetLvlData("new_lvl");
+        ArrayList<PathPoint> points = LoadSave.GetLevelPathPoints("new_lvl");
+        start = points.get(0);
+        end = points.get(1);
     }
 
     private void changeMat(int x, int y) {
         if(selectedMat != null){
-
             int tileX = x / 32;
             int tileY = y / 32;
-            
-            if(lastMatX == tileX && lastMatY == tileY && lastMatID == selectedMat.getId()){
-                return;
+
+            if (selectedMat.getId() >= 0){
+                if(lastMatX == tileX && lastMatY == tileY && lastMatID == selectedMat.getId()){
+                    return;
+                }
+
+                lastMatX = tileX;
+                lastMatY = tileY;
+                lastMatID = selectedMat.getId();
+
+
+                lvl[tileY][tileX] = selectedMat.getId();
+
+            }else{
+                int id = lvl[tileY][tileX];
+                if (game.getMaterielsControler().getTile(id).getTileType() == ROAD_TILE){
+                    if (selectedMat.getId() == -1){
+                        start = new PathPoint(tileX, tileY);
+                    }else{
+                        end = new PathPoint(tileX, tileY);
+                    }
+                }
             }
-
-            lastMatX = tileX;
-            lastMatY = tileY;
-            lastMatID = selectedMat.getId();
-
-
-            lvl[tileY][tileX] = selectedMat.getId();
         }
     }
 
@@ -69,7 +97,7 @@ public class MapEditing extends GameInter implements ISequence{
             for (int x = 0; x<lvl[y].length; x++){
                 int id = lvl[y][x];
                 if(isAnimation(id)){
-                     g.drawImage(getSprite(id,animation), x*32, y*32, null);
+                    g.drawImage(getSprite(id,animation), x*32, y*32, null);
                 }else{
                     g.drawImage(getSprite(id), x*32, y*32, null);
                 }
@@ -84,7 +112,7 @@ public class MapEditing extends GameInter implements ISequence{
     }
 
     public void saveLevel(){
-        LoadSave.saveLevel("new_lvl", lvl);
+        LoadSave.saveLevel("new_lvl", lvl,start,end);
         game.getPlaying().setLvl(lvl);
     }
 
@@ -119,7 +147,7 @@ public class MapEditing extends GameInter implements ISequence{
     @Override
     public void mousePressed(int x, int y) {
         if(y>=640){
-            toolBar.mousePressed(x, y); 
+            toolBar.mousePressed(x, y);
         }
 
     }

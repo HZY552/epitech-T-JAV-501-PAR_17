@@ -1,7 +1,6 @@
 package ui;
 
-import static main.GameState.MENU;
-import static main.GameState.SetGameState;
+import static main.GameState.*;
 
 import java.awt.Color;
 import java.awt.Graphics;
@@ -10,6 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+import Save.LoadSave;
 import object.Material;
 import sequence.MapEditing;
 
@@ -21,13 +21,21 @@ public class ToolBar extends Bar {
     private Map<Button,ArrayList<Material>> map = new HashMap<Button,ArrayList<Material>>();
     private Button bGrass, bWater, bRoad, bTurn, bCorner, bBorder, bIsland;
     private Button currentButton;
+    private Button bPathStart,bpathEnd;
+    private BufferedImage pathStart,pathEnd;
     private int currentIndex = 0;
 
 
     public ToolBar(int x , int y, int width, int height, MapEditing editing){
         super(x, y, width, height);
         this.editing = editing;
+        initPathImgs();
         initButton();
+    }
+
+    private void initPathImgs(){
+        pathStart = LoadSave.getSpritesMinions().getSubimage(7 * 32, 2 * 32, 32, 32);
+        pathEnd = LoadSave.getSpritesMinions().getSubimage(8 * 32, 2 * 32, 32, 32);
     }
 
     private void initButton(){
@@ -51,26 +59,33 @@ public class ToolBar extends Bar {
         initMapButton(bCorner,editing.getGame().getMaterielsControler().getCorner(), xStart, yStart, xOffset,w , h, i++);
         initMapButton(bBorder,editing.getGame().getMaterielsControler().getBorder(), xStart, yStart, xOffset,w , h, i++);
         initMapButton(bIsland,editing.getGame().getMaterielsControler().getIsland(), xStart, yStart, xOffset,w , h, i++);
-
+        
+        bPathStart = new Button("PathStart", xStart, yStart + xOffset,w , h, i++);
+        bpathEnd = new Button("PathEnd", xStart + xOffset, yStart + xOffset,w , h, i++);
     }
 
     private void initMapButton(Button b, ArrayList<Material> l, int x, int y, int xOffset, int w, int h, int id){
         b = new Button("", x + xOffset*id, y, w, h, id);
         map.put(b,l);
-
     }
 
     private void drawButton(Graphics g){
         buttonM.draw(g);
         buttonSave.draw(g);
+        
+        drawPathButton(g,bPathStart,pathStart);
+        drawPathButton(g,bpathEnd,pathEnd);
+        
         //drawButtonMaterials(g);
         drawDefaultImage(g,bGrass);
         drawDefaultImage(g,bWater);
         drawSelectedMat(g);
         drawMapButton(g);
+    }
 
-
-    
+    private void drawPathButton(Graphics g,Button b,BufferedImage img){
+        g.drawImage(img, b.x, b.y,b.width,b.height,null );
+        drawFeedbackButton(g, b);
     }
 
     public void rotateSprite(){
@@ -104,7 +119,7 @@ public class ToolBar extends Bar {
             }else{
                 g.setColor(Color.BLACK);
             }
-            //border 
+            //border
             g.drawRect(b.x, b.y, b.width, b.height);
 
             //mousePressed
@@ -143,11 +158,17 @@ public class ToolBar extends Bar {
             SetGameState(MENU);
         }else if(buttonSave.getRectangle().contains(x, y)){
             saveLevel();
-        }else if(bGrass.getRectangle().contains(x, y)){            
+        }else if(bGrass.getRectangle().contains(x, y)){
             selectedMat = editing.getGame().getMaterielsControler().getMaterial(bGrass.getId());
             editing.setSelectedMat(selectedMat);
-        }else if(bWater.getRectangle().contains(x, y)){            
+        }else if(bWater.getRectangle().contains(x, y)){
             selectedMat = editing.getGame().getMaterielsControler().getMaterial(bWater.getId());
+            editing.setSelectedMat(selectedMat);
+        }else if(bPathStart.getRectangle().contains(x, y)){
+            selectedMat = new Material(pathStart, -1, -1);
+            editing.setSelectedMat(selectedMat);
+        }else if(bpathEnd.getRectangle().contains(x, y)){
+            selectedMat = new Material(pathEnd, -2, -2);
             editing.setSelectedMat(selectedMat);
         }else{
             for(Button b : map.keySet()){
@@ -168,6 +189,10 @@ public class ToolBar extends Bar {
         buttonSave.setMouseOver(false);
         bGrass.setMouseOver(false);
         bWater.setMouseOver(false);
+
+        bPathStart.setMouseOver(false);
+        bpathEnd.setMouseOver(false);
+
         for(Button b : map.keySet()){
                 b.setMouseOver(false);
             }
@@ -179,6 +204,10 @@ public class ToolBar extends Bar {
             bGrass.setMouseOver(true);
         }else if(bWater.getRectangle().contains(x, y)){
             bWater.setMouseOver(true);
+        }else if(bPathStart.getRectangle().contains(x, y)){
+            bPathStart.setMouseOver(true);
+        }else if(bpathEnd.getRectangle().contains(x, y)){
+            bpathEnd.setMouseOver(true);
         }else{
             for(Button b : map.keySet()){
                 if(b.getRectangle().contains(x, y)){
@@ -219,6 +248,14 @@ public class ToolBar extends Bar {
         }
     }
 
+    public BufferedImage getStartPathImg(){
+        return pathStart;
+    }
+
+    public BufferedImage getEndPathImg(){
+        return pathEnd;
+    }
+
 
     
-} 
+}

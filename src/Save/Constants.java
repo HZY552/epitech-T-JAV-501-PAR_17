@@ -2,6 +2,25 @@ package Save;
 
 public class Constants {
 
+    public static class CT {
+        public static final int FEUILLE = 0;
+        public static final int FEU = 1;
+        public static final int EAU = 2;
+
+        public static float GetSpeed(int CT){
+            switch (CT) {
+                case FEUILLE:
+                    return 3f;
+                case FEU:
+                    return 1f;
+                case EAU:
+                    return 2f;
+                default:
+                    return 0;
+            }
+        }
+    }
+
     public static class Towers{
         public static final int BULBASAUR = 0;
         public static final int CHARIZARD = 1;
@@ -24,8 +43,23 @@ public class Constants {
     public static class Enemies {
         public static final int JAMES = 0;
         public static final int JESSIE = 1;
-        public static final int TROCKET_VELO = 2;
+        public static final int TROCKETVELO = 2;
         public static final int GIOVANNI = 3;
+
+        public static float GetSpeed(int ennemyType){
+            switch (ennemyType) {
+                case JAMES:
+                    return 0.5f;
+                case JESSIE:
+                    return 1f;
+                case TROCKETVELO:
+                    return 2f;
+                case GIOVANNI:
+                    return 0.4f;
+                default:
+                    return 0;
+            }
+        }
     }
     
     public static class Direction {

@@ -8,7 +8,7 @@ import java.awt.Font;
 import java.awt.Graphics;
 
 import Save.Constants.Towers;
-import Tower.ATower;
+import Tower.APokemon;
 import sequence.Playing;
 
 public class ActionBar extends Bar{
@@ -16,7 +16,7 @@ public class ActionBar extends Bar{
     private Playing playing;
     private Button buttonM;
     private Button buttonP;
-    private ATower selectedPokemon, displayedPokemon;
+    private APokemon selectedPokemon, displayedPokemon;
     private Button[] pokButtons;
 
     public ActionBar(int x, int y, int width, int height, Playing playing){
@@ -78,7 +78,7 @@ public class ActionBar extends Bar{
         }
     }
 
-    public void displayPokmon(ATower t) {
+    public void displayPokmon(APokemon t) {
         displayedPokemon = t;
     }
 

@@ -13,8 +13,9 @@ import Monsters.Enemy;
 import Monsters.Giovanni;
 import Monsters.James;
 import Monsters.Jessie;
-import Monsters.Trocket_velo;
+import Monsters.TRocketVelo;
 import Save.LoadSave;
+import object.PathPoint;
 import sequence.Playing;
 
 
@@ -22,25 +23,23 @@ public class MonsterControler {
     private Playing playing;
     private BufferedImage[] monsterArr;
     private ArrayList<Enemy> enemies = new ArrayList<>();
+    private float speed = 1.5f;
+    private PathPoint start,end;
     private int HPbar = 20;
-    private float speed = 0.5f;
     private BufferedImage slowEffect;
 
-    public MonsterControler(Playing playing) {
+
+    public MonsterControler(Playing playing,PathPoint start,PathPoint end) {
         this.playing = playing;
         monsterArr = new BufferedImage[4];
-
-        loadEffectImg();
-
-        addEnemy(1*32, 19*32,JAMES);
-        addEnemy(1*32, 18*32,JESSIE);
-        addEnemy(1*32, 17*32,TROCKET_VELO);
-        addEnemy(1*32, 16*32,GIOVANNI);
+        this.start = start;
+        this.end = end;
+        
+        addEnemy(JAMES);
+        addEnemy(JESSIE);
+        addEnemy(TROCKETVELO);
+        addEnemy(GIOVANNI);
         loadMonsters();
-    }
-
-    private void loadEffectImg() {
-        slowEffect = LoadSave.getSpritesMinions().getSubimage(32*9,32*2,32,32);
     }
 
     public void loadMonsters(){
@@ -51,8 +50,13 @@ public class MonsterControler {
         }
     }
 
+    private void loadEffectImg() {
+        slowEffect = LoadSave.getSpritesMinions().getSubimage(32*9,32*2,32,32);
+    }
 
-    public void addEnemy(int x, int y,int enemyType){
+    public void addEnemy(int enemyType){
+        int x = start.getxCord() * 32;
+        int y = start.getyCord() * 32;
         switch (enemyType) {
             case JAMES:
                 enemies.add(new James(x, y, 0));
@@ -63,16 +67,17 @@ public class MonsterControler {
             case GIOVANNI:
                 enemies.add(new Giovanni(x, y, 0));
                 break;
-            case TROCKET_VELO:
-                enemies.add(new Trocket_velo(x, y, 0));
+            case TROCKETVELO:
+                enemies.add(new TRocketVelo(x, y, 0));
                 break;
         }
     }
 
     public void update(){
         for(Enemy e : enemies){
-
-            updateEnemyMove(e);
+            if(e.isAlive()){
+                updateEnemyMove(e);
+            }
         }
     }
 
@@ -81,14 +86,15 @@ public class MonsterControler {
             setNewDirectionAndMove(e);
         }
 
-        int newX = (int)(e.getX() + getSpeedAndWidth(e.getLastDir()));
-        int newY = (int)(e.getY() + getSpeedAndHeight(e.getLastDir()));
+        int newX = (int)(e.getX() + getSpeedAndWidth(e.getLastDir(),e.getEnemyType()));
+        int newY = (int)(e.getY() + getSpeedAndHeight(e.getLastDir(),e.getEnemyType()));
         
         if (getTileType(newX,newY) == ROAD_TILE){
             // keep moving in same dir
-            e.move(speed, e.getLastDir());
+            e.move(GetSpeed(e.getEnemyType()), e.getLastDir());
         }else if (isAtEnd(e)) {
             // reached the end
+            System.out.println("Lives Lost!");
         }else{
             // find new direction
             setNewDirectionAndMove(e);
@@ -96,6 +102,12 @@ public class MonsterControler {
     }
 
     private boolean isAtEnd(Enemy e){
+        if (e.getX() == end.getxCord() * 32){
+            if (e.getY() == end.getyCord() * 32){
+                return true;
+            }
+        }
+
         return false;
     }
 
@@ -106,15 +118,19 @@ public class MonsterControler {
         int yCord = (int)(e.getY() / 32);
         fixEnemyOffsetTile(e,dir,xCord,yCord);
 
+        if (isAtEnd(e)){
+            return;
+        }
+
         if (dir == LEFT || dir == RIGHT){
-            int newY = (int)(e.getY() + getSpeedAndHeight(UP));
+            int newY = (int)(e.getY() + getSpeedAndHeight(UP,e.getEnemyType()));
             if (getTileType((int) e.getX(), newY) == ROAD_TILE){
                 e.move(speed, UP);
             }else{
                 e.move(speed, DOWN);
             }
         }else{
-            int newX = (int)(e.getX() + getSpeedAndWidth(RIGHT));
+            int newX = (int)(e.getX() + getSpeedAndWidth(RIGHT,e.getEnemyType()));
             if (getTileType(newX, (int) e.getY()) == ROAD_TILE){
                 e.move(speed, RIGHT);
             }else{
@@ -143,20 +159,20 @@ public class MonsterControler {
         return playing.getTileType(x,y);
     }
 
-    private float getSpeedAndWidth(int dir){
+    private float getSpeedAndWidth(int dir, int enemyType){
         if (dir == LEFT){
-            return -speed;
+            return -GetSpeed(enemyType);
         }else if (dir == RIGHT) {
-            return speed + 32;
+            return GetSpeed(enemyType) + 32;
         }
         return 0;
     }
 
-    private float getSpeedAndHeight(int dir){
+    private float getSpeedAndHeight(int dir, int enemyType){
         if (dir == UP){
-            return -speed;
+            return -GetSpeed(enemyType);
         }else if (dir == DOWN){
-            return speed + 32;
+            return GetSpeed(enemyType) + 32;
         }
 
         return 0;
@@ -166,11 +182,7 @@ public class MonsterControler {
         for(Enemy e : enemies){
             drawEnemy(e, g);
             drawHealthBar(e, g);
-            drawEffects(e,g);
         }
-    }
-
-    private void drawEffects(Enemy e,Graphics g) {
     }
 
     private void drawHealthBar(Enemy e, Graphics g){
@@ -194,5 +206,9 @@ public class MonsterControler {
 
     public Playing getPlaying() {
         return playing;
+    }
+
+    public ArrayList<Enemy> getEnemies() {
+        return enemies;
     }
 }

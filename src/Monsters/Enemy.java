@@ -14,6 +14,7 @@ public class Enemy {
     private int lastDir;
     protected int slowTickLimit = 120;
     protected int slowTick = 120;
+    protected boolean alive = true;
 
     public Enemy(int x,int y,int id,int enemyType) {
         this.x = x;
@@ -94,5 +95,13 @@ public class Enemy {
     }
     public void setLastDir(int NewlastDir) {
         this.lastDir = NewlastDir;
+    }
+
+    public boolean isSlowed() {
+        return slowTick < slowTickLimit;
+    }
+
+    public boolean isAlive(){
+        return alive;
     }
 }

@@ -4,14 +4,15 @@ import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
+import Monsters.Enemy;
 import Save.LoadSave;
-import Tower.ATower;
+import Tower.APokemon;
 import sequence.Playing;
 
 public class TowerControler {
     private Playing playing;
     private BufferedImage[] pokemonImgs;
-    private ArrayList<ATower> pokemons = new ArrayList<>();
+    private ArrayList<APokemon> pokemons = new ArrayList<>();
     private int Amount = 0;
 
     public TowerControler(Playing playing){
@@ -28,8 +29,22 @@ public class TowerControler {
     */
 
     public void update(){
-        
+    //    attackEnemyIfClose();
     }
+
+    //private void attackEnemyIfClose(Pokemon t) {
+	//   for (Enemy e : playing.getEnemyManger().getEnemies()) {
+	//	    if (e.isAlive())
+	//		    if (isEnemyInRange(t, e)) {
+	//			    if (t.isCooldownOver()) {
+	//				    playing.shootEnemy(t, e);
+	//				    t.resetCooldown();
+	//			    }
+	//		    } else {
+	//			// we do nothing
+	//		    }
+	//	}
+    //}
 
     private void loadTower() {
         BufferedImage minions = LoadSave.getSpritesMinions();
@@ -40,13 +55,13 @@ public class TowerControler {
     }
 
     public void draw(Graphics g){
-        for (ATower t : pokemons){
+        for (APokemon t : pokemons){
             g.drawImage(pokemonImgs[t.getTowerType()], t.getX(), t.getY(), null);
         }
     }
 
-    public ATower getTowerPosition(int x, int y) {
-        for(ATower t : pokemons){
+    public APokemon getTowerPosition(int x, int y) {
+        for(APokemon t : pokemons){
             if(t.getX() == x){
                 if(t.getY() == y){
                     return t;
@@ -60,8 +75,8 @@ public class TowerControler {
         return pokemonImgs;
     }
 
-    public void addTower(ATower selectTower, int Posx, int Posy) {
-        pokemons.add(new ATower(Posx, Posy, Amount++, selectTower.getTowerType()));
+    public void addTower(APokemon selectTower, int Posx, int Posy) {
+        pokemons.add(new APokemon(Posx, Posy, Amount++, selectTower.getTowerType()));
     }
 
     

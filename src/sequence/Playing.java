@@ -5,12 +5,14 @@ import static Save.Constants.Tiles.GRASS_TILE;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.event.KeyEvent;
+import java.util.ArrayList;
 
 import Controler.MonsterControler;
 import Controler.TowerControler;
 import Save.LoadSave;
-import Tower.ATower;
+import Tower.APokemon;
 import main.Game;
+import object.PathPoint;
 import ui.ActionBar;
 
 public class Playing extends GameInter implements ISequence{
@@ -21,17 +23,17 @@ public class Playing extends GameInter implements ISequence{
     private ActionBar bottomBar;
     private MonsterControler monsterControler;
     private TowerControler towerControler;
-    private ATower selectedPokemon;
     private Boolean gamePaused;
 
-    
+    private PathPoint start,end;
+    private APokemon selectedPokemon;
+
     public Playing(Game game){
         super(game);
         loadDefaultlvl();
         bottomBar = new ActionBar(0, 640, 640, 100, this);
-        monsterControler = new MonsterControler(this);
+        monsterControler = new MonsterControler(this,start,end);
         towerControler = new TowerControler(this);
-
     }
 
 
@@ -91,17 +93,20 @@ public class Playing extends GameInter implements ISequence{
     }
 
 
-    public void setSelectedPokemon(ATower selectedPokemon) {
+    public void setSelectedPokemon(APokemon selectedPokemon) {
         this.selectedPokemon = selectedPokemon;
     }
 
 
     public void saveLevel(){
-        LoadSave.saveLevel("new_lvl", lvl);
+        LoadSave.saveLevel("new_lvl", lvl,null,null);  // change null to start and end
     }
 
     private void loadDefaultlvl() {
         lvl = LoadSave.GetLvlData("new_lvl");
+        ArrayList<PathPoint> points = LoadSave.GetLevelPathPoints("new_lvl");
+        start = points.get(0);
+        end = points.get(1);        
     }
 
     private void drawselectedPokemon(Graphics g) {
@@ -162,13 +167,13 @@ public class Playing extends GameInter implements ISequence{
                     }
                 }
             }else{//
-                ATower t = getTowerPosition(mouseX,mouseY);
+                APokemon t = getTowerPosition(mouseX,mouseY);
                 bottomBar.displayPokmon(t);
             }
         }
     }
 
-    private ATower getTowerPosition(int x, int y) {
+    private APokemon getTowerPosition(int x, int y) {
         return towerControler.getTowerPosition(x,y);
     }
 
@@ -225,9 +230,4 @@ public class Playing extends GameInter implements ISequence{
     public boolean isGamePaused() {
         return gamePaused;
     }
-
-
-
-
-
 }
