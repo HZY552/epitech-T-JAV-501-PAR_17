@@ -95,10 +95,16 @@ public class ActionBar extends Bar{
             g.drawString("ID: "+displayedPokemon.getId(), 490, 675);
 
             drawSelectedPokemonBorder(g);
+            drawPokemonRange(g);
         }
 
     }
 
+    private void drawPokemonRange(Graphics g){
+        g.setColor(Color.white);
+        g.drawOval(displayedPokemon.getX()+ 16-(int)displayedPokemon.getRange() ,
+                     displayedPokemon.getY()+16-(int)displayedPokemon.getRange(), (int)displayedPokemon.getRange()*2, (int)displayedPokemon.getRange()*2);
+    }
 
     private void drawSelectedPokemonBorder(Graphics g) {
         g.setColor(Color.RED);
@@ -126,7 +132,7 @@ public class ActionBar extends Bar{
         else{
             for (Button b : pokButtons){
                 if(b.getRectangle().contains(x, y)){
-                    selectedPokemon = new ATower(0, 0, -1, b.getId());
+                    selectedPokemon = new APokemon(0, 0, -1, b.getId());
                     playing.setSelectedPokemon(selectedPokemon);
                     return;
                 }
@@ -182,6 +188,7 @@ public class ActionBar extends Bar{
             }
     }
 
+    //getter
     public Playing getPlaying() {
         return playing;
     }

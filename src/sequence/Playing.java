@@ -1,6 +1,6 @@
 package sequence;
 
-import static Save.Constants.Tiles.GRASS_TILE;
+import static Save.Constants.Tiles.*;
 
 import java.awt.Color;
 import java.awt.Graphics;
@@ -31,7 +31,7 @@ public class Playing extends GameInter implements ISequence{
     public Playing(Game game){
         super(game);
         loadDefaultlvl();
-        bottomBar = new ActionBar(0, 640, 640, 100, this);
+        bottomBar = new ActionBar(0, 640, 640, 160, this);
         monsterControler = new MonsterControler(this,start,end);
         towerControler = new TowerControler(this);
     }
@@ -99,14 +99,14 @@ public class Playing extends GameInter implements ISequence{
 
 
     public void saveLevel(){
-        LoadSave.saveLevel("new_lvl", lvl,null,null);  // change null to start and end
+        LoadSave.saveLevel("new_lvl", lvl,null,null); // change null to start and end
     }
 
     private void loadDefaultlvl() {
         lvl = LoadSave.GetLvlData("new_lvl");
         ArrayList<PathPoint> points = LoadSave.GetLevelPathPoints("new_lvl");
         start = points.get(0);
-        end = points.get(1);        
+        end = points.get(1);       
     }
 
     private void drawselectedPokemon(Graphics g) {
