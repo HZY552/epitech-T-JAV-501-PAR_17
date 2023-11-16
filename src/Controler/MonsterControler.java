@@ -50,9 +50,9 @@ public class MonsterControler {
         }
     }
 
-    private void loadEffectImg() {
-        slowEffect = LoadSave.getSpritesMinions().getSubimage(32*9,32*2,32,32);
-    }
+//    private void loadEffectImg() {
+//      slowEffect = LoadSave.getSpritesMinions().getSubimage(32*9,32*2,32,32);
+//    }
 
     public void addEnemy(int enemyType){
         int x = start.getxCord() * 32;
