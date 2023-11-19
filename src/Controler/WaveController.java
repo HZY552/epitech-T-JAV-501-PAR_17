@@ -46,4 +46,8 @@ public class WaveController {
     public boolean isThereMoreEnemiesInWave(){
         return enemyIndex < waves.get(waveIndex).getEnemyList().size();
     }
+
+    public Playing getPlaying() {
+        return playing;
+    }
 }
