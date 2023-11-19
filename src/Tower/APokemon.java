@@ -12,7 +12,7 @@ public class APokemon implements ITower{
     public APokemon(int x, int y, int id, int towerType){
         this.x = x;
         this.y = y;
-        this.id = id; 
+        this.id = id;
         this.towerType = towerType;
     }
 

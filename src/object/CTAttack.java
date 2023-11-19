@@ -2,7 +2,8 @@ package object;
 
 import java.awt.geom.Point2D;
 
-public class CTAttack {   
+
+public class CTAttack {
     private Point2D.Float pos;
     private int id, CTtype, damage;
     private float xSpeed, ySpeed, rotation;

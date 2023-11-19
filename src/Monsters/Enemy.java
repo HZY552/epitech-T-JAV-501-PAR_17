@@ -4,7 +4,7 @@ import static Save.Constants.Direction.*;
 
 import java.awt.Rectangle;
 
-public class Enemy {    
+public class Enemy {
 
     protected int id,health,attackDamage;
     protected int maxHealth;
