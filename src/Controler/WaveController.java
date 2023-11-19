@@ -31,7 +31,7 @@ public class WaveController {
     }
 
     private void createWaves(){
-        waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(1,1,1,1,1,1,1,1,1,2))));
+        waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0,0,0,0,0,0,0,0,0,1))));
     }
 
     public ArrayList<Wave> getWaves(){
@@ -44,6 +44,6 @@ public class WaveController {
     }
 
     public boolean isThereMoreEnemiesInWave(){
-        return enemyIndex + 1 < waves.get(waveIndex).getEnemyList().size();
+        return enemyIndex < waves.get(waveIndex).getEnemyList().size();
     }
 }
