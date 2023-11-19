@@ -10,11 +10,11 @@ public class Constants {
         public static float GetSpeed(int CT){
             switch (CT) {
                 case FEUILLE:
-                    return 3f;
+                    return 8f;
                 case FEU:
-                    return 1f;
+                    return 4f;
                 case EAU:
-                    return 2f;
+                    return 6f;
                 default:
                     return 0;
             }
@@ -53,7 +53,7 @@ public class Constants {
                 case JESSIE:
                     return 1f;
                 case TROCKETVELO:
-                    return 2f;
+                    return 1.2f;
                 case GIOVANNI:
                     return 0.4f;
                 default:

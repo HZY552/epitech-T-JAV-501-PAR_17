@@ -9,6 +9,8 @@ import static Save.Constants.Towers.CHARMENDER;
 import static Save.Constants.Towers.SQUIRTLE;
 
 import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
 
 import Save.LoadSave;
@@ -23,8 +25,12 @@ public class CTControler {
     private Playing playing;
 
     private ArrayList<CTAttack> ct_arr= new ArrayList<>();
-    private BufferedImage[] ct_imgs;
+    private ArrayList<Explosion> explo_arr = new ArrayList<>();
+    private BufferedImage[] ct_imgs,explo_imgs;
     private int ct_id = 0;
+    private boolean drawExplo;
+    private int exploTick, exploIndex;
+    private Point2D.Float exploPos;
     
     public CTControler(Playing playing){
         this.playing = playing;
@@ -37,19 +43,44 @@ public class CTControler {
                 c.move();
                 if(isHittingEnemy(c)){
                     c.setActive(false);
+                    if(c.getCTtype() == FEU){
+                        explo_arr.add(new Explosion(c.getPos()));
+                        explodeOnEnemies(c);
+                    }
                 }
             }
         }
+        for(Explosion e : explo_arr){
+            if(e.getexploIndex() < 7)
+                e.update();
+        }
+    }
 
+    private void explodeOnEnemies(CTAttack c) {
+        for (Enemy e :playing.getMonsterControler().getEnemies()){
+            if (e.isAlive()){
+                float radius = 40.0f;
+                float xDist = Math.abs(c.getPos().x - e.getX());
+                float yDist = Math.abs(c.getPos().y - e.getY());
+
+                float realDist = (float) Math.hypot(xDist, yDist);
+
+                if(realDist <= radius){
+                    e.hurt(c.getDamage());
+                }
+            }
+        }
     }
 
     private boolean isHittingEnemy(CTAttack c) {
         for(Enemy e : playing.getMonsterControler().getEnemies()){
-            if(e.getRectangle().contains(c.getPos())){
-                System.out.println(c.getDamage());
+            if(e.isAlive()){
+                if(e.getRectangle().contains(c.getPos())){
                 e.hurt(c.getDamage());
                 return true;
             }
+            }
+            
         }
         return false;
     }
@@ -59,6 +90,15 @@ public class CTControler {
         ct_imgs = new BufferedImage[3];
         for(int i = 0; i < 3; i++){
             ct_imgs[i] = poke.getSubimage((7+i) * 32 , 32, 32,32 );
+        }
+        importExploImgs(poke);
+    }
+
+    private void importExploImgs(BufferedImage poke){
+        explo_imgs = new BufferedImage[7];
+
+        for(int i=0; i < 7; i++){
+            explo_imgs[i] = poke.getSubimage(i*32,32*2,32,32);
         }
     }
 
@@ -75,15 +115,26 @@ public class CTControler {
         float ySpeed = Save.Constants.CT.GetSpeed(type) - xSpeed;
 
         if(p.getX() > e.getX()){
-            xSpeed *= 1;
+            xSpeed *= -1;
         }
         if(p.getY() > e.getY()){
-            ySpeed *= 1;
+            ySpeed *= -1;
         }
 
-        ct_arr.add(new CTAttack(p.getX() + 16, p.getY() + 16, xSpeed, ySpeed,p.getDamage(), ct_id++, type));
+        float rotate = 0;
+
+        if(type == FEU){
+            float arcValue = (float)Math.atan(yDist/(float)xDist);
+            rotate = (float)Math.toDegrees(arcValue);
+            if(xDist < 0){
+                rotate += 180;
+            }
+        }
+                
+        ct_arr.add(new CTAttack(p.getX() + 16, p.getY() + 16, xSpeed, ySpeed,p.getDamage(),rotate, ct_id++, type));
     }
 
+    
     private int getCtType(APokemon p) {
         switch (p.getTowerType()) {
             case CHARMENDER:
@@ -96,19 +147,89 @@ public class CTControler {
                 return 0;
         }
     }
+    public int getExploIndex() {
+        return exploIndex;
+    }
+    public Point2D.Float getExploPos() {
+        return exploPos;
+    }
+    public ArrayList<CTAttack> getCt_arr() {
+        return ct_arr;
+    }
+    public int getCt_id() {
+        return ct_id;
+    }
+    public BufferedImage[] getCt_imgs() {
+        return ct_imgs;
+    }
+    public int getExploTick() {
+        return exploTick;
+    }
+    public ArrayList<Explosion> getExplo_arr() {
+        return explo_arr;
+    }
+    public BufferedImage[] getExplo_imgs() {
+        return explo_imgs;
+    }
+    public boolean isDrawExplo() {
+        return drawExplo;
+    }
+
 
     public void draw(Graphics g){
+        Graphics2D g2d = (Graphics2D) g;
+
         for(CTAttack a : ct_arr){
             if(a.isActive()){
-                g.drawImage(ct_imgs[a.getCTtype()], (int)a.getPos().x, (int)a.getPos().y, null);
+                if(a.getCTtype() == FEU){
+                    g2d.translate(a.getPos().x , a.getPos().y);
+                    g2d.rotate(Math.toRadians(180));
+                    g2d.drawImage(ct_imgs[a.getCTtype()], -16, -16, null);
+                    g2d.rotate(-Math.toRadians(180));
+                    g2d.translate(-a.getPos().x , -a.getPos().y);
+                }else{
+                    g2d.drawImage(ct_imgs[a.getCTtype()], (int)a.getPos().x - 16,(int)a.getPos().y - 16, null);
+                }
+            }
+        }
+        drawExplosion(g2d);
+    }
+
+
+    private void drawExplosion(Graphics2D g2d) {
+        for(Explosion e : explo_arr){
+            if (e.getexploIndex() < 7 ){
+                g2d.drawImage(explo_imgs[e.getexploIndex()],(int) e.getPos().x - 16, (int)e.getPos().y - 16,null);
             }
         }
     }
 
-
-
-
     public Playing getPlaying() {
         return playing;
+    }
+    
+
+    public class Explosion{
+        private Point2D.Float pos;
+        private int exploTick = 0, exploIndex = 0;
+
+        public Explosion(Point2D.Float pos){
+            this.pos = pos;
+        }
+
+        public void update(){
+            exploTick++;
+            if(exploTick >= 12){
+                exploTick = 0;
+                exploIndex++;
+            }
+        }
+
+        public int getexploIndex(){
+            return exploIndex;
+        }
+        public Point2D.Float getPos(){
+            return pos;
+        }
     }
 }

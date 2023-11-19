@@ -5,15 +5,16 @@ import java.awt.geom.Point2D;
 public class CTAttack {   
     private Point2D.Float pos;
     private int id, CTtype, damage;
-    private float xSpeed, ySpeed;
+    private float xSpeed, ySpeed, rotation;
     private boolean active = true;
 
-    public CTAttack(float x, float y, float xSpeed,float ySpeed, int damage,int id, int CType){
+    public CTAttack(float x, float y, float xSpeed,float ySpeed, int damage,float rotation, int id, int CType){
         pos = new Point2D.Float(x,y);
         this.id = id;
         this.CTtype = CType;
         this.xSpeed = xSpeed;
         this.ySpeed = ySpeed;
+        this.rotation = rotation;
         this.damage = damage;
     }
 
@@ -41,5 +42,8 @@ public class CTAttack {
     }
     public int getDamage() {
         return damage;
+    }
+    public float getRotation() {
+        return rotation;
     }
 }

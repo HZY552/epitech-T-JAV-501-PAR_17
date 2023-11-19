@@ -14,7 +14,6 @@ public class APokemon implements ITower{
         this.y = y;
         this.id = id; 
         this.towerType = towerType;
-        this.range = 100f;
     }
 
     
