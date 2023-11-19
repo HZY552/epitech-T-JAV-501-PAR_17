@@ -113,7 +113,6 @@ public class MonsterControler {
         int xCord = (int)(e.getX() / 32);
         int yCord = (int)(e.getY() / 32);
         fixEnemyOffsetTile(e,dir,xCord,yCord);
-
         if (isAtEnd(e)){
             return;
         }
@@ -176,18 +175,20 @@ public class MonsterControler {
 
     public void draw(Graphics g){
         for(Enemy e : enemies){
-            drawEnemy(e, g);
-            drawHealthBar(e, g);
+            if(e.isAlive()){
+                drawEnemy(e, g);
+                drawHealthBar(e, g);
+            }
         }
     }
 
     private void drawHealthBar(Enemy e, Graphics g){
         if(HPbar > 10){
             g.setColor(Color.GREEN);
-            g.fillRect((int)e.getX() + 16  - (getNewHealthBar(e) / 2) ,(int) e.getY()-10, HPbar, 3);
+            g.fillRect((int)e.getX() + 16  - (getNewHealthBar(e) / 2) ,(int) e.getY()-10, getNewHealthBar(e), 3);
         }else{
             g.setColor(Color.RED);
-            g.fillRect((int)e.getX() + 16  - (getNewHealthBar(e)/2) ,(int) e.getY()-10, HPbar, 3);
+            g.fillRect((int)e.getX() + 16  - (getNewHealthBar(e)/2) ,(int) e.getY()-10, getNewHealthBar(e), 3);
         }
     }
 

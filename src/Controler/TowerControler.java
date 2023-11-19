@@ -1,5 +1,9 @@
 package Controler;
 
+import static Save.Constants.Towers.BULBASAUR;
+import static Save.Constants.Towers.CHARMENDER;
+import static Save.Constants.Towers.SQUIRTLE;
+
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -7,6 +11,9 @@ import java.util.ArrayList;
 import Monsters.Enemy;
 import Save.LoadSave;
 import Tower.APokemon;
+import Tower.Bulbasaur;
+import Tower.Charmender;
+import Tower.Squirtle;
 import sequence.Playing;
 
 public class TowerControler {
@@ -22,20 +29,26 @@ public class TowerControler {
     }
 
     public void update(){
-        attack();
+        for (APokemon p : pokemons){
+            p.update();
+            attack(p);
+        }
     }
 
-    private void attack() {
-        for (APokemon p : pokemons){
-            for(Enemy e : playing.getMonsterControler().getEnemies()){
-                if(e.isAlive())
-                    if(isEnemyInRange(p,e)){
-                        e.hurt(p.getDamage());
-                    }else{
-                        //nothing
+    private void attack(APokemon p) {
+        for(Enemy e : playing.getMonsterControler().getEnemies()){
+            if(e.isAlive())
+                if(isEnemyInRange(p,e)){
+                    if(p.isCoolDownOver()){
+                        playing.shootEnemy(p, e);
+                        p.resetCooldown();
                     }
-            }
+
+                }else{
+                    //nothing
+                }
         }
+        
     }
 
     private boolean isEnemyInRange(APokemon p , Enemy e){
@@ -73,7 +86,13 @@ public class TowerControler {
     }
 
     public void addTower(APokemon selectTower, int Posx, int Posy) {
-        pokemons.add(new APokemon(Posx, Posy, Amount++, selectTower.getTowerType()));
+        if(selectTower.getTowerType() == BULBASAUR){
+            pokemons.add(new Bulbasaur(Posx, Posy, Amount++, selectTower.getTowerType()));
+        }else if( selectTower.getTowerType() == SQUIRTLE){
+            pokemons.add(new Squirtle(Posx, Posy, Amount++, selectTower.getTowerType()));
+        }else if(selectTower.getTowerType() == CHARMENDER){
+            pokemons.add(new Charmender(Posx, Posy, Amount++, selectTower.getTowerType()));
+        }
     }
 
     

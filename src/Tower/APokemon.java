@@ -4,7 +4,9 @@ package Tower;
 
 public class APokemon implements ITower{
     private int x, y, id, towerType;
-    protected float damage,range,cooldown;
+    protected int damage;
+    protected float range,cooldown;
+    private int cdTick;
     protected int level;
 
     public APokemon(int x, int y, int id, int towerType){
@@ -12,14 +14,15 @@ public class APokemon implements ITower{
         this.y = y;
         this.id = id; 
         this.towerType = towerType;
-        this.range = 200f;
-        this.damage = 10f;
+        this.range = 100f;
     }
 
     
 
 
-
+    public void update(){
+        cdTick++;
+    }
 
     /*
     public abstract void upgradeDamage();
@@ -54,12 +57,12 @@ public class APokemon implements ITower{
     }
 
     @Override
-    public void setDamage(float damage) {
+    public void setDamage(int damage) {
         this.damage = damage;
     }
 
     @Override
-    public float getDamage() {
+    public int getDamage() {
         return damage;
     }
 
@@ -71,5 +74,23 @@ public class APokemon implements ITower{
     @Override
     public float getRange() {
         return range;
+    }
+
+
+
+
+
+
+    public void resetCooldown() {
+        cdTick = 0;
+    }
+
+
+
+
+
+
+    public boolean isCoolDownOver() {
+        return cdTick >= cooldown;
     }
 }
