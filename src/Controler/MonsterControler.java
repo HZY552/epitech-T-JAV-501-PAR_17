@@ -72,6 +72,8 @@ public class MonsterControler {
     }
 
     public void update(){
+
+        updateWaveController();
         
         if (isTimeForNewEnemy()){
             spawnEnemy();
@@ -82,6 +84,10 @@ public class MonsterControler {
                 updateEnemyMove(e);
             }
         }
+    }
+
+    public void updateWaveController(){
+        playing.getWaveController().update();
     }
 
     private void spawnEnemy(){

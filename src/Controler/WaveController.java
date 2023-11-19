@@ -26,6 +26,7 @@ public class WaveController {
     }
 
     public int getNextEnemy(){
+        enemySpawnTick = 0;
         return waves.get(waveIndex).getEnemyList().get(enemyIndex++);
     }
 
