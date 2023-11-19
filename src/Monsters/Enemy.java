@@ -20,8 +20,8 @@ public class Enemy {
         this.id = id;
         this.enemyType = enemyType;
         rectangle = new Rectangle((int)x,(int)y,32,32);
-        this.health = 1000;
-        this.maxHealth = 1000;
+        this.health = 50;
+        this.maxHealth = 50;
         lastDir = UP;
     }
 
@@ -43,7 +43,15 @@ public class Enemy {
                 this.y += speed;
                 break;
         }
+        updateHitbox();
     }
+
+    private void updateHitbox() {
+        rectangle.x = (int)x;
+        rectangle.y = (int)y;
+    }
+
+
 
     public void setPos(int x,int y){
         this.x = x;

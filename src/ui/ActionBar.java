@@ -78,7 +78,7 @@ public class ActionBar extends Bar{
             g.drawRect(420, 650, 50, 50);            
             g.drawImage(playing.getTowerControler().getPokemonsImgs()[displayedPokemon.getTowerType()], 420, 650, 50, 50, null);
             g.setFont(new Font("LucidaSans",Font.BOLD,15));
-            g.drawString(""+Towers.GetName(displayedPokemon.getTowerType()), 490, 660);
+            g.drawString(""+Towers.GetName(displayedPokemon.getTowerType()), 480, 660);
             g.drawString("ID: "+displayedPokemon.getId(), 490, 675);
 
             drawSelectedPokemonBorder(g);
@@ -90,8 +90,8 @@ public class ActionBar extends Bar{
 
     private void drawPokemonRange(Graphics g){
         g.setColor(Color.white);
-        g.drawOval(displayedPokemon.getX()+ 16-(int)displayedPokemon.getRange() ,
-                     displayedPokemon.getY()+16-(int)displayedPokemon.getRange(), (int)displayedPokemon.getRange()*2, (int)displayedPokemon.getRange()*2);
+        g.drawOval(displayedPokemon.getX()+ 16-(int)(displayedPokemon.getRange() *2) /2,
+                     displayedPokemon.getY()+16-(int)(displayedPokemon.getRange() * 2) / 2, (int)displayedPokemon.getRange()*2, (int)displayedPokemon.getRange()*2);
     }
 
     private void drawSelectedPokemonBorder(Graphics g) {

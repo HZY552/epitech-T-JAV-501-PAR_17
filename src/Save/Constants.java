@@ -3,18 +3,18 @@ package Save;
 public class Constants {
 
     public static class CT {
-        public static final int FEUILLE = 0;
-        public static final int FEU = 1;
-        public static final int EAU = 2;
+        public static final int FEUILLE = 2;
+        public static final int FEU = 0;
+        public static final int EAU = 1;
 
         public static float GetSpeed(int CT){
             switch (CT) {
                 case FEUILLE:
-                    return 3f;
+                    return 8f;
                 case FEU:
-                    return 1f;
+                    return 4f;
                 case EAU:
-                    return 2f;
+                    return 6f;
                 default:
                     return 0;
             }
@@ -23,7 +23,7 @@ public class Constants {
 
     public static class Towers{
         public static final int BULBASAUR = 0;
-        public static final int CHARIZARD = 1;
+        public static final int CHARMENDER = 1;
         public static final int SQUIRTLE = 2;
 
         public static String GetName(int towerType){
@@ -32,8 +32,8 @@ public class Constants {
                     return "Bulbasaur";
                 case SQUIRTLE:
                     return "Squirtle";
-                case CHARIZARD:
-                    return "Charizard";
+                case CHARMENDER:
+                    return "Charmender";
                 default:
                     return "";
             }
@@ -53,7 +53,7 @@ public class Constants {
                 case JESSIE:
                     return 1f;
                 case TROCKETVELO:
-                    return 2f;
+                    return 1.2f;
                 case GIOVANNI:
                     return 0.4f;
                 default:

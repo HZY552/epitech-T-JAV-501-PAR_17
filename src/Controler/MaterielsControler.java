@@ -17,6 +17,7 @@ public class MaterielsControler {
         ISLANDTL,ISLANDTR,ISLANDBR,ISLANDBL;
 
     public BufferedImage minions;
+    
     public ArrayList<Material> materials = new ArrayList<>();
     
     public ArrayList<Material> roads = new ArrayList<>();
@@ -68,8 +69,6 @@ public class MaterielsControler {
         materials.addAll(corner);
         materials.addAll(border);
         materials.addAll(island);
-
-
     }
 
     
@@ -88,7 +87,6 @@ public class MaterielsControler {
     public Material getTile(int id){
         return materials.get(id);
     }
-
     public BufferedImage getSprite(int i){
         return materials.get(i).getSprite();
     }

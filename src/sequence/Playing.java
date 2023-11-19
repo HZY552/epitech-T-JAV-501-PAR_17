@@ -7,8 +7,10 @@ import java.awt.Graphics;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
+import Controler.CTControler;
 import Controler.MonsterControler;
 import Controler.TowerControler;
+import Monsters.Enemy;
 import Save.LoadSave;
 import Tower.APokemon;
 import main.Game;
@@ -23,6 +25,7 @@ public class Playing extends GameInter implements ISequence{
     private ActionBar bottomBar;
     private MonsterControler monsterControler;
     private TowerControler towerControler;
+    private CTControler ctControler;
 
     private PathPoint start,end;
     private APokemon selectedPokemon;
@@ -35,6 +38,7 @@ public class Playing extends GameInter implements ISequence{
         bottomBar = new ActionBar(0, 640, 640, 160, this);
         monsterControler = new MonsterControler(this,start,end);
         towerControler = new TowerControler(this);
+        ctControler = new CTControler(this);
 
     }
 
@@ -43,6 +47,7 @@ public class Playing extends GameInter implements ISequence{
         updateTime();
         monsterControler.update();
         towerControler.update();
+        ctControler.update();
     }
 
 
@@ -52,8 +57,10 @@ public class Playing extends GameInter implements ISequence{
         bottomBar.draw(g);
         towerControler.draw(g);
         monsterControler.draw(g);
+        ctControler.draw(g);
         drawselectedPokemon(g);
         drawHighlighted(g);
+        
         
     }
 
@@ -192,6 +199,11 @@ public class Playing extends GameInter implements ISequence{
     }
     public int getMouseY() {
         return mouseY;
+    }
+
+
+    public void shootEnemy(APokemon p, Enemy e) {
+        ctControler.newCT(p,e);
     }
 
 
