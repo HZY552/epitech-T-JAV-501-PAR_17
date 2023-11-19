@@ -44,9 +44,11 @@ public class MonsterControler {
     public void loadMonsters(){
         BufferedImage minions = LoadSave.getSpritesMinions();
 
-        for(int i = 0;i < 4;i++){
+        for(int i = 0;i < 3;i++){
             monsterArr[i] = minions.getSubimage(i * 32, 32, 32, 32);
         }
+
+        // monsterArr[3] = minions.getSubimage(145,225, 50, 55);
     }
 
 
@@ -198,6 +200,10 @@ public class MonsterControler {
     private void drawEnemy(Enemy e, Graphics g) {
 
         g.drawImage(monsterArr[e.getEnemyType()], (int)e.getX(), (int)e.getY(), null);
+        if (e.getEnemyType() == GIOVANNI){
+            g.drawImage(monsterArr[e.getEnemyType()], (int)e.getX(), (int)e.getY() - 5, null);
+        }
+
     }
 
     public Playing getPlaying() {

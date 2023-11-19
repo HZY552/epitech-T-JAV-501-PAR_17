@@ -2,7 +2,7 @@ package object;
 
 import java.awt.geom.Point2D;
 
-public class CT {   
+public class CT {
     private Point2D.Float pos;
     private int id, CTtype;
     private boolean active = true;
