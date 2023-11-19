@@ -56,8 +56,28 @@ public class CTControler {
         }
     }
 
+    public void draw(Graphics g){
+        Graphics2D g2d = (Graphics2D) g;
+
+        for(CTAttack a : ct_arr){
+            if(a.isActive()){
+                if(a.getCTtype() == FEU){
+                    g2d.translate(a.getPos().x , a.getPos().y);
+                    g2d.rotate(Math.toRadians(a.getRotation()));
+                    g2d.drawImage(ct_imgs[a.getCTtype()], -16, -16, null);
+                    g2d.rotate(-Math.toRadians(a.getRotation()));
+                    g2d.translate(-a.getPos().x , -a.getPos().y);
+                }else{
+                    g2d.drawImage(ct_imgs[a.getCTtype()], (int)a.getPos().x - 16,(int)a.getPos().y - 16, null);
+                }
+            }
+        }
+        drawExplosion(g2d);
+    }
+    
+
     private void explodeOnEnemies(CTAttack c) {
-        for (Enemy e :playing.getMonsterControler().getEnemies()){
+        for (Enemy e : playing.getMonsterControler().getEnemies()){
             if (e.isAlive()){
                 float radius = 40.0f;
                 float xDist = Math.abs(c.getPos().x - e.getX());
@@ -77,6 +97,9 @@ public class CTControler {
             if(e.isAlive()){
                 if(e.getRectangle().contains(c.getPos())){
                 e.hurt(c.getDamage());
+                if(c.getCTtype() == EAU){
+                    e.slow();
+                }
                 return true;
             }
             }
@@ -176,24 +199,7 @@ public class CTControler {
     }
 
 
-    public void draw(Graphics g){
-        Graphics2D g2d = (Graphics2D) g;
-
-        for(CTAttack a : ct_arr){
-            if(a.isActive()){
-                if(a.getCTtype() == FEU){
-                    g2d.translate(a.getPos().x , a.getPos().y);
-                    g2d.rotate(Math.toRadians(180));
-                    g2d.drawImage(ct_imgs[a.getCTtype()], -16, -16, null);
-                    g2d.rotate(-Math.toRadians(180));
-                    g2d.translate(-a.getPos().x , -a.getPos().y);
-                }else{
-                    g2d.drawImage(ct_imgs[a.getCTtype()], (int)a.getPos().x - 16,(int)a.getPos().y - 16, null);
-                }
-            }
-        }
-        drawExplosion(g2d);
-    }
+    
 
 
     private void drawExplosion(Graphics2D g2d) {

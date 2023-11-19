@@ -13,6 +13,8 @@ public class Enemy {
     protected int enemyType;
     protected int lastDir;
     protected boolean alive = true;
+    protected int gelTickLimit = 120;
+    protected int gelTick = gelTickLimit;
 
     public Enemy(int x,int y,int id,int enemyType) {
         this.x = x;
@@ -20,15 +22,22 @@ public class Enemy {
         this.id = id;
         this.enemyType = enemyType;
         rectangle = new Rectangle((int)x,(int)y,32,32);
-        this.health = 50;
-        this.maxHealth = 50;
+        this.health = 250;
+        this.maxHealth = 250;
         lastDir = UP;
     }
 
+    public void slow() {
+        gelTick = 0;
+    }
 
 
     public void move(float speed, int dir){
         lastDir = dir;
+        if(gelTick < gelTickLimit){
+            gelTick ++;
+            speed *= 0.5f;
+        }
         switch (dir) {
             case LEFT:
                 this.x -= speed;
@@ -103,4 +112,11 @@ public class Enemy {
     public boolean isAlive(){
         return alive;
     }
+    public boolean isSlow() {
+        return gelTick < gelTickLimit;
+    }
+
+
+
+    
 }

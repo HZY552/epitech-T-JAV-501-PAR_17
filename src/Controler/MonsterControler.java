@@ -23,9 +23,9 @@ public class MonsterControler {
     private Playing playing;
     private BufferedImage[] monsterArr;
     private ArrayList<Enemy> enemies = new ArrayList<>();
-    private float speed = 1.5f;
     private PathPoint start,end;
     private int HPbar = 20;
+    private BufferedImage slowEffect;
 
 
     public MonsterControler(Playing playing,PathPoint start,PathPoint end) {
@@ -33,12 +33,16 @@ public class MonsterControler {
         monsterArr = new BufferedImage[4];
         this.start = start;
         this.end = end;
-        
+        loadEffectImg();
         addEnemy(JAMES);
         addEnemy(JESSIE);
         addEnemy(TROCKETVELO);
         addEnemy(GIOVANNI);
         loadMonsters();
+    }
+
+    private void loadEffectImg() {
+        slowEffect = LoadSave.getSpritesMinions().getSubimage(32*9, 32*2, 32, 32);
     }
 
     public void loadMonsters(){
@@ -120,16 +124,16 @@ public class MonsterControler {
         if (dir == LEFT || dir == RIGHT){
             int newY = (int)(e.getY() + getSpeedAndHeight(UP,e.getEnemyType()));
             if (getTileType((int) e.getX(), newY) == ROAD_TILE){
-                e.move(speed, UP);
+                e.move(GetSpeed(e.getEnemyType()), UP);
             }else{
-                e.move(speed, DOWN);
+                e.move(GetSpeed(e.getEnemyType()), DOWN);
             }
         }else{
             int newX = (int)(e.getX() + getSpeedAndWidth(RIGHT,e.getEnemyType()));
             if (getTileType(newX, (int) e.getY()) == ROAD_TILE){
-                e.move(speed, RIGHT);
+                e.move(GetSpeed(e.getEnemyType()), RIGHT);
             }else{
-                e.move(speed, LEFT);
+                e.move(GetSpeed(e.getEnemyType()), LEFT);
             }
         }
     }
@@ -178,7 +182,14 @@ public class MonsterControler {
             if(e.isAlive()){
                 drawEnemy(e, g);
                 drawHealthBar(e, g);
+                drawEffects(e, g);
             }
+        }
+    }
+
+    private void drawEffects(Enemy e, Graphics g) {
+        if(e.isSlow()){
+            g.drawImage(slowEffect, (int) e.getX(), (int) e.getY(), null);
         }
     }
 
