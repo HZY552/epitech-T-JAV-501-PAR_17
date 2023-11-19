@@ -2,7 +2,6 @@ package sequence;
 
 import java.awt.Graphics;
 
- 
 public interface ISequence {
     public void render(Graphics g);
     public void mouseClicked(int x, int y);

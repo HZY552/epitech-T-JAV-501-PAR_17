@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import Controler.CTControler;
 import Controler.MonsterControler;
 import Controler.TowerControler;
+import Controler.WaveController;
 import Monsters.Enemy;
 import Save.LoadSave;
 import Tower.APokemon;
@@ -29,6 +30,7 @@ public class Playing extends GameInter implements ISequence{
 
     private PathPoint start,end;
     private APokemon selectedPokemon;
+    private WaveController waveController;
 
 
     
@@ -39,7 +41,8 @@ public class Playing extends GameInter implements ISequence{
         monsterControler = new MonsterControler(this,start,end);
         towerControler = new TowerControler(this);
         ctControler = new CTControler(this);
-
+        
+        waveController = new WaveController(this);
     }
 
 
@@ -111,6 +114,10 @@ public class Playing extends GameInter implements ISequence{
         int id = lvl[y / 32][x / 32];
         int tileType = game.getMaterielsControler().getMaterial(id).getTileType();
         return tileType == GRASS_TILE;
+    }
+
+    public void shootEnemy(APokemon p, Enemy e) {
+        ctControler.newCT(p,e);
     }
 
     public int getTileType(int x,int y){
@@ -201,12 +208,9 @@ public class Playing extends GameInter implements ISequence{
         return mouseY;
     }
 
-
-    public void shootEnemy(APokemon p, Enemy e) {
-        ctControler.newCT(p,e);
+    public WaveController getWaveController(){
+        return waveController;
     }
-
-
 
 
 

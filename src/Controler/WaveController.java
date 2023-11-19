@@ -1,0 +1,48 @@
+package Controler;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+
+import Events.Wave;
+import sequence.Playing;
+
+public class WaveController {
+    
+    private Playing playing;
+    private ArrayList<Wave> waves = new ArrayList<>();
+    private int enemySpawnTickLimit = 60 * 1;
+    private int enemySpawnTick = enemySpawnTickLimit;
+    private int enemyIndex,waveIndex;
+
+    public WaveController(Playing playing){
+        this.playing = playing;
+        createWaves();
+    }
+
+    public void update(){
+        if (enemySpawnTick < enemySpawnTickLimit){
+            enemySpawnTick ++;
+        }
+    }
+
+    public int getNextEnemy(){
+        return waves.get(waveIndex).getEnemyList().get(enemyIndex++);
+    }
+
+    private void createWaves(){
+        waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(1,1,1,1,1,1,1,1,1,2))));
+    }
+
+    public ArrayList<Wave> getWaves(){
+        return waves;
+    }
+
+    public boolean isTimeForNewEnemy() {
+
+        return enemySpawnTick >= enemySpawnTickLimit;
+    }
+
+    public boolean isThereMoreEnemiesInWave(){
+        return enemyIndex + 1 < waves.get(waveIndex).getEnemyList().size();
+    }
+}

@@ -1,7 +1,6 @@
 package ui;
 
-import static main.GameState.MENU;
-import static main.GameState.SetGameState;
+import static main.GameState.*;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -75,7 +74,7 @@ public class ActionBar extends Bar{
             g.fillRect(410, 645, 220, 85);
             g.setColor(Color.black);
             g.drawRect(410, 645, 220, 85);
-            g.drawRect(420, 650, 50, 50);            
+            g.drawRect(420, 650, 50, 50);
             g.drawImage(playing.getTowerControler().getPokemonsImgs()[displayedPokemon.getTowerType()], 420, 650, 50, 50, null);
             g.setFont(new Font("LucidaSans",Font.BOLD,15));
             g.drawString(""+Towers.GetName(displayedPokemon.getTowerType()), 480, 660);

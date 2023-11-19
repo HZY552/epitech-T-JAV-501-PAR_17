@@ -34,10 +34,10 @@ public class MonsterControler {
         this.start = start;
         this.end = end;
         
-        addEnemy(JAMES);
-        addEnemy(JESSIE);
-        addEnemy(TROCKETVELO);
-        addEnemy(GIOVANNI);
+        // addEnemy(JAMES);
+        // addEnemy(JESSIE);
+        // addEnemy(TROCKETVELO);
+        // addEnemy(GIOVANNI);
         loadMonsters();
     }
 
@@ -72,11 +72,30 @@ public class MonsterControler {
     }
 
     public void update(){
+        
+        if (isTimeForNewEnemy()){
+            spawnEnemy();
+        }
+
         for(Enemy e : enemies){
             if(e.isAlive()){
                 updateEnemyMove(e);
             }
         }
+    }
+
+    private void spawnEnemy(){
+        addEnemy(playing.getWaveController().getNextEnemy());
+    }
+
+    private boolean isTimeForNewEnemy(){
+        if (playing.getWaveController().isTimeForNewEnemy()){
+            if (playing.getWaveController().isThereMoreEnemiesInWave()){
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public void updateEnemyMove(Enemy e){
