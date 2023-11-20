@@ -1,5 +1,6 @@
 package ui;
 
+import static Save.Constants.Towers.*;
 import static main.GameState.*;
 
 import java.awt.Color;
@@ -9,6 +10,9 @@ import java.text.DecimalFormat;
 
 import Save.Constants.Towers;
 import Tower.APokemon;
+import Tower.Bulbasaur;
+import Tower.Charmender;
+import Tower.Squirtle;
 import sequence.Playing;
 
 public class ActionBar extends Bar{
@@ -18,6 +22,8 @@ public class ActionBar extends Bar{
     private APokemon selectedPokemon, displayedPokemon;
     private Button[] pokButtons;
     private DecimalFormat formatter;
+    private Button sellTower, upgradeTower;
+
 
     public ActionBar(int x, int y, int width, int height, Playing playing){
         super(x, y, width, height);
@@ -43,6 +49,8 @@ public class ActionBar extends Bar{
             pokButtons[i] = new Button("", xStart+xOffset*i, yStart, w, h, i);
         }
 
+        sellTower = new Button("Sell", 420, 720, 50, 35);
+        upgradeTower = new Button("Updrade", 500, 720, 70, 35);
     }
 
     public void draw(Graphics g){
@@ -113,6 +121,11 @@ public class ActionBar extends Bar{
             drawSelectedPokemonBorder(g);
             drawPokemonRange(g);
 
+            sellTower.draw(g);
+            drawFeedbackButton(g, sellTower);
+
+            upgradeTower.draw(g);
+            drawFeedbackButton(g, upgradeTower);
         }
 
     }
@@ -136,21 +149,42 @@ public class ActionBar extends Bar{
         }else{
             for (Button b : pokButtons){
                 if(b.getRectangle().contains(x, y)){
-                    selectedPokemon = new APokemon(0, 0, -1, b.getId());
-                    playing.setSelectedPokemon(selectedPokemon);
-                    return;
+                    if(b == pokButtons [0]){
+                        selectedPokemon = new Bulbasaur(0, 0, -1, BULBASAUR);
+                        playing.setSelectedPokemon(selectedPokemon);
+                        return;
+                    }else if(b == pokButtons[1]){
+                        selectedPokemon = new Charmender(0, 0, -1, CHARMENDER);
+                        playing.setSelectedPokemon(selectedPokemon);
+                        return;
+                    }else if(b == pokButtons[2]){
+                        selectedPokemon = new Squirtle(0, 0, -1, SQUIRTLE);
+                        playing.setSelectedPokemon(selectedPokemon);
+                        return;
+                    }
                 }
             }
         }
     }
     public void mouseMoved(int x, int y) {
         buttonM.setMouseOver(false);
+        sellTower.setMouseOver(false);
+        upgradeTower.setMouseOver(false);
         for (Button b : pokButtons){
             b.setMouseOver(false);
         }
         if(buttonM.getRectangle().contains(x,y)){
             buttonM.setMouseOver(true);
         }else{
+            if(displayedPokemon != null){
+                if(sellTower.getRectangle().contains(x,y)){
+                    sellTower.setMouseOver(true);
+                    return;
+                }else if(upgradeTower.getRectangle().contains(x, y)){
+                    upgradeTower.setMouseOver(true);
+                    return;
+                }
+            }
             for (Button b : pokButtons){
                 if(b.getRectangle().contains(x, y)){
                     b.setMouseOver(true);
@@ -162,12 +196,23 @@ public class ActionBar extends Bar{
     public void mousePressed(int x, int y) {
         if(buttonM.getRectangle().contains(x,y)){
             buttonM.setMousePressed(true);
-        
-        }for (Button b : pokButtons){
-            if(b.getRectangle().contains(x,y)){
-                b.setMousePressed(true);
+        }else{
+            if(displayedPokemon != null){
+                if(sellTower.getRectangle().contains(x, y)){
+                   sellTower.setMousePressed(true);
+                   return; 
+                }else if (upgradeTower.getRectangle().contains(x, y)){
+                    upgradeTower.setMousePressed(true);
+                    return;
+                }
             }
+            for (Button b : pokButtons){
+                if(b.getRectangle().contains(x,y)){
+                    b.setMousePressed(true);
+                }
 
+        }
+        
         }
     }
     public void mouseReleased(int x, int y) {
@@ -175,6 +220,8 @@ public class ActionBar extends Bar{
         for (Button b : pokButtons){
                 b.resetBooleans();
             }
+        sellTower.resetBooleans();
+        upgradeTower.resetBooleans();
     }
 
 

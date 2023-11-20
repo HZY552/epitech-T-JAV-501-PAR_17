@@ -9,7 +9,7 @@ import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
-import Monsters.Enemy;
+import Monsters.AEnemy;
 import Monsters.Giovanni;
 import Monsters.James;
 import Monsters.Jessie;
@@ -22,7 +22,7 @@ import sequence.Playing;
 public class MonsterControler {
     private Playing playing;
     private BufferedImage[] monsterArr;
-    private ArrayList<Enemy> enemies = new ArrayList<>();
+    private ArrayList<AEnemy> enemies = new ArrayList<>();
     private PathPoint start,end;
     private int HPbar = 20;
     private BufferedImage slowEffect;
@@ -38,6 +38,7 @@ public class MonsterControler {
         // addEnemy(JESSIE);
         // addEnemy(TROCKETVELO);
         // addEnemy(GIOVANNI);
+        loadEffectImg();
         loadMonsters();
     }
 
@@ -77,14 +78,40 @@ public class MonsterControler {
 
     public void update(){
 
-        for(Enemy e : enemies){
+
+        updateWaveController();
+        
+        if (isTimeForNewEnemy()){
+            spawnEnemy();
+        }
+
+        for(AEnemy e : enemies){
             if(e.isAlive()){
                 updateEnemyMove(e);
             }
         }
     }
 
-    public void updateEnemyMove(Enemy e){
+
+    public void updateWaveController(){
+        playing.getWaveController().update();
+    }
+
+    private void spawnEnemy(){
+        addEnemy(playing.getWaveController().getNextEnemy());
+    }
+
+    private boolean isTimeForNewEnemy(){
+        if (playing.getWaveController().isTimeForNewEnemy()){
+            if (playing.getWaveController().isThereMoreEnemiesInWave()){
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public void updateEnemyMove(AEnemy e){
         if (e.getLastDir() == -1){
             setNewDirectionAndMove(e);
         }
@@ -104,7 +131,7 @@ public class MonsterControler {
         }
     }
 
-    private boolean isAtEnd(Enemy e){
+    private boolean isAtEnd(AEnemy e){
         if (e.getX() == end.getxCord() * 32){
             if (e.getY() == end.getyCord() * 32){
                 return true;
@@ -114,7 +141,7 @@ public class MonsterControler {
         return false;
     }
 
-    private void setNewDirectionAndMove(Enemy e){
+    private void setNewDirectionAndMove(AEnemy e){
         int dir = e.getLastDir();
 
         int xCord = (int)(e.getX() / 32);
@@ -141,7 +168,7 @@ public class MonsterControler {
         }
     }
 
-    private void fixEnemyOffsetTile(Enemy e,int dir,int xCord,int yCord){
+    private void fixEnemyOffsetTile(AEnemy e,int dir,int xCord,int yCord){
         switch (dir) {
             case RIGHT:
                 if (xCord < 19){
@@ -185,7 +212,7 @@ public class MonsterControler {
     }
 
     public void draw(Graphics g){
-        for(Enemy e : enemies){
+        for(AEnemy e : enemies){
             if(e.isAlive()){
                 drawEnemy(e, g);
                 drawHealthBar(e, g);
@@ -194,13 +221,13 @@ public class MonsterControler {
         }
     }
 
-    private void drawEffects(Enemy e, Graphics g) {
+    private void drawEffects(AEnemy e, Graphics g) {
         if(e.isSlow()){
             g.drawImage(slowEffect, (int) e.getX(), (int) e.getY(), null);
         }
     }
 
-    private void drawHealthBar(Enemy e, Graphics g){
+    private void drawHealthBar(AEnemy e, Graphics g){
         if(HPbar > 10){
             g.setColor(Color.GREEN);
             g.fillRect((int)e.getX() + 16  - (getNewHealthBar(e) / 2) ,(int) e.getY()-10, getNewHealthBar(e), 3);
@@ -210,11 +237,11 @@ public class MonsterControler {
         }
     }
 
-    private int getNewHealthBar(Enemy e){
+    private int getNewHealthBar(AEnemy e){
         return (int) (HPbar *e.getHealthBar());
     }
 
-    private void drawEnemy(Enemy e, Graphics g) {
+    private void drawEnemy(AEnemy e, Graphics g) {
 
         g.drawImage(monsterArr[e.getEnemyType()], (int)e.getX(), (int)e.getY(), null);
         if (e.getEnemyType() == GIOVANNI){
@@ -227,13 +254,13 @@ public class MonsterControler {
         return playing;
     }
 
-    public ArrayList<Enemy> getEnemies() {
+    public ArrayList<AEnemy> getEnemies() {
         return enemies;
     }
 
     public int getAmountOfAliveEnemies() {
 		int size = 0;
-		for (Enemy e : enemies)
+		for (AEnemy e : enemies)
 			if (e.isAlive())
 				size++;
 

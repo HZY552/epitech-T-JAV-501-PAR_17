@@ -4,7 +4,7 @@ import static Save.Constants.Direction.*;
 
 import java.awt.Rectangle;
 
-public class Enemy {
+public abstract class AEnemy {
 
     protected int id,health,attackDamage;
     protected int maxHealth;
@@ -16,7 +16,7 @@ public class Enemy {
     protected int gelTickLimit = 120;
     protected int gelTick = gelTickLimit;
 
-    public Enemy(int x,int y,int id,int enemyType) {
+    public AEnemy(int x,int y,int id,int enemyType) {
         this.x = x;
         this.y = y;
         this.id = id;

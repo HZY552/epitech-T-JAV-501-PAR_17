@@ -2,7 +2,7 @@ package Controler;
 
 import java.util.ArrayList;
 
-import Monsters.Enemy;
+import Monsters.AEnemy;
 
 import static Save.Constants.Towers.BULBASAUR;
 import static Save.Constants.Towers.CHARMENDER;
@@ -77,7 +77,7 @@ public class CTControler {
     
 
     private void explodeOnEnemies(CTAttack c) {
-        for (Enemy e : playing.getMonsterControler().getEnemies()){
+        for (AEnemy e : playing.getMonsterControler().getEnemies()){
             if (e.isAlive()){
                 float radius = 40.0f;
                 float xDist = Math.abs(c.getPos().x - e.getX());
@@ -93,7 +93,7 @@ public class CTControler {
     }
 
     private boolean isHittingEnemy(CTAttack c) {
-        for(Enemy e : playing.getMonsterControler().getEnemies()){
+        for(AEnemy e : playing.getMonsterControler().getEnemies()){
             if(e.isAlive()){
                 if(e.getRectangle().contains(c.getPos())){
                 e.hurt(c.getDamage());
@@ -125,7 +125,7 @@ public class CTControler {
         }
     }
 
-    public void newCT(APokemon p, Enemy e){
+    public void newCT(APokemon p, AEnemy e){
         int type = getCtType(p);
 
         int xDist = (int) (p.getX() - e.getX());
