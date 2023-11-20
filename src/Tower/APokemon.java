@@ -2,7 +2,7 @@ package Tower;
 
 //Merci TELEMET pour les sprites
 
-public class APokemon implements ITower{
+public abstract class APokemon implements ITower{
     private int x, y, id, towerType;
     protected int damage;
     protected float range,cooldown;

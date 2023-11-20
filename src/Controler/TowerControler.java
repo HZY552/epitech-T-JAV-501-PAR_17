@@ -8,7 +8,7 @@ import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
-import Monsters.Enemy;
+import Monsters.AEnemy;
 import Save.LoadSave;
 import Tower.APokemon;
 import Tower.Bulbasaur;
@@ -36,7 +36,7 @@ public class TowerControler {
     }
 
     private void attack(APokemon p) {
-        for(Enemy e : playing.getMonsterControler().getEnemies()){
+        for(AEnemy e : playing.getMonsterControler().getEnemies()){
             if(e.isAlive())
                 if(isEnemyInRange(p,e)){
                     if(p.isCoolDownOver()){
@@ -51,7 +51,7 @@ public class TowerControler {
         
     }
 
-    private boolean isEnemyInRange(APokemon p , Enemy e){
+    private boolean isEnemyInRange(APokemon p , AEnemy e){
         int range = Save.Utility.GetHypotenus(p.getX(), p.getY(), e.getX(), e.getY());
 
         return range < p.getRange();

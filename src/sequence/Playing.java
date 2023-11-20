@@ -11,7 +11,7 @@ import Controler.CTControler;
 import Controler.MonsterControler;
 import Controler.TowerControler;
 import Controler.WaveController;
-import Monsters.Enemy;
+import Monsters.AEnemy;
 import Save.LoadSave;
 import Tower.APokemon;
 import main.Game;
@@ -87,7 +87,7 @@ public class Playing extends GameInter implements ISequence{
             return false;
         }
 
-        for (Enemy e : monsterControler.getEnemies()){
+        for (AEnemy e : monsterControler.getEnemies()){
             if (e.isAlive()){
                 return false;
             }
@@ -174,7 +174,7 @@ public class Playing extends GameInter implements ISequence{
         return tileType == GRASS_TILE;
     }
 
-    public void shootEnemy(APokemon p, Enemy e) {
+    public void shootEnemy(APokemon p, AEnemy e) {
         ctControler.newCT(p,e);
     }
 
