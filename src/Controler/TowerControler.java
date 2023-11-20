@@ -50,6 +50,14 @@ public class TowerControler {
         }
     }
 
+    public void removeTower(APokemon displayedPokemon) {
+        for(int i = 0; i < pokemons.size(); i++){
+            if(pokemons.get(i).getId() == displayedPokemon.getId()){
+                pokemons.remove(i);
+            }
+        }
+    }
+
     public void lvlUpPokemon(APokemon displayedPokemon) {
         for (APokemon p : pokemons){
             if(p.getId() == displayedPokemon.getId()){
@@ -120,12 +128,5 @@ public class TowerControler {
     public Playing getPlaying() {
         return playing;
     }
-
-   
-
-    
-
-
-    
     
 }

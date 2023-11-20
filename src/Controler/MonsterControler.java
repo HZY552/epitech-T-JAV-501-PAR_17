@@ -243,9 +243,11 @@ public class MonsterControler {
 
     private void drawEnemy(AEnemy e, Graphics g) {
 
-        g.drawImage(monsterArr[e.getEnemyType()], (int)e.getX(), (int)e.getY(), null);
+        
         if (e.getEnemyType() == GIOVANNI){
-            g.drawImage(monsterArr[e.getEnemyType()], (int)e.getX(), (int)e.getY() - 5, null);
+            g.drawImage(monsterArr[e.getEnemyType()], (int)e.getX(), (int)e.getY() - 25, null);
+        }else{
+            g.drawImage(monsterArr[e.getEnemyType()], (int)e.getX(), (int)e.getY(), null);
         }
 
     }

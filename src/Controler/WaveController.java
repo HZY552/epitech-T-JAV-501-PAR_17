@@ -51,8 +51,15 @@ public class WaveController {
     }
 
     private void createWaves(){
-        waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0))));
+        waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(3,0 ,0 ,0 ,0))));
 		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0))));
+        waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 3, 0, 0, 0, 0))));
+		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0))));
+		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0))));
+		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0))));
+		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0))));
+		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0))));
+
     }
 
     public ArrayList<Wave> getWaves(){

@@ -145,8 +145,8 @@ public class CTControler {
         ct_imgs[4] = poke.getSubimage( 3* 32 , 8*32, 32,32 );
         ct_imgs[5] = poke.getSubimage( 3* 32 , 6*32, 32,32 );
         ct_imgs[6] = poke.getSubimage( 3* 32 , 7*32, 32,32 );
-        ct_imgs[7] = poke.getSubimage( 7* 32 , 6*32, 32,32 );
-        ct_imgs[8] = poke.getSubimage( 8* 32 , 6*32, 32,32 );
+        ct_imgs[7] = poke.getSubimage( 8* 32 , 6*32, 32,32 );
+        ct_imgs[8] = poke.getSubimage( 9* 32 , 6*32, 32,32 );
 
         importExploImgs(poke);
     }

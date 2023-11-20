@@ -198,6 +198,10 @@ public class Playing extends GameInter implements ISequence{
         this.gamePaused=gamePaused;
     }
 
+    public void removeTower(APokemon displayedPokemon) {
+        towerControler.removeTower(displayedPokemon);
+    }
+
 
     private boolean isTileGrass(int x, int y) {
         int id = lvl[y / 32][x / 32];
@@ -312,5 +316,8 @@ public class Playing extends GameInter implements ISequence{
     public void rewardPlayer(int enemyType){
         bottomBar.addCoin(Save.Constants.Enemies.GetReward(enemyType));
     }
+
+
+    
     
 }
