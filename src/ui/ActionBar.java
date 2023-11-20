@@ -93,6 +93,7 @@ public class ActionBar extends Bar{
 	}
 
     private void drawGoldAmount(Graphics g) {
+        g.setFont(new Font("LucidaSans",Font.BOLD,11));
         g.drawString("PokeCoins" + pokeCoins, 110, 725);
     }
 
