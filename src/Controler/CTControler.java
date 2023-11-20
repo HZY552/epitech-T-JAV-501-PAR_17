@@ -53,6 +53,9 @@ public class CTControler {
                         explo_arr.add(new Explosion(c.getPos()));
                         explodeOnEnemies(c);
                     }
+                }else if (isCToutsideBounds(c)){
+                    c.setActive(false);
+
                 }
             }
         }
@@ -60,6 +63,10 @@ public class CTControler {
             if(e.getexploIndex() < 7)
                 e.update();
         }
+    }
+
+    private boolean isCToutsideBounds(CTAttack c) {
+        return false;
     }
 
     public void draw(Graphics g){

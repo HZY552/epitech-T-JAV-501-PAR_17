@@ -27,7 +27,7 @@ public class Playing extends GameInter implements ISequence{
     private MonsterControler monsterControler;
     private TowerControler towerControler;
     private CTControler ctControler;
-    private Boolean gamePaused;
+    private Boolean gamePaused = false;
 
     private PathPoint start,end;
     private APokemon selectedPokemon;
@@ -48,28 +48,31 @@ public class Playing extends GameInter implements ISequence{
 
 
     public void update(){
-        updateTime();
-        waveController.update();
+        if(!gamePaused){
+            updateTime();
+            waveController.update();
 
-        if (isAllEnemiesDead()){
-            if (isThereMoreWaves()){
-                waveController.startWaveTimer();
-                if (isWaveTimerOver()){
-                    waveController.increaseWaveIndex();
-                    monsterControler.getEnemies().clear();
-                    waveController.resetEnemyIndex();
+            if (isAllEnemiesDead()){
+                if (isThereMoreWaves()){
+                    waveController.startWaveTimer();
+                    if (isWaveTimerOver()){
+                        waveController.increaseWaveIndex();
+                        monsterControler.getEnemies().clear();
+                        waveController.resetEnemyIndex();
+                    }
                 }
             }
-        }
 
-        if (isTimeForNewEnemy()){
-            if (!waveController.isWaveTimerOver())
-				spawnEnemy();
-        }
+            if (isTimeForNewEnemy()){
+                if (!waveController.isWaveTimerOver()){
+                    spawnEnemy();
+                }
+            }
 
-        monsterControler.update();
-        towerControler.update();
-        ctControler.update();
+            monsterControler.update();
+            towerControler.update();
+            ctControler.update();
+        }
     }
 
     private boolean isWaveTimerOver() {
@@ -185,8 +188,9 @@ public class Playing extends GameInter implements ISequence{
     public void evolPokemon(APokemon displayedPokemon) {
         towerControler.evolPokemon(displayedPokemon);
     }
-    
-    public void setGamePaused(boolean b) {
+
+    public void setGamePaused(boolean gamePaused) {
+        this.gamePaused=gamePaused;
     }
 
 

@@ -264,11 +264,14 @@ public class ActionBar extends Bar{
         sellTower.setMouseOver(false);
         upgradeTower.setMouseOver(false);
         evolButton.setMouseOver(false);
+        buttonP.setMouseOver(false);
         for (Button b : pokButtons){
             b.setMouseOver(false);
         }
         if(buttonM.getRectangle().contains(x,y)){
             buttonM.setMouseOver(true);
+        }else if(buttonP.getRectangle().contains(x,y)){
+            buttonP.setMouseOver(true);
         }else{
             if(displayedPokemon != null){
                 if(sellTower.getRectangle().contains(x,y)){
@@ -293,6 +296,8 @@ public class ActionBar extends Bar{
     public void mousePressed(int x, int y) {
         if(buttonM.getRectangle().contains(x,y)){
             buttonM.setMousePressed(true);
+        }else if(buttonP.getRectangle().contains(x,y)){
+            buttonP.setMousePressed(true);
         }else{
             if(displayedPokemon != null){
                 if(sellTower.getRectangle().contains(x, y)){
@@ -317,6 +322,7 @@ public class ActionBar extends Bar{
     }
     public void mouseReleased(int x, int y) {
         buttonM.resetBooleans();
+        buttonP.resetBooleans();
         for (Button b : pokButtons){
                 b.resetBooleans();
             }
