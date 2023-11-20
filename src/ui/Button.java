@@ -95,6 +95,8 @@ public class Button {
         this.mousePressed = mousePressed;
     }
 
+    
+
 
 
 
@@ -108,6 +110,9 @@ public class Button {
         return id;
     }
 
+    public void setText(String text) {
+        this.text=text;
+    }
 
 
 }
