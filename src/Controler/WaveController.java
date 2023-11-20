@@ -13,6 +13,9 @@ public class WaveController {
     private int enemySpawnTickLimit = 60 * 1;
     private int enemySpawnTick = enemySpawnTickLimit;
     private int enemyIndex,waveIndex;
+    private int waveTickLimit = 5 * 60;
+    private int waveTick = 0;
+    private boolean waveStartTimer,waveTickTimerOver;
 
     public WaveController(Playing playing){
         this.playing = playing;
@@ -23,6 +26,23 @@ public class WaveController {
         if (enemySpawnTick < enemySpawnTickLimit){
             enemySpawnTick ++;
         }
+
+        if(waveStartTimer){
+            waveTick++;
+            if (waveTick >= waveTickLimit){
+                waveTickTimerOver = true;
+            }
+        }
+    }
+
+    public void increaseWaveIndex(){
+        waveIndex++;
+        waveTickTimerOver = false;
+        waveStartTimer = false;
+    }
+
+    public boolean isWaveTimerOver() {
+        return waveTickTimerOver;
     }
 
     public int getNextEnemy(){
@@ -31,7 +51,8 @@ public class WaveController {
     }
 
     private void createWaves(){
-        waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0,0,0,0,0,0,0,0,0,1))));
+        waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0))));
+		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0))));
     }
 
     public ArrayList<Wave> getWaves(){
@@ -50,4 +71,17 @@ public class WaveController {
     public Playing getPlaying() {
         return playing;
     }
+
+    public boolean isThereMoreWaves() {
+        return waveIndex + 1 < waves.size();
+    }
+
+    public void startWaveTimer() {
+        waveStartTimer = true;
+    }
+
+    public void resetEnemyIndex() {
+        enemyIndex = 0;
+    }
+
 }

@@ -48,9 +48,67 @@ public class Playing extends GameInter implements ISequence{
 
     public void update(){
         updateTime();
+        waveController.update();
+
+        if (isAllEnemiesDead()){
+            if (isThereMoreWaves()){
+                waveController.startWaveTimer();
+                if (isWaveTimerOver()){
+                    waveController.increaseWaveIndex();
+                    monsterControler.getEnemies().clear();
+                    waveController.resetEnemyIndex();
+                }
+            }
+        }
+
+        if (isTimeForNewEnemy()){
+            if (!waveController.isWaveTimerOver())
+				spawnEnemy();
+        }
+
         monsterControler.update();
         towerControler.update();
         ctControler.update();
+    }
+
+    private boolean isWaveTimerOver() {
+        return waveController.isWaveTimerOver();
+    }
+
+
+    private boolean isThereMoreWaves() {
+        return waveController.isThereMoreWaves();
+    }
+
+
+    private boolean isAllEnemiesDead() {
+
+        if (waveController.isThereMoreEnemiesInWave()){
+            return false;
+        }
+
+        for (Enemy e : monsterControler.getEnemies()){
+            if (e.isAlive()){
+                return false;
+            }
+        }
+        return true;
+    }
+
+
+    private void spawnEnemy(){
+        monsterControler.spawnEnemy(waveController.getNextEnemy());
+        // addEnemy(getWaveController().getNextEnemy());
+    }
+
+    private boolean isTimeForNewEnemy(){
+        if (getWaveController().isTimeForNewEnemy()){
+            if (getWaveController().isThereMoreEnemiesInWave()){
+                return true;
+            }
+        }
+
+        return false;
     }
 
 

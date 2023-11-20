@@ -33,11 +33,11 @@ public class MonsterControler {
         monsterArr = new BufferedImage[4];
         this.start = start;
         this.end = end;
-        loadEffectImg();
-        addEnemy(JAMES);
-        addEnemy(JESSIE);
-        addEnemy(TROCKETVELO);
-        addEnemy(GIOVANNI);
+        // loadEffectImg();
+        // addEnemy(JAMES);
+        // addEnemy(JESSIE);
+        // addEnemy(TROCKETVELO);
+        // addEnemy(GIOVANNI);
         loadMonsters();
     }
 
@@ -48,7 +48,7 @@ public class MonsterControler {
     public void loadMonsters(){
         BufferedImage minions = LoadSave.getSpritesMinions();
 
-        for(int i = 0;i < 3;i++){
+        for(int i = 0;i < 4;i++){
             monsterArr[i] = minions.getSubimage(i * 32, 32, 32, 32);
         }
 
@@ -77,35 +77,11 @@ public class MonsterControler {
 
     public void update(){
 
-        updateWaveController();
-        
-        if (isTimeForNewEnemy()){
-            spawnEnemy();
-        }
-
         for(Enemy e : enemies){
             if(e.isAlive()){
                 updateEnemyMove(e);
             }
         }
-    }
-
-    public void updateWaveController(){
-        playing.getWaveController().update();
-    }
-
-    private void spawnEnemy(){
-        addEnemy(playing.getWaveController().getNextEnemy());
-    }
-
-    private boolean isTimeForNewEnemy(){
-        if (playing.getWaveController().isTimeForNewEnemy()){
-            if (playing.getWaveController().isThereMoreEnemiesInWave()){
-                return true;
-            }
-        }
-
-        return false;
     }
 
     public void updateEnemyMove(Enemy e){
@@ -120,8 +96,8 @@ public class MonsterControler {
             // keep moving in same dir
             e.move(GetSpeed(e.getEnemyType()), e.getLastDir());
         }else if (isAtEnd(e)) {
-            // reached the end
-            System.out.println("Lives Lost!");
+            e.kill();
+            System.out.println("lost");
         }else{
             // find new direction
             setNewDirectionAndMove(e);
@@ -204,6 +180,10 @@ public class MonsterControler {
         return 0;
     }
 
+    public void spawnEnemy(int nextEnemy) {
+        addEnemy(nextEnemy);
+    }
+
     public void draw(Graphics g){
         for(Enemy e : enemies){
             if(e.isAlive()){
@@ -250,4 +230,6 @@ public class MonsterControler {
     public ArrayList<Enemy> getEnemies() {
         return enemies;
     }
+
+    
 }
