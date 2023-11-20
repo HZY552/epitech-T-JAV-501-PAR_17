@@ -38,6 +38,7 @@ public class MonsterControler {
         // addEnemy(JESSIE);
         // addEnemy(TROCKETVELO);
         // addEnemy(GIOVANNI);
+        loadEffectImg();
         loadMonsters();
     }
 
