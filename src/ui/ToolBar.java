@@ -35,7 +35,7 @@ public class ToolBar extends Bar {
 
     private void initPathImgs(){
         pathStart = LoadSave.getSpritesMinions().getSubimage(7 * 32, 2 * 32, 32, 32);
-        pathEnd = LoadSave.getSpritesMinions().getSubimage(8 * 32, 2 * 32, 32, 32);
+        pathEnd = LoadSave.getSpritesMinions().getSubimage(8 * 32, 3 * 32, 32, 32);
     }
 
     private void initButton(){

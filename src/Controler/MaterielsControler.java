@@ -14,7 +14,8 @@ public class MaterielsControler {
         BOTLEFT_WATER,BOTRIGHT_WATER,TOPLEFT_WATER,TOPRIGHT_WATER,
         VTURNR_ROAD,VTURNL_ROAD, HTURNR_ROAD, HTURNL_ROAD,
         BORDERTOP_WATER, BORDERRIGHT_WATER,BORDERBOT_WATER,BORDERLEFT_WATER,
-        ISLANDTL,ISLANDTR,ISLANDBR,ISLANDBL;
+        ISLANDTL,ISLANDTR,ISLANDBR,ISLANDBL,
+        CASTLE;
 
     public BufferedImage minions;
     
@@ -64,11 +65,15 @@ public class MaterielsControler {
         island.add(ISLANDBR = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(4,0),180), id++,WATER_TILE));
         island.add(ISLANDBL = new Material(RotateImg.getBuildRotImg(getAnySprites(0, 0),getSprite(4,0),-90), id++,WATER_TILE));
         
+
+
         materials.addAll(roads);
         materials.addAll(turn);
         materials.addAll(corner);
         materials.addAll(border);
         materials.addAll(island);
+
+        materials.add(CASTLE = new Material(getSprite(8, 3),id++,GRASS_TILE));
     }
 
     

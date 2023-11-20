@@ -33,11 +33,7 @@ public class MonsterControler {
         monsterArr = new BufferedImage[4];
         this.start = start;
         this.end = end;
-        // loadEffectImg();
-        // addEnemy(JAMES);
-        // addEnemy(JESSIE);
-        // addEnemy(TROCKETVELO);
-        // addEnemy(GIOVANNI);
+
         loadEffectImg();
         loadMonsters();
     }
@@ -137,7 +133,6 @@ public class MonsterControler {
                 return true;
             }
         }
-
         return false;
     }
 
@@ -275,5 +270,12 @@ public class MonsterControler {
 
     public void reset() {
         enemies.clear();
+    }
+
+    public PathPoint getEnd() {
+        return end;
+    }
+    public PathPoint getStart() {
+        return start;
     }
 }
