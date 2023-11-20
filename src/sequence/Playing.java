@@ -27,6 +27,7 @@ public class Playing extends GameInter implements ISequence{
     private MonsterControler monsterControler;
     private TowerControler towerControler;
     private CTControler ctControler;
+    private Boolean gamePaused;
 
     private PathPoint start,end;
     private APokemon selectedPokemon;
@@ -111,6 +112,10 @@ public class Playing extends GameInter implements ISequence{
         return false;
     }
 
+    public boolean isGamePaused() {
+        return gamePaused;
+    }
+
 
     @Override
     public void render(Graphics g){
@@ -179,6 +184,9 @@ public class Playing extends GameInter implements ISequence{
 
     public void evolPokemon(APokemon displayedPokemon) {
         towerControler.evolPokemon(displayedPokemon);
+    }
+    
+    public void setGamePaused(boolean b) {
     }
 
 
@@ -283,10 +291,6 @@ public class Playing extends GameInter implements ISequence{
     public WaveController getWaveController(){
         return waveController;
     }
-
-
-    
-
 
     
 

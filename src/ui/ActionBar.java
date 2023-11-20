@@ -18,7 +18,7 @@ import sequence.Playing;
 public class ActionBar extends Bar{
     
     private Playing playing;
-    private Button buttonM;
+    private Button buttonM, buttonP;
     private APokemon selectedPokemon, displayedPokemon;
     private Button[] pokButtons;
     private DecimalFormat formatter;
@@ -38,6 +38,8 @@ public class ActionBar extends Bar{
 
     private void initButton(){
         buttonM = new Button("Menu", 2, 642, 100, 30);
+        buttonP  = new Button("Pause", 2, 682, 100, 30);
+
         pokButtons = new Button[3];
 
         int w = 50;
@@ -124,6 +126,7 @@ public class ActionBar extends Bar{
 
     private void drawButton(Graphics g){
         buttonM.draw(g);
+        buttonP.draw(g);
         
         for(Button b : pokButtons){
             g.setColor(Color.white);
@@ -145,11 +148,11 @@ public class ActionBar extends Bar{
             g.fillRect(410, 645, 220, 85);
             g.setColor(Color.black);
             g.drawRect(410, 645, 220, 85);
-            g.drawRect(420, 650, 50, 50);
             g.drawImage(playing.getTowerControler().getPokemonsImgs()[displayedPokemon.getTowerType()], 420, 650, 50, 50, null);
             g.setFont(new Font("LucidaSans",Font.BOLD,15));
             g.drawString(""+Towers.GetName(displayedPokemon.getTowerType()), 480, 660);
-            g.drawString("ID: "+displayedPokemon.getId(), 490, 675);
+            g.drawString("Level: "+displayedPokemon.getLevel(), 550, 675);
+            g.drawString("ID: "+displayedPokemon.getId(), 480, 675);
 
             drawSelectedPokemonBorder(g);
             drawPokemonRange(g);
@@ -192,6 +195,17 @@ public class ActionBar extends Bar{
         playing.evolPokemon(displayedPokemon);
     }
 
+    private void togglePause() {
+        playing.setGamePaused(!playing.isGamePaused());
+
+        if(playing.isGamePaused()) {
+            buttonP.setText("Unpause");
+        }
+        else {
+            buttonP.setText("Pause");
+        }
+    }
+
 
 
 
@@ -199,6 +213,8 @@ public class ActionBar extends Bar{
     public void mouseClicked(int x, int y) {
         if(buttonM.getRectangle().contains(x,y)){
             SetGameState(MENU);
+        }else if(buttonP.getRectangle().contains(x,y)){
+            togglePause();
         }else{
 
             if (displayedPokemon != null){
@@ -239,10 +255,15 @@ public class ActionBar extends Bar{
 
 
 
+    
+
+
+
     public void mouseMoved(int x, int y) {
         buttonM.setMouseOver(false);
         sellTower.setMouseOver(false);
         upgradeTower.setMouseOver(false);
+        evolButton.setMouseOver(false);
         for (Button b : pokButtons){
             b.setMouseOver(false);
         }
@@ -255,6 +276,9 @@ public class ActionBar extends Bar{
                     return;
                 }else if(upgradeTower.getRectangle().contains(x, y) && displayedPokemon.getLevel() < 3){
                     upgradeTower.setMouseOver(true);
+                    return;
+                }else if(evolButton.getRectangle().contains(x, y)){
+                    evolButton.setMouseOver(true);
                     return;
                 }
             }
@@ -277,6 +301,9 @@ public class ActionBar extends Bar{
                 }else if (upgradeTower.getRectangle().contains(x, y) && displayedPokemon.getLevel() < 3){
                     upgradeTower.setMousePressed(true);
                     return;
+                }else if (evolButton.getRectangle().contains(x, y)){
+                    evolButton.setMousePressed(true);
+                    return;
                 }
             }
             for (Button b : pokButtons){
@@ -295,6 +322,7 @@ public class ActionBar extends Bar{
             }
         sellTower.resetBooleans();
         upgradeTower.resetBooleans();
+        evolButton.resetBooleans();
     }
 
 
