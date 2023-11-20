@@ -124,7 +124,7 @@ public class MonsterControler {
             e.move(GetSpeed(e.getEnemyType()), e.getLastDir());
         }else if (isAtEnd(e)) {
             e.kill();
-            System.out.println("lost");
+            playing.removeOneLife();
         }else{
             // find new direction
             setNewDirectionAndMove(e);
@@ -273,5 +273,7 @@ public class MonsterControler {
         playing.rewardPlayer(enemyType);
     }
 
-    
+    public void reset() {
+        enemies.clear();
+    }
 }

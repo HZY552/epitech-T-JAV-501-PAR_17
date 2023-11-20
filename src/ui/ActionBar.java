@@ -27,6 +27,8 @@ public class ActionBar extends Bar{
     private boolean showTowerCost;
     private int towerCostType;
 
+    private int lives = 1;
+
 
     public ActionBar(int x, int y, int width, int height, Playing playing){
         super(x, y, width, height);
@@ -61,6 +63,12 @@ public class ActionBar extends Bar{
         
     }
 
+    public void removeOneLife() {
+        lives--;
+        if(lives <= 0)
+            SetGameState(GAME_OVER);
+    }
+
     public void draw(Graphics g){
         g.setColor(new Color(220,123,15));
         g.fillRect(x, y, width, height);
@@ -79,6 +87,9 @@ public class ActionBar extends Bar{
         }
         
         drawWaveTimerInfo(g);
+
+        g.setColor(Color.black);
+        g.drawString("Lives: " + lives, 110, 750);
     }
 
     private void drawTowerCost(Graphics g) {
@@ -434,6 +445,19 @@ public class ActionBar extends Bar{
 
     public void addCoin(int getReward) {
         this.pokeCoins += getReward;
+    }
+
+    public int getLives() {
+        return lives;
+    }
+
+
+
+    public void resetEverything() {
+        lives = 25;
+        towerCostType = 0;
+        showTowerCost = false;
+        pokeCoins = 100;
     }
 
 }

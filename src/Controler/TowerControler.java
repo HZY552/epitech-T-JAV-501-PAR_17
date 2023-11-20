@@ -114,6 +114,11 @@ public class TowerControler {
         return pokemonImgs;
     }
 
+    public void reset() {
+        pokemons.clear();
+        Amount = 0;
+    }
+
     public void addTower(APokemon selectTower, int Posx, int Posy) {
         if(selectTower.getTowerType() == BULBASAUR){
             pokemons.add(new Bulbasaur(Posx, Posy, Amount++, selectTower.getTowerType()));

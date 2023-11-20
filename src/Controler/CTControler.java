@@ -66,7 +66,12 @@ public class CTControler {
     }
 
     private boolean isCToutsideBounds(CTAttack c) {
-        return false;
+        if(c.getPos().x >= 0)
+            if(c.getPos().x <= 640)
+                if(c.getPos().y >= 0)
+                    if(c.getPos().y <= 800)
+                        return false;
+        return true;
     }
 
     public void draw(Graphics g){
@@ -284,4 +289,12 @@ public class CTControler {
             return pos;
         }
     }
+
+    public void reset() {
+		ct_arr.clear();
+		explo_arr.clear();
+
+		ct_id = 0;
+	}
+
 }

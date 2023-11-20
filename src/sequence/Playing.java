@@ -77,6 +77,8 @@ public class Playing extends GameInter implements ISequence{
             towerControler.update();
             ctControler.update();
         }
+
+
         
     }
 
@@ -320,4 +322,25 @@ public class Playing extends GameInter implements ISequence{
 
     
     
+    public void removeOneLife() {
+        bottomBar.removeOneLife();
+    }
+
+    public void resetEverything() {
+
+        bottomBar.resetEverything();
+
+        //Controlers
+        monsterControler.reset();
+        towerControler.reset();
+        ctControler.reset();
+        waveController.reset();
+
+        mouseX = 0;
+        mouseY = 0;
+
+        selectedPokemon=null;
+        goldTick = 0;
+        gamePaused = false;
+    }
 }

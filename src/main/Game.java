@@ -7,6 +7,7 @@ import sequence.MapEditing;
 import sequence.Menu;
 import sequence.Playing;
 import sequence.Settings;
+import sequence.GameOver;
 
 public class Game extends JFrame{
     private GameScreen gs;
@@ -17,6 +18,7 @@ public class Game extends JFrame{
     private Settings settings;
     private MapEditing editing;
     private MaterielsControler materielsControler;
+    private GameOver gameOver;
     
     public Game(){
 
@@ -27,6 +29,7 @@ public class Game extends JFrame{
         playing = new Playing(this);
         settings = new Settings(this);
         editing = new MapEditing(this);
+        gameOver = new GameOver(this);
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setResizable(false);
@@ -114,6 +117,10 @@ public class Game extends JFrame{
 
     public MapEditing getEditing() {
         return editing;
+    }
+
+    public GameOver getGameOver() {
+        return gameOver;
     }
 
     public MaterielsControler getMaterielsControler() {
