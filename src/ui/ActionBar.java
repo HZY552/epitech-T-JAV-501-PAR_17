@@ -1,13 +1,12 @@
 package ui;
 
-import static Save.Constants.Towers.BULBASAUR;
-import static Save.Constants.Towers.CHARMENDER;
-import static Save.Constants.Towers.SQUIRTLE;
+import static Save.Constants.Towers.*;
 import static main.GameState.*;
 
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics;
+import java.text.DecimalFormat;
 
 import Save.Constants.Towers;
 import Tower.APokemon;
@@ -22,12 +21,16 @@ public class ActionBar extends Bar{
     private Button buttonM;
     private APokemon selectedPokemon, displayedPokemon;
     private Button[] pokButtons;
+    private DecimalFormat formatter;
     private Button sellTower, upgradeTower;
     private int pokeCoins = 10000;
+
 
     public ActionBar(int x, int y, int width, int height, Playing playing){
         super(x, y, width, height);
         this.playing = playing;
+        formatter = new DecimalFormat("0.0");
+
         initButton();
     }
 
@@ -59,6 +62,9 @@ public class ActionBar extends Bar{
         drawButton(g);
 
         drawDisplayedPokemon(g);
+        drawWaveInfo(g);
+        drawWavesLeftInfo(g);
+        drawEnemiesLeftInfo(g);
 
         drawGoldAmount(g);
     }
@@ -68,6 +74,31 @@ public class ActionBar extends Bar{
     }
 
 
+
+
+
+    private void drawWaveInfo(Graphics g) {
+		if (playing.getWaveController().isWaveTimerStart()){
+            g.setFont(new Font("LucidaSans",Font.BOLD,20));
+            g.setColor(Color.black);
+            float timeLeft = playing.getWaveController().getTimeLeft();
+            String formatedText = formatter.format(timeLeft);
+            g.drawString("Time Left: " + formatedText, 450, 660);
+        }
+	}
+
+    private void drawWavesLeftInfo(Graphics g) {
+		int current = playing.getWaveController().getWaveIndex();
+		int size = playing.getWaveController().getWaves().size();
+		g.drawString("Wave " + (current + 1) + " / " + size, 425, 770);
+
+	}
+
+    private void drawEnemiesLeftInfo(Graphics g) {
+		int remaining = playing.getMonsterControler().getAmountOfAliveEnemies();
+		g.drawString("Enemies Left: " + remaining, 425, 790);
+	}
+>>>>>>> c7d488d694c41e3353a74ee4af032ad98e24543c
 
     private void drawButton(Graphics g){
         buttonM.draw(g);
