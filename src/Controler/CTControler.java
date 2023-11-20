@@ -4,9 +4,15 @@ import java.util.ArrayList;
 
 import Monsters.AEnemy;
 
+import static Save.Constants.Towers.BLASTOISE;
 import static Save.Constants.Towers.BULBASAUR;
+import static Save.Constants.Towers.CHARIZARD;
+import static Save.Constants.Towers.CHARMELEON;
 import static Save.Constants.Towers.CHARMENDER;
+import static Save.Constants.Towers.IVYSAUR;
 import static Save.Constants.Towers.SQUIRTLE;
+import static Save.Constants.Towers.VENUSAUR;
+import static Save.Constants.Towers.WARTORTLE;
 
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -43,7 +49,7 @@ public class CTControler {
                 c.move();
                 if(isHittingEnemy(c)){
                     c.setActive(false);
-                    if(c.getCTtype() == FEU){
+                    if(c.getCTtype() == FEU || c.getCTtype() == FEUU || c.getCTtype() == FEUUU){
                         explo_arr.add(new Explosion(c.getPos()));
                         explodeOnEnemies(c);
                     }
@@ -61,7 +67,7 @@ public class CTControler {
 
         for(CTAttack a : ct_arr){
             if(a.isActive()){
-                if(a.getCTtype() == FEU){
+                if(a.getCTtype() == FEU || a.getCTtype() == FEUU || a.getCTtype() == FEUUU){
                     g2d.translate(a.getPos().x , a.getPos().y);
                     g2d.rotate(Math.toRadians(a.getRotation()));
                     g2d.drawImage(ct_imgs[a.getCTtype()], -16, -16, null);
@@ -79,7 +85,21 @@ public class CTControler {
     private void explodeOnEnemies(CTAttack c) {
         for (AEnemy e : playing.getMonsterControler().getEnemies()){
             if (e.isAlive()){
-                float radius = 40.0f;
+                float radius = 0f;
+                switch (c.getCTtype()) {
+                    case FEU:
+                        radius = 40.0f;
+                        break;
+                    case FEUU:
+                        radius = 60.0f;
+                        break;
+                    case FEUUU:
+                        radius = 80.0f;
+                        break;
+                    default:
+                        break;
+                }
+                
                 float xDist = Math.abs(c.getPos().x - e.getX());
                 float yDist = Math.abs(c.getPos().y - e.getY());
 
@@ -97,7 +117,7 @@ public class CTControler {
             if(e.isAlive()){
                 if(e.getRectangle().contains(c.getPos())){
                 e.hurt(c.getDamage());
-                if(c.getCTtype() == EAU){
+                if(c.getCTtype() == EAU || c.getCTtype() == EAUU || c.getCTtype() == EAUUU){
                     e.slow();
                 }
                 return true;
@@ -110,10 +130,17 @@ public class CTControler {
 
     private void importImgs(){
         BufferedImage poke = LoadSave.getSpritesMinions();
-        ct_imgs = new BufferedImage[3];
+        ct_imgs = new BufferedImage[9];
         for(int i = 0; i < 3; i++){
             ct_imgs[i] = poke.getSubimage((7+i) * 32 , 32, 32,32 );
         }
+        ct_imgs[3] = poke.getSubimage( 8* 32 , 5*32, 32,32 );
+        ct_imgs[4] = poke.getSubimage( 3* 32 , 8*32, 32,32 );
+        ct_imgs[5] = poke.getSubimage( 3* 32 , 6*32, 32,32 );
+        ct_imgs[6] = poke.getSubimage( 3* 32 , 7*32, 32,32 );
+        ct_imgs[7] = poke.getSubimage( 7* 32 , 6*32, 32,32 );
+        ct_imgs[8] = poke.getSubimage( 8* 32 , 6*32, 32,32 );
+
         importExploImgs(poke);
     }
 
@@ -166,6 +193,18 @@ public class CTControler {
                 return FEUILLE;
             case SQUIRTLE:
                 return EAU;
+            case IVYSAUR:
+                return FEUILLEE;
+            case VENUSAUR:
+                return FEUILLEEE;
+            case CHARMELEON :
+                return FEUU;
+            case CHARIZARD : 
+                return FEUUU;
+            case WARTORTLE:
+                return EAUU;
+            case BLASTOISE:
+                return EAUUU;
             default:
                 return 0;
         }

@@ -173,6 +173,15 @@ public class Playing extends GameInter implements ISequence{
         }
     }
 
+    public void lvlUpPokemon(APokemon displayedPokemon) {
+        towerControler.lvlUpPokemon(displayedPokemon);
+    }
+
+    public void evolPokemon(APokemon displayedPokemon) {
+        towerControler.evolPokemon(displayedPokemon);
+    }
+
+
     private boolean isTileGrass(int x, int y) {
         int id = lvl[y / 32][x / 32];
         int tileType = game.getMaterielsControler().getMaterial(id).getTileType();
@@ -275,6 +284,11 @@ public class Playing extends GameInter implements ISequence{
         return waveController;
     }
 
+
+    
+
+
+    
 
 
 }

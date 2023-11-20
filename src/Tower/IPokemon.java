@@ -2,7 +2,7 @@ package Tower;
 /**
  * ITower
  */
-public interface ITower {
+public interface IPokemon {
     public int getLevel();
     public int getTargetNumber();
     public void setDamage(int damage);

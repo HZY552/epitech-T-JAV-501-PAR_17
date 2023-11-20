@@ -48,7 +48,22 @@ public class TowerControler {
                     //nothing
                 }
         }
-        
+    }
+
+    public void lvlUpPokemon(APokemon displayedPokemon) {
+        for (APokemon p : pokemons){
+            if(p.getId() == displayedPokemon.getId()){
+                p.lvlUp();
+            }
+        }
+    }
+
+     public void evolPokemon(APokemon displayedPokemon) {
+        for (APokemon p : pokemons){
+            if(p.getId() == displayedPokemon.getId()){
+                p.evolution();
+            }
+        }
     }
 
     private boolean isEnemyInRange(APokemon p , AEnemy e){
@@ -58,10 +73,16 @@ public class TowerControler {
     }
     private void loadTower() {
         BufferedImage minions = LoadSave.getSpritesMinions();
-        pokemonImgs = new BufferedImage[3];
+        pokemonImgs = new BufferedImage[9];
         for (int i = 0; i < 3; i++){
             pokemonImgs[i] = minions.getSubimage((4 + i) * 32, 32, 32, 32);
         }
+        pokemonImgs[3] = minions.getSubimage( 7* 32, 3*32, 32, 32); //reptincel
+        pokemonImgs[4] = minions.getSubimage( 9* 32, 5*32, 32, 32); //Dracaufeu
+        pokemonImgs[5] = minions.getSubimage( 5* 32, 4*32, 32, 32); //Herbizarre
+        pokemonImgs[6] = minions.getSubimage( 7* 32, 4*32, 32, 32); //Florizarre
+        pokemonImgs[7] = minions.getSubimage( 7* 32, 5*32, 32, 32); //Carabaffe
+        pokemonImgs[8] = minions.getSubimage( 7* 32, 6*32, 32, 32); //Tortank
     }
 
     public void draw(Graphics g){
@@ -99,6 +120,10 @@ public class TowerControler {
     public Playing getPlaying() {
         return playing;
     }
+
+   
+
+    
 
 
     

@@ -22,7 +22,7 @@ public class ActionBar extends Bar{
     private APokemon selectedPokemon, displayedPokemon;
     private Button[] pokButtons;
     private DecimalFormat formatter;
-    private Button sellTower, upgradeTower;
+    private Button sellTower, upgradeTower, evolButton;
     private int pokeCoins = 10000;
 
 
@@ -51,7 +51,10 @@ public class ActionBar extends Bar{
         }
 
         sellTower = new Button("Sell", 420, 720, 50, 35);
+    
         upgradeTower = new Button("Updrade", 500, 720, 70, 35);
+        evolButton = new Button("SHINKA", 500, 720, 70, 35);
+        
     }
 
     public void draw(Graphics g){
@@ -154,8 +157,18 @@ public class ActionBar extends Bar{
             sellTower.draw(g);
             drawFeedbackButton(g, sellTower);
 
-            upgradeTower.draw(g);
-            drawFeedbackButton(g, upgradeTower);
+            
+            if(displayedPokemon.getLevel() <3){
+                upgradeTower.draw(g);
+                drawFeedbackButton(g, upgradeTower);
+            }else{
+                if(displayedPokemon.getTowerType() == CHARIZARD || displayedPokemon.getTowerType() == VENUSAUR || displayedPokemon.getTowerType() == BLASTOISE){
+                    
+                }else{
+                    evolButton.draw(g);
+                    drawFeedbackButton(g, evolButton);
+                }
+            }
         }
 
     }
@@ -171,12 +184,34 @@ public class ActionBar extends Bar{
         g.drawRect(displayedPokemon.getX(), displayedPokemon.getY(), 32,32);
     }
 
+    private void levelUpPokemonClicked() {
+        playing.lvlUpPokemon(displayedPokemon);
+    }
+
+    private void evolPokemonClicked() {
+        playing.evolPokemon(displayedPokemon);
+    }
+
+
+
 
     //MouseEvent
     public void mouseClicked(int x, int y) {
         if(buttonM.getRectangle().contains(x,y)){
             SetGameState(MENU);
         }else{
+
+            if (displayedPokemon != null){
+                if(sellTower.getRectangle().contains(x, y)){
+                    return;
+                }else if (upgradeTower.getRectangle().contains(x, y) && displayedPokemon.getLevel() < 3){
+                    levelUpPokemonClicked();
+                    return;
+                }else if(evolButton.getRectangle().contains(x,y)){
+                    evolPokemonClicked();
+                    return;
+                }
+            }
             for (Button b : pokButtons){
                 if(b.getRectangle().contains(x, y)){
                     if(b == pokButtons [0]){
@@ -196,6 +231,14 @@ public class ActionBar extends Bar{
             }
         }
     }
+    
+
+
+
+    
+
+
+
     public void mouseMoved(int x, int y) {
         buttonM.setMouseOver(false);
         sellTower.setMouseOver(false);
@@ -210,7 +253,7 @@ public class ActionBar extends Bar{
                 if(sellTower.getRectangle().contains(x,y)){
                     sellTower.setMouseOver(true);
                     return;
-                }else if(upgradeTower.getRectangle().contains(x, y)){
+                }else if(upgradeTower.getRectangle().contains(x, y) && displayedPokemon.getLevel() < 3){
                     upgradeTower.setMouseOver(true);
                     return;
                 }
@@ -231,7 +274,7 @@ public class ActionBar extends Bar{
                 if(sellTower.getRectangle().contains(x, y)){
                     sellTower.setMousePressed(true);
                     return;
-                }else if (upgradeTower.getRectangle().contains(x, y)){
+                }else if (upgradeTower.getRectangle().contains(x, y) && displayedPokemon.getLevel() < 3){
                     upgradeTower.setMousePressed(true);
                     return;
                 }

@@ -6,6 +6,12 @@ public class Constants {
         public static final int FEUILLE = 2;
         public static final int FEU = 0;
         public static final int EAU = 1;
+        public static final int FEUU = 3;
+        public static final int FEUUU = 4;
+        public static final int EAUU = 5;
+        public static final int EAUUU = 6;
+        public static final int FEUILLEE = 7;
+        public static final int FEUILLEEE = 8;
 
         public static float GetSpeed(int CT){
             switch (CT) {
@@ -15,6 +21,18 @@ public class Constants {
                     return 4f;
                 case EAU:
                     return 6f;
+                case EAUU:
+                    return 7f;
+                case EAUUU:
+                    return 8f;
+                case FEUU:
+                    return 5f;
+                case FEUUU:
+                    return 6f;
+                case FEUILLEE:
+                    return 8.5f;
+                case FEUILLEEE:
+                    return 9f;
                 default:
                     return 0;
             }
@@ -25,6 +43,13 @@ public class Constants {
         public static final int BULBASAUR = 0;
         public static final int CHARMENDER = 1;
         public static final int SQUIRTLE = 2;
+        public static final int IVYSAUR = 5;
+        public static final int VENUSAUR = 6;
+        public static final int CHARMELEON = 3;
+        public static final int CHARIZARD = 4;
+        public static final int WARTORTLE = 7;
+        public static final int BLASTOISE = 8;
+
 
         public static String GetName(int towerType){
             switch (towerType) {
@@ -34,6 +59,18 @@ public class Constants {
                     return "Squirtle";
                 case CHARMENDER:
                     return "Charmender";
+                case IVYSAUR:
+                    return "Ivysaur";
+                case VENUSAUR:
+                    return "Venusaur";
+                case CHARMELEON :
+                    return "Charmeleon";
+                case CHARIZARD : 
+                    return "Charizard";
+                case WARTORTLE:
+                    return "Wartortle";
+                case BLASTOISE:
+                    return "Blastoise";
                 default:
                     return "";
             }
