@@ -53,7 +53,7 @@ public class MonsterControler {
             monsterArr[i] = minions.getSubimage(i * 32, 32, 32, 32);
         }
 
-        // monsterArr[3] = minions.getSubimage(145,225, 50, 55);
+        monsterArr[3] = minions.getSubimage(145,225, 50, 55);
     }
 
 

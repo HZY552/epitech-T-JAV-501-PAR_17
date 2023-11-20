@@ -23,6 +23,7 @@ public class ActionBar extends Bar{
     private APokemon selectedPokemon, displayedPokemon;
     private Button[] pokButtons;
     private Button sellTower, upgradeTower;
+    private int pokeCoins = 10000;
 
     public ActionBar(int x, int y, int width, int height, Playing playing){
         super(x, y, width, height);
@@ -58,7 +59,15 @@ public class ActionBar extends Bar{
         drawButton(g);
 
         drawDisplayedPokemon(g);
+
+        drawGoldAmount(g);
     }
+
+    private void drawGoldAmount(Graphics g) {
+        g.drawString("PokeCoins" + pokeCoins, 110, 725);
+    }
+
+
 
     private void drawButton(Graphics g){
         buttonM.draw(g);
