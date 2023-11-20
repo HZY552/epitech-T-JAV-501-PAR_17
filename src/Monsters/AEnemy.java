@@ -4,8 +4,10 @@ import static Save.Constants.Direction.*;
 
 import java.awt.Rectangle;
 
-public abstract class AEnemy {
+import Controler.MonsterControler;
 
+public abstract class AEnemy {
+    protected MonsterControler monsterControler;
     protected int id,health,attackDamage;
     protected int maxHealth;
     protected float x,y; //SPEED float because we have 60 updates per sec so if its int for 1sec it will move 60 times
@@ -16,7 +18,7 @@ public abstract class AEnemy {
     protected int gelTickLimit = 120;
     protected int gelTick = gelTickLimit;
 
-    public AEnemy(int x,int y,int id,int enemyType) {
+    public AEnemy(int x,int y,int id,int enemyType,MonsterControler monsterControler) {
         this.x = x;
         this.y = y;
         this.id = id;
@@ -24,6 +26,7 @@ public abstract class AEnemy {
         rectangle = new Rectangle((int)x,(int)y,32,32);
         this.health = 250;
         this.maxHealth = 250;
+        this.monsterControler = monsterControler;
         lastDir = UP;
     }
 
@@ -71,6 +74,7 @@ public abstract class AEnemy {
         this.health -= dmg;
         if(health <= 0){
             alive = false;
+            monsterControler.rewardPlayer(enemyType);
         }
     }
 

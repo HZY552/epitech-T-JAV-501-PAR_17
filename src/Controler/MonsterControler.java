@@ -62,16 +62,16 @@ public class MonsterControler {
         int y = start.getyCord() * 32;
         switch (enemyType) {
             case JAMES:
-                enemies.add(new James(x, y, 0));
+                enemies.add(new James(x, y, 0, this));
                 break;
             case JESSIE:
-                enemies.add(new Jessie(x, y, 0));
+                enemies.add(new Jessie(x, y, 0, this));
                 break;
             case GIOVANNI:
-                enemies.add(new Giovanni(x, y, 0));
+                enemies.add(new Giovanni(x, y, 0, this));
                 break;
             case TROCKETVELO:
-                enemies.add(new TRocketVelo(x, y, 0));
+                enemies.add(new TRocketVelo(x, y, 0, this));
                 break;
         }
     }
@@ -266,6 +266,10 @@ public class MonsterControler {
 
 		return size;
 	}
+
+    public void rewardPlayer(int enemyType) {
+        playing.rewardPlayer(enemyType);
+    }
 
     
 }

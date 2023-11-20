@@ -23,7 +23,9 @@ public class ActionBar extends Bar{
     private Button[] pokButtons;
     private DecimalFormat formatter;
     private Button sellTower, upgradeTower, evolButton;
-    private int pokeCoins = 10000;
+    private int pokeCoins = 100;
+    private boolean showTowerCost;
+    private int towerCostType;
 
 
     public ActionBar(int x, int y, int width, int height, Playing playing){
@@ -70,7 +72,10 @@ public class ActionBar extends Bar{
         drawEnemiesLeftInfo(g);
 
         drawGoldAmount(g);
-        drawTowerCost(g);
+        if (showTowerCost){
+            drawTowerCost(g);
+        }
+        
         drawWaveTimerInfo(g);
     }
 
@@ -80,13 +85,29 @@ public class ActionBar extends Bar{
         g.setColor(Color.black);
         g.drawRect(290, 650, 120, 50);
 
-        g.drawString("Wizard", 295, 670);
-        g.drawString("Cost: " + 50 + " PokeCoins ", 295, 695);
+        g.drawString("" + getTowerCostName(), 295, 670);
+        g.drawString("Cost: " + getTowerCostCost(), 295, 695);
+
+        if (isTowerCostMoreThanCurrentGold()){
+            g.setColor(Color.RED);
+            g.drawString("Can't Afford", 295, 725);
+        }
     
-        
     }
 
-	private void drawWaveTimerInfo(Graphics g) {
+	private boolean isTowerCostMoreThanCurrentGold() {
+        return getTowerCostCost() > pokeCoins;
+    }
+
+    private int getTowerCostCost() {
+        return Save.Constants.Towers.GetTowerCost(towerCostType);
+    }
+
+    private String getTowerCostName() {
+        return Save.Constants.Towers.GetName(towerCostType);
+    }
+
+    private void drawWaveTimerInfo(Graphics g) {
 		if (playing.getWaveController().isWaveTimerStart()) {
 
 			float timeLeft = playing.getWaveController().getTimeLeft();
@@ -97,7 +118,7 @@ public class ActionBar extends Bar{
 
     private void drawGoldAmount(Graphics g) {
         g.setFont(new Font("LucidaSans",Font.BOLD,11));
-        g.drawString("PokeCoins" + pokeCoins, 110, 725);
+        g.drawString("PokeCoins : " + pokeCoins, 110, 725);
     }
 
     private void drawWaveInfo(Graphics g) {
@@ -214,6 +235,11 @@ public class ActionBar extends Bar{
             }
             for (Button b : pokButtons){
                 if(b.getRectangle().contains(x, y)){
+
+                    if (!isGoldEnoughForTower(b.getId())){
+                        return;
+                    }
+
                     if(b == pokButtons [0]){
                         selectedPokemon = new Bulbasaur(0, 0, -1, BULBASAUR);
                         playing.setSelectedPokemon(selectedPokemon);
@@ -233,14 +259,15 @@ public class ActionBar extends Bar{
     }
     
 
-
-
-    
+    private boolean isGoldEnoughForTower(int id) {
+        return pokeCoins >= Save.Constants.Towers.GetTowerCost(id);
+    }
 
 
 
     public void mouseMoved(int x, int y) {
         buttonM.setMouseOver(false);
+        showTowerCost = false;
         sellTower.setMouseOver(false);
         upgradeTower.setMouseOver(false);
         for (Button b : pokButtons){
@@ -261,6 +288,8 @@ public class ActionBar extends Bar{
             for (Button b : pokButtons){
                 if(b.getRectangle().contains(x, y)){
                     b.setMouseOver(true);
+                    showTowerCost = true;
+                    towerCostType = b.getId();
                     return;
                 }
             }
@@ -297,12 +326,19 @@ public class ActionBar extends Bar{
         upgradeTower.resetBooleans();
     }
 
-
     //getter
     public Playing getPlaying() {
         return playing;
     }
 
-    
+    public void payForTower(int towerType) {
+        this.pokeCoins -= Save.Constants.Towers.GetTowerCost(towerType);
+    }
+
+
+
+    public void addCoin(int getReward) {
+        this.pokeCoins += getReward;
+    }
 
 }
