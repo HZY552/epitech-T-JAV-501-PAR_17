@@ -84,4 +84,17 @@ public class WaveController {
         enemyIndex = 0;
     }
 
+    public int getWaveIndex(){
+        return waveIndex;
+    }
+
+    public float getTimeLeft(){
+        float ticksLeft = waveTickLimit - waveTick;
+        return ticksLeft / 60.0f;
+    }
+
+    public boolean isWaveTimerStart() {
+        return waveStartTimer;
+    }
+
 }
