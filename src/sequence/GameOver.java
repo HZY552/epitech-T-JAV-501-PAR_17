@@ -94,7 +94,6 @@ public class GameOver extends GameInter implements ISequence {
 
 	@Override
 	public void mouseDragged(int x, int y) {
-		// TODO Auto-generated method stub
 
 	}
 
