@@ -67,7 +67,20 @@ public class ActionBar extends Bar{
         drawEnemiesLeftInfo(g);
 
         drawGoldAmount(g);
+        drawTowerCost(g);
     }
+
+    private void drawTowerCost(Graphics g) {
+        g.setColor(Color.gray);
+        g.fillRect(290, 650, 120, 50);
+        g.setColor(Color.black);
+        g.drawRect(290, 650, 120, 50);
+
+        g.drawString("Wizard", 295, 670);
+        g.drawString("Cost: " + 50 + " PokeCoins ", 295, 695);
+    }
+
+
 
     private void drawGoldAmount(Graphics g) {
         g.drawString("PokeCoins" + pokeCoins, 110, 725);
