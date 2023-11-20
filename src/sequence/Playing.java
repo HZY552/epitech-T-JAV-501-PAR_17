@@ -245,7 +245,7 @@ public class Playing extends GameInter implements ISequence{
         }
     }
 
-    private void removeCoins(int towerType) {
+    public void removeCoins(int towerType) {
         bottomBar.payForTower(towerType);
     }
 
@@ -305,16 +305,8 @@ public class Playing extends GameInter implements ISequence{
         return waveController;
     }
 
-<<<<<<< HEAD
-
     public void rewardPlayer(int enemyType){
         bottomBar.addCoin(Save.Constants.Enemies.GetReward(enemyType));
     }
-
-
-=======
->>>>>>> cd5250317c779bfc14160d0c7ad427ff23960d0c
     
-
-
 }

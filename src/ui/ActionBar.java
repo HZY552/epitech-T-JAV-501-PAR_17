@@ -191,6 +191,7 @@ public class ActionBar extends Bar{
                 }else{
                     evolButton.draw(g);
                     drawFeedbackButton(g, evolButton);
+                    
                 }
             }
         }
@@ -245,7 +246,11 @@ public class ActionBar extends Bar{
                     levelUpPokemonClicked();
                     return;
                 }else if(evolButton.getRectangle().contains(x,y)){
-                    evolPokemonClicked();
+                    if (pokeCoins >= Save.Constants.Towers.GetTowerCost(displayedPokemon.getTowerType())){
+                        evolPokemonClicked();
+                        playing.removeCoins(displayedPokemon.getTowerType());
+                    }
+                    
                     return;
                 }
             }
