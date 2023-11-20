@@ -68,6 +68,7 @@ public class ActionBar extends Bar{
 
         drawGoldAmount(g);
         drawTowerCost(g);
+        drawWaveTimerInfo(g);
     }
 
     private void drawTowerCost(Graphics g) {
@@ -78,17 +79,22 @@ public class ActionBar extends Bar{
 
         g.drawString("Wizard", 295, 670);
         g.drawString("Cost: " + 50 + " PokeCoins ", 295, 695);
+    
+        
     }
 
+	private void drawWaveTimerInfo(Graphics g) {
+		if (playing.getWaveController().isWaveTimerStart()) {
 
+			float timeLeft = playing.getWaveController().getTimeLeft();
+			String formattedText = formatter.format(timeLeft);
+			g.drawString("Time Left: " + formattedText, 425, 750);
+		}
+	}
 
     private void drawGoldAmount(Graphics g) {
         g.drawString("PokeCoins" + pokeCoins, 110, 725);
     }
-
-
-
-
 
     private void drawWaveInfo(Graphics g) {
 		if (playing.getWaveController().isWaveTimerStart()){
@@ -156,7 +162,7 @@ public class ActionBar extends Bar{
     private void drawPokemonRange(Graphics g){
         g.setColor(Color.white);
         g.drawOval(displayedPokemon.getX()+ 16-(int)(displayedPokemon.getRange() *2) /2,
-                     displayedPokemon.getY()+16-(int)(displayedPokemon.getRange() * 2) / 2, (int)displayedPokemon.getRange()*2, (int)displayedPokemon.getRange()*2);
+                    displayedPokemon.getY()+16-(int)(displayedPokemon.getRange() * 2) / 2, (int)displayedPokemon.getRange()*2, (int)displayedPokemon.getRange()*2);
     }
 
     private void drawSelectedPokemonBorder(Graphics g) {
@@ -222,8 +228,8 @@ public class ActionBar extends Bar{
         }else{
             if(displayedPokemon != null){
                 if(sellTower.getRectangle().contains(x, y)){
-                   sellTower.setMousePressed(true);
-                   return; 
+                    sellTower.setMousePressed(true);
+                    return;
                 }else if (upgradeTower.getRectangle().contains(x, y)){
                     upgradeTower.setMousePressed(true);
                     return;
