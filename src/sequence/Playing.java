@@ -122,6 +122,11 @@ public class Playing extends GameInter implements ISequence{
         drawselectedPokemon(g);
         drawHighlighted(g);
         
+        drawWaveInfos(g);
+    }
+
+
+    private void drawWaveInfos(Graphics g) {
         
     }
 
