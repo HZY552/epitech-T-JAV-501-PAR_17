@@ -49,7 +49,31 @@ public class Constants {
         public static final int CHARIZARD = 4;
         public static final int WARTORTLE = 7;
         public static final int BLASTOISE = 8;
-
+        
+        public static int GetTowerCost(int towerType) {
+			switch (towerType) {
+                case BULBASAUR:
+                    return 50;
+                case SQUIRTLE:
+                    return 55;
+                case CHARMENDER:
+                    return 60;
+                case IVYSAUR:
+                    return 65;
+                case VENUSAUR:
+                    return 70;
+                case CHARMELEON :
+                    return 75;
+                case CHARIZARD :
+                    return 80;
+                case WARTORTLE:
+                    return 85;
+                case BLASTOISE:
+                    return 90;
+                default:
+                    return 0;
+            }
+		}
 
         public static String GetName(int towerType){
             switch (towerType) {
@@ -65,7 +89,7 @@ public class Constants {
                     return "Venusaur";
                 case CHARMELEON :
                     return "Charmeleon";
-                case CHARIZARD : 
+                case CHARIZARD :
                     return "Charizard";
                 case WARTORTLE:
                     return "Wartortle";
@@ -82,6 +106,21 @@ public class Constants {
         public static final int JESSIE = 1;
         public static final int TROCKETVELO = 2;
         public static final int GIOVANNI = 3;
+
+        public static int GetReward(int enemyType){
+            switch (enemyType) {
+                case JAMES:
+                    return 5;
+                case JESSIE:
+                    return 5;
+                case TROCKETVELO:
+                    return 10;
+                case GIOVANNI:
+                    return 25;
+                default:
+                    return 0;
+            }
+        }
 
         public static float GetSpeed(int ennemyType){
             switch (ennemyType) {

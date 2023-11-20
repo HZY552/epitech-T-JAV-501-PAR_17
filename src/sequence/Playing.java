@@ -32,6 +32,7 @@ public class Playing extends GameInter implements ISequence{
     private PathPoint start,end;
     private APokemon selectedPokemon;
     private WaveController waveController;
+    private int goldTick;
 
 
     
@@ -51,6 +52,10 @@ public class Playing extends GameInter implements ISequence{
         if(!gamePaused){
             updateTime();
             waveController.update();
+            goldTick++;
+			if (goldTick % (60 * 3) == 0){
+                bottomBar.addCoin(1);
+            }
 
             if (isAllEnemiesDead()){
                 if (isThereMoreWaves()){
@@ -62,7 +67,6 @@ public class Playing extends GameInter implements ISequence{
                     }
                 }
             }
-
             if (isTimeForNewEnemy()){
                 if (!waveController.isWaveTimerOver()){
                     spawnEnemy();
@@ -73,6 +77,7 @@ public class Playing extends GameInter implements ISequence{
             towerControler.update();
             ctControler.update();
         }
+        
     }
 
     private boolean isWaveTimerOver() {
@@ -231,6 +236,9 @@ public class Playing extends GameInter implements ISequence{
                 if(isTileGrass(mouseX,mouseY)){
                     if(getTowerPosition(mouseX,mouseY) == null){
                         towerControler.addTower(selectedPokemon,mouseX,mouseY);
+
+                        removeCoins(selectedPokemon.getTowerType());
+
                         selectedPokemon = null;
                     }
                 }
@@ -240,6 +248,11 @@ public class Playing extends GameInter implements ISequence{
             }
         }
     }
+
+    public void removeCoins(int towerType) {
+        bottomBar.payForTower(towerType);
+    }
+
 
     private APokemon getTowerPosition(int x, int y) {
         return towerControler.getTowerPosition(x,y);
@@ -296,7 +309,8 @@ public class Playing extends GameInter implements ISequence{
         return waveController;
     }
 
+    public void rewardPlayer(int enemyType){
+        bottomBar.addCoin(Save.Constants.Enemies.GetReward(enemyType));
+    }
     
-
-
 }
