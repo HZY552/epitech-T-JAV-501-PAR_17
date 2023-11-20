@@ -98,7 +98,6 @@ public class ActionBar extends Bar{
 		int remaining = playing.getMonsterControler().getAmountOfAliveEnemies();
 		g.drawString("Enemies Left: " + remaining, 425, 790);
 	}
->>>>>>> c7d488d694c41e3353a74ee4af032ad98e24543c
 
     private void drawButton(Graphics g){
         buttonM.draw(g);
