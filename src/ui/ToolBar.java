@@ -20,7 +20,7 @@ public class ToolBar extends Bar {
 
     private Map<Button,ArrayList<Material>> map = new HashMap<Button,ArrayList<Material>>();
     private Button bGrass, bWater, bRoad, bTurn, bCorner, bBorder, bIsland;
-    private Button currentButton;
+    private Button currentButton,bcastle;
     private Button bPathStart,bpathEnd;
     private BufferedImage pathStart,pathEnd;
     private int currentIndex = 0;
@@ -59,8 +59,12 @@ public class ToolBar extends Bar {
         initMapButton(bCorner,editing.getGame().getMaterielsControler().getCorner(), xStart, yStart, xOffset,w , h, i++);
         initMapButton(bBorder,editing.getGame().getMaterielsControler().getBorder(), xStart, yStart, xOffset,w , h, i++);
         initMapButton(bIsland,editing.getGame().getMaterielsControler().getIsland(), xStart, yStart, xOffset,w , h, i++);
+
+        
         
         bPathStart = new Button("PathStart", xStart, yStart + xOffset,w , h, i++);
+        bcastle = new Button("Castle", xStart+xOffset*2, yStart + xOffset, w, h, i++);
+
         bpathEnd = new Button("PathEnd", xStart + xOffset, yStart + xOffset,w , h, i++);
     }
 
@@ -72,13 +76,14 @@ public class ToolBar extends Bar {
     private void drawButton(Graphics g){
         buttonM.draw(g);
         buttonSave.draw(g);
-        
+        bcastle.draw(g);
         drawPathButton(g,bPathStart,pathStart);
         drawPathButton(g,bpathEnd,pathEnd);
         
         //drawButtonMaterials(g);
         drawDefaultImage(g,bGrass);
         drawDefaultImage(g,bWater);
+        drawCastle(g, bcastle);
         drawSelectedMat(g);
         drawMapButton(g);
     }
@@ -99,6 +104,13 @@ public class ToolBar extends Bar {
 
     private void drawDefaultImage(Graphics g, Button b){
         g.drawImage(getButtonImg(b.getId()), b.x, b.y,b.width,b.height, null);
+        drawFeedbackButton(g, b);
+    }
+
+    private void drawCastle(Graphics g, Button b){
+        g.setColor(new Color(220,123,15));
+        g.fillRect(b.x, b.y,b.width,b.height);
+        g.drawImage(getButtonImg(20), b.x, b.y,b.width,b.height, null);
         drawFeedbackButton(g, b);
     }
 
@@ -169,6 +181,9 @@ public class ToolBar extends Bar {
             editing.setSelectedMat(selectedMat);
         }else if(bpathEnd.getRectangle().contains(x, y)){
             selectedMat = new Material(pathEnd, -2, -2);
+            editing.setSelectedMat(selectedMat);
+        }else if(bcastle.getRectangle().contains(x, y)){
+            selectedMat = editing.getGame().getMaterielsControler().getMaterial(20);
             editing.setSelectedMat(selectedMat);
         }else{
             for(Button b : map.keySet()){

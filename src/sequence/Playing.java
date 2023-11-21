@@ -7,8 +7,11 @@ import java.awt.Graphics;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
+import Controler.CTControler;
 import Controler.MonsterControler;
 import Controler.TowerControler;
+import Controler.WaveController;
+import Monsters.AEnemy;
 import Save.LoadSave;
 import Tower.APokemon;
 import main.Game;
@@ -23,10 +26,13 @@ public class Playing extends GameInter implements ISequence{
     private ActionBar bottomBar;
     private MonsterControler monsterControler;
     private TowerControler towerControler;
-    private Boolean gamePaused;
+    private CTControler ctControler;
+    private Boolean gamePaused = false;
 
     private PathPoint start,end;
     private APokemon selectedPokemon;
+    private WaveController waveController;
+    private int goldTick;
 
     public Playing(Game game){
         super(game);
@@ -34,44 +40,88 @@ public class Playing extends GameInter implements ISequence{
         bottomBar = new ActionBar(0, 640, 640, 160, this);
         monsterControler = new MonsterControler(this,start,end);
         towerControler = new TowerControler(this);
+        ctControler = new CTControler(this);
+        
+        waveController = new WaveController(this);
     }
 
 
     public void update(){
-//		if (!gamePaused) {
-//			updateTick();
-//			waveManager.update();
-//
-			// Gold tick
-//			goldTick++;
-//			if (goldTick % (60 * 3) == 0)
-//				actionBar.addGold(1);
+        if(!gamePaused){
+            updateTime();
+            waveController.update();
+            goldTick++;
+			if (goldTick % (60 * 3) == 0){
+                bottomBar.addCoin(1);
+            }
 
-//			if (isAllEnemiesDead()) {
-//				if (isThereMoreWaves()) {
-//					waveManager.startWaveTimer();
-//					if (isWaveTimerOver()) {
-//						waveManager.increaseWaveIndex();
-//						enemyManager.getEnemies().clear();
-//						waveManager.resetEnemyIndex();
-//
-//					}
-//				}
-//			}
+            if (isAllEnemiesDead()){
+                if (isThereMoreWaves()){
+                    waveController.startWaveTimer();
+                    if (isWaveTimerOver()){
+                        waveController.increaseWaveIndex();
+                        monsterControler.getEnemies().clear();
+                        waveController.resetEnemyIndex();
+                    }
+                }
+            }
+            if (isTimeForNewEnemy()){
+                if (!waveController.isWaveTimerOver()){
+                    spawnEnemy();
+                }
+            }
 
-//			if (isTimeForNewEnemy()) {
-//				if (!waveManager.isWaveTimerOver())
-//					spawnEnemy();
-//			}
+            monsterControler.update();
+            towerControler.update();
+            ctControler.update();
+        }
 
-//			enemyManager.update();
-//			towerManager.update();
-//			projManager.update();
-//		}
 
-        updateTime();
-        monsterControler.update();
-        towerControler.update();
+        
+    }
+
+    private boolean isWaveTimerOver() {
+        return waveController.isWaveTimerOver();
+    }
+
+
+    private boolean isThereMoreWaves() {
+        return waveController.isThereMoreWaves();
+    }
+
+
+    private boolean isAllEnemiesDead() {
+
+        if (waveController.isThereMoreEnemiesInWave()){
+            return false;
+        }
+
+        for (AEnemy e : monsterControler.getEnemies()){
+            if (e.isAlive()){
+                return false;
+            }
+        }
+        return true;
+    }
+
+
+    private void spawnEnemy(){
+        monsterControler.spawnEnemy(waveController.getNextEnemy());
+        // addEnemy(getWaveController().getNextEnemy());
+    }
+
+    private boolean isTimeForNewEnemy(){
+        if (getWaveController().isTimeForNewEnemy()){
+            if (getWaveController().isThereMoreEnemiesInWave()){
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public boolean isGamePaused() {
+        return gamePaused;
     }
 
 
@@ -81,8 +131,15 @@ public class Playing extends GameInter implements ISequence{
         bottomBar.draw(g);
         towerControler.draw(g);
         monsterControler.draw(g);
+        ctControler.draw(g);
         drawselectedPokemon(g);
         drawHighlighted(g);
+        
+        drawWaveInfos(g);
+    }
+
+
+    private void drawWaveInfos(Graphics g) {
         
     }
 
@@ -129,10 +186,27 @@ public class Playing extends GameInter implements ISequence{
         }
     }
 
+    public void lvlUpPokemon(APokemon displayedPokemon) {
+        towerControler.lvlUpPokemon(displayedPokemon);
+    }
+
+    public void evolPokemon(APokemon displayedPokemon) {
+        towerControler.evolPokemon(displayedPokemon);
+    }
+
+    public void removeTower(APokemon displayedPokemon) {
+        towerControler.removeTower(displayedPokemon);
+    }
+
+
     private boolean isTileGrass(int x, int y) {
         int id = lvl[y / 32][x / 32];
         int tileType = game.getMaterielsControler().getMaterial(id).getTileType();
         return tileType == GRASS_TILE;
+    }
+
+    public void shootEnemy(APokemon p, AEnemy e) {
+        ctControler.newCT(p,e);
     }
 
     public int getTileType(int x,int y){
@@ -162,6 +236,9 @@ public class Playing extends GameInter implements ISequence{
                 if(isTileGrass(mouseX,mouseY)){
                     if(getTowerPosition(mouseX,mouseY) == null){
                         towerControler.addTower(selectedPokemon,mouseX,mouseY);
+
+                        removeCoins(selectedPokemon.getTowerType());
+
                         selectedPokemon = null;
                     }
                 }
@@ -171,6 +248,11 @@ public class Playing extends GameInter implements ISequence{
             }
         }
     }
+
+    public void removeCoins(int towerType) {
+        bottomBar.payForTower(towerType);
+    }
+
 
     private APokemon getTowerPosition(int x, int y) {
         return towerControler.getTowerPosition(x,y);
@@ -226,7 +308,36 @@ public class Playing extends GameInter implements ISequence{
         return mouseY;
     }
 
-    public boolean isGamePaused() {
-        return gamePaused;
+    public WaveController getWaveController(){
+        return waveController;
+    }
+
+    public void rewardPlayer(int enemyType){
+        bottomBar.addCoin(Save.Constants.Enemies.GetReward(enemyType));
+    }
+
+
+    
+    
+    public void removeOneLife() {
+        bottomBar.removeOneLife();
+    }
+
+    public void resetEverything() {
+
+        bottomBar.resetEverything();
+
+        //Controlers
+        monsterControler.reset();
+        towerControler.reset();
+        ctControler.reset();
+        waveController.reset();
+
+        mouseX = 0;
+        mouseY = 0;
+
+        selectedPokemon=null;
+        goldTick = 0;
+        gamePaused = false;
     }
 }

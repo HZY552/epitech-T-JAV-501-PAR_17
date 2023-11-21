@@ -55,6 +55,27 @@ public class RotateImg {
     }
 
     // rotate the second image animation
+    public static BufferedImage getBuildImg(BufferedImage imgs,BufferedImage scdimgs, int rotation){
+        int w = imgs.getWidth();
+        int h = imgs.getHeight();
+        BufferedImage tmp = new BufferedImage(w, h, imgs.getType());
+        
+
+        
+        BufferedImage newImg = new BufferedImage(w, h, imgs.getType());
+        Graphics2D graphics2d = newImg.createGraphics();
+        graphics2d.drawImage(imgs, 0, 0,null);
+        graphics2d.drawImage(scdimgs, 0,0, null);   
+        graphics2d.dispose();
+
+        tmp = newImg;
+        
+
+        return tmp;
+
+    }
+
+    // rotate the second image animation
     public static BufferedImage[] getBuildRotImg(BufferedImage[] imgs,BufferedImage scdimgs, int rotation){
         int w = imgs[0].getWidth();
         int h = imgs[0].getHeight();

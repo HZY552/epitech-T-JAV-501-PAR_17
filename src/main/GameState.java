@@ -2,7 +2,7 @@ package main;
 
 public enum GameState {
 
-    PLAYING,MENU,SETTINGS,EDIT;
+    PLAYING,MENU,SETTINGS,EDIT,GAME_OVER;
 
     public static GameState gameState = MENU;
 

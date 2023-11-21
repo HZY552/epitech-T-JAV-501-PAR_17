@@ -3,10 +3,12 @@ package main;
 import javax.swing.JFrame;
 
 import Controler.MaterielsControler;
+import Save.Music;
 import sequence.MapEditing;
 import sequence.Menu;
 import sequence.Playing;
 import sequence.Settings;
+import sequence.GameOver;
 
 public class Game extends JFrame{
     private GameScreen gs;
@@ -17,6 +19,8 @@ public class Game extends JFrame{
     private Settings settings;
     private MapEditing editing;
     private MaterielsControler materielsControler;
+    private GameOver gameOver;
+    private Music son;
     
     public Game(){
 
@@ -27,6 +31,10 @@ public class Game extends JFrame{
         playing = new Playing(this);
         settings = new Settings(this);
         editing = new MapEditing(this);
+        gameOver = new GameOver(this);
+        son = new Music("src/Image/Surf.wav");
+        
+        son.start();
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setResizable(false);
@@ -73,6 +81,7 @@ public class Game extends JFrame{
         while(true){
 
             NOW = System.nanoTime();
+            
             //Update
             if(NOW - lastUPS >= timePerUpdate){
                 GameUpdate();
@@ -91,6 +100,7 @@ public class Game extends JFrame{
                 updates = 0;
                 lastTimeFrame = System.currentTimeMillis();
             }
+            
         }
 
     }
@@ -116,6 +126,10 @@ public class Game extends JFrame{
         return editing;
     }
 
+    public GameOver getGameOver() {
+        return gameOver;
+    }
+
     public MaterielsControler getMaterielsControler() {
         return materielsControler;
     }
@@ -126,6 +140,7 @@ public class Game extends JFrame{
         Game game = new Game();
         game.gs.inputs();
         game.runGame();
+        
     }
 
 }
