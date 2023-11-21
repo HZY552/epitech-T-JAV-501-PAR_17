@@ -200,7 +200,7 @@ public class ActionBar extends Bar{
                 g.drawString("Upgrade: " + getlevelUpAmount(displayedPokemon) + "Pcoins", 490, 710);
             }else if (evolButton.isMouseOver() && pokeCoins >= getEvolutionAmount(displayedPokemon)){
                 g.setColor(Color.blue);
-                g.drawString("Evolution: " + getlevelUpAmount(displayedPokemon) + "Pcoins", 490, 710);
+                g.drawString("Evolution: " + getEvolutionAmount(displayedPokemon) + "Pcoins", 490, 710);
             }
 
             
@@ -253,7 +253,7 @@ public class ActionBar extends Bar{
     }
 
     private void levelUpPokemonClicked() {
-        if(pokeCoins >= getEvolutionAmount(displayedPokemon)){
+        if(pokeCoins >= getlevelUpAmount(displayedPokemon)){
             playing.lvlUpPokemon(displayedPokemon);
             pokeCoins -= getlevelUpAmount(displayedPokemon);
         }
@@ -261,7 +261,7 @@ public class ActionBar extends Bar{
     }
 
     private void evolPokemonClicked() {
-        if (pokeCoins >= getlevelUpAmount(displayedPokemon)) {
+        if (pokeCoins >= getEvolutionAmount(displayedPokemon)) {
             playing.evolPokemon(displayedPokemon);
             pokeCoins -= getEvolutionAmount(displayedPokemon);
         }
@@ -312,6 +312,7 @@ public class ActionBar extends Bar{
                     return;
                 }else if(evolButton.getRectangle().contains(x,y)){
                     evolPokemonClicked();
+                    return;
                 }
                     
                 return;

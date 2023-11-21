@@ -1,19 +1,9 @@
 package Tower;
 
-import static Save.Constants.Towers.BLASTOISE;
-import static Save.Constants.Towers.BULBASAUR;
-import static Save.Constants.Towers.CHARIZARD;
-import static Save.Constants.Towers.CHARMELEON;
-import static Save.Constants.Towers.CHARMENDER;
-import static Save.Constants.Towers.IVYSAUR;
-import static Save.Constants.Towers.SQUIRTLE;
-import static Save.Constants.Towers.VENUSAUR;
-import static Save.Constants.Towers.WARTORTLE;
-
 //Merci TELEMET pour les sprites
 
 public abstract class APokemon implements IPokemon{
-    private int x, y, id, towerType;
+    protected int x, y, id, towerType;
     protected int damage;
     protected float range,cooldown;
     private int cdTick;
@@ -33,110 +23,10 @@ public abstract class APokemon implements IPokemon{
         cdTick++;
     }
 
-    /*
-    public abstract void upgradeDamage();
 
-    public abstract void upgradeRange();*/
-    //getter & setter
+    public abstract void lvlUp();
 
-    public void lvlUp(){
-        this.level++;
-
-        switch (towerType) {
-                case BULBASAUR:
-                    damage += 2;
-                    range += 20;
-                    cooldown -= 5;
-                    break;
-                case SQUIRTLE:
-                    damage += 3;
-                    range += 20;
-                    cooldown -= 5;
-                    break;
-                case CHARMENDER:
-                    damage += 5;
-                    range += 20;
-                    cooldown -= 15;
-                    break;
-                case IVYSAUR:
-                    damage += 2;
-                    range += 20;
-                    cooldown -= 5;
-                    break;
-                case VENUSAUR:
-                    damage += 2;
-                    range += 20;
-                    cooldown -= 5;
-                    break;
-                case CHARMELEON :
-                    damage += 2;
-                    range += 20;
-                    cooldown -= 5;
-                    break;
-                case CHARIZARD : 
-                    damage += 2;
-                    range += 20;
-                    cooldown -= 5;
-                    break;
-                case WARTORTLE:
-                    damage += 2;
-                    range += 20;
-                    cooldown -= 5;
-                    break;
-                case BLASTOISE:
-                    damage += 2;
-                    range += 20;
-                    cooldown -= 5;
-                    break;
-            }
-    }
-
-    public void evolution() {
-        switch (towerType) {
-                case BULBASAUR:
-                    towerType = IVYSAUR;
-                    damage += 3;
-                    range += 20;
-                    cooldown -= 5;
-                    level = 1;
-                    break;
-                case SQUIRTLE:
-                    towerType = WARTORTLE;
-                    damage += 3;
-                    range += 20;
-                    cooldown -= 5;
-                    level = 1;
-                    break;
-                case CHARMENDER:
-                    towerType = CHARMELEON;
-                    damage += 6;
-                    range += 20;
-                    cooldown -= 25;
-                    level = 1;
-                    break;
-                case IVYSAUR:
-                    towerType = VENUSAUR;
-                    damage += 4;
-                    range += 20;
-                    cooldown -= 5;
-                    level = 1;
-                    break;
-                case CHARMELEON :
-                    towerType = CHARIZARD;
-                    damage += 2;
-                    range += 20;
-                    cooldown -= 5;
-                    level = 1;
-                    break;
-                case WARTORTLE:
-                    towerType = BLASTOISE;
-                    damage += 2;
-                    range += 20;
-                    cooldown -= 5;
-                    level = 1;
-                    break;
-            }
-    }
+    public abstract void evolution();
 
     @Override
     public int getX() {
