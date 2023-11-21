@@ -11,11 +11,6 @@ import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.SourceDataLine;
 import javax.sound.sampled.UnsupportedAudioFileException;
  
-/**
- * Jouer un son au format wav
- * @author ???
- * Source sur le web
- */
 public class Music extends Thread {
  
     private String filename;

@@ -59,17 +59,17 @@ public class Constants {
                 case CHARMENDER:
                     return 60;
                 case IVYSAUR:
-                    return 65;
+                    return 100;
                 case VENUSAUR:
-                    return 70;
+                    return 200;
                 case CHARMELEON :
-                    return 75;
+                    return 150;
                 case CHARIZARD :
-                    return 80;
+                    return 210;
                 case WARTORTLE:
-                    return 85;
+                    return 135;
                 case BLASTOISE:
-                    return 90;
+                    return 200;
                 default:
                     return 0;
             }
