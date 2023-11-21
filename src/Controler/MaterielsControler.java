@@ -73,7 +73,7 @@ public class MaterielsControler {
         materials.addAll(border);
         materials.addAll(island);
 
-        materials.add(CASTLE = new Material(getSprite(8, 3),id++,GRASS_TILE));
+        materials.add(CASTLE = new Material(getSprite(8, 3),id++,ROAD_TILE));
     }
 
     

@@ -51,14 +51,14 @@ public class WaveController {
     }
 
     private void createWaves(){
-        waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(3,0 ,0 ,0 ,0))));
-		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0))));
-        waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 3, 0, 0, 0, 0))));
-		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0))));
-		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0))));
-		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0))));
-		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0))));
-		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0))));
+        waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0,0 ,0 ,0 ,0))));
+		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(1,1,1,1,1,1,1,1,1))));
+        waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0))));
+		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(2, 0, 0, 2, 0, 2))));
+		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(2, 0, 0, 2, 0, 2, 2, 0, 0, 2, 0, 2))));
+		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0, 1,1,1,1,1,1,1,1,1))));
+		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 0, 1,1,1,1,1,1,1,1,1))));
+		waves.add(new Wave(new ArrayList<Integer>(Arrays.asList(0, 0, 0, 0, 0, 3))));
 
     }
 
