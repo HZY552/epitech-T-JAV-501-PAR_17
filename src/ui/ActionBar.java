@@ -23,7 +23,7 @@ public class ActionBar extends Bar{
     private Button[] pokButtons;
     private DecimalFormat formatter;
     private Button sellTower, upgradeTower, evolButton;
-    private int pokeCoins = 200;
+    private int pokeCoins = 100;
     private boolean showTowerCost;
     private int towerCostType;
 
@@ -195,12 +195,12 @@ public class ActionBar extends Bar{
             if(sellTower.isMouseOver()){
                 g.setColor(Color.red);
                 g.drawString("Sell: "+getSellAmount(displayedPokemon) + "Pcoins", 490, 710);
-            }else if (upgradeTower.isMouseOver() && pokeCoins >= getlevelUpAmount(displayedPokemon)){
+            }else if (upgradeTower.isMouseOver()){
                 g.setColor(Color.blue);
                 g.drawString("Upgrade: " + getlevelUpAmount(displayedPokemon) + "Pcoins", 490, 710);
-            }else if (evolButton.isMouseOver() && pokeCoins >= getEvolutionAmount(displayedPokemon)){
+            }else if (evolButton.isMouseOver() ){
                 g.setColor(Color.blue);
-                g.drawString("Evolution: " + getEvolutionAmount(displayedPokemon) + "Pcoins", 490, 710);
+                g.drawString("Evolution: " + getEvolutionAmounts(displayedPokemon) + "Pcoins", 490, 710);
             }
 
             
@@ -220,8 +220,8 @@ public class ActionBar extends Bar{
 
     }
 
-    private int getEvolutionAmount(APokemon displayedPokemon2) {
-        return Save.Constants.Towers.GetTowerCost(displayedPokemon.getTowerType());
+    private int getEvolutionAmounts(APokemon displayedPokemon2) {
+        return (int) (Save.Constants.Towers.GetTowerCost(displayedPokemon.getTowerType())* 1.2f);
     }
 
 
@@ -236,7 +236,7 @@ public class ActionBar extends Bar{
         int upgradeCost = (displayedPokemon.getLevel() - 1) * getlevelUpAmount(displayedPokemon2);
         upgradeCost *= 0.5f;
 
-        return (int) (Save.Constants.Towers.GetTowerCost(displayedPokemon2.getTowerType()) * + upgradeCost);
+        return (int) (Save.Constants.Towers.GetTowerCost(displayedPokemon2.getTowerType()) + upgradeCost);
     }
 
 
@@ -261,9 +261,10 @@ public class ActionBar extends Bar{
     }
 
     private void evolPokemonClicked() {
-        if (pokeCoins >= getEvolutionAmount(displayedPokemon)) {
+        if (pokeCoins >= getEvolutionAmounts(displayedPokemon)) {
+            
+            pokeCoins = pokeCoins - getEvolutionAmounts(displayedPokemon);
             playing.evolPokemon(displayedPokemon);
-            pokeCoins -= getEvolutionAmount(displayedPokemon);
         }
         
     }
@@ -281,7 +282,7 @@ public class ActionBar extends Bar{
 
     private void sellTowerClicked() {
         playing.removeTower(displayedPokemon);
-        pokeCoins += Save.Constants.Towers.GetTowerCost(displayedPokemon.getTowerType()) / 2;
+        pokeCoins += getSellAmount(displayedPokemon);
         
         
         int upgradeCost = (displayedPokemon.getLevel() - 1) * getlevelUpAmount(displayedPokemon);
